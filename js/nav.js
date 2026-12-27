@@ -187,7 +187,7 @@
   // Persist explicit language choice
   bar.querySelectorAll('[data-language-link]').forEach(function (link) {
     link.addEventListener('click', function () {
-      try { localStorage.setItem('site-lang', link.getAttribute('lang') || 'ru'); } catch (e) {}
+      try { localStorage.setItem('ms-lang', link.getAttribute('hreflang') || link.getAttribute('lang') || 'ru'); } catch (e) {}
     });
   });
 
