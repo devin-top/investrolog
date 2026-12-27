@@ -2,7 +2,7 @@
    Signed-in subscribers see the compact private dashboard from matrix.css. */
 
 .tm[data-state="guest"] {
-    max-width: 1060px;
+    max-width: none;
 }
 
 .tm[data-state="guest"] > .cmx-detail-kicker,
@@ -34,7 +34,7 @@
 
 /* Showcase sections */
 .tms {
-    margin-top: 28px;
+    margin-top: 0;
 }
 
 .tms-hero {
