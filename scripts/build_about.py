@@ -10,8 +10,8 @@ import json
 import re
 import sys
 
-from build_locales import ROOT, SITE_BAR_RE, replace_once
-from site_header import render_header
+from build_locales import FOOTER_RE, ROOT, SITE_BAR_RE, replace_once
+from site_header import render_footer, render_header
 
 
 SOURCE_PATH = ROOT / "about" / "index.html"
@@ -73,6 +73,9 @@ def render_english(source, locale):
     )
     if bars != 1:
         raise ValueError(f"Expected one site-bar header, found {bars}")
+    html, footers = FOOTER_RE.subn(lambda _: render_footer("en"), html)
+    if footers != 1:
+        raise ValueError(f"Expected one footer, found {footers}")
     for source_text, target_text in STRUCTURAL_REPLACEMENTS:
         html = replace_once(html, source_text, target_text)
     for pattern, target_text in META_RE:

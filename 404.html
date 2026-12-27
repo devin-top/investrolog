@@ -1,98 +1,118 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html data-theme="dark" lang="ru" translate="no">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#080808" name="theme-color"/>
 <title>404 — InvestroLog × DataMatrix</title>
 <meta content="noindex" name="robots"/>
 <link href="/css/fonts.css?v=1" rel="stylesheet"/>
+<link href="/css/styles.css?v=34" rel="stylesheet"/>
 <link href="/favicon.ico" rel="icon" sizes="48x48"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
-<script>try{var t=localStorage.getItem('ms-theme');if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark')}var d=document.documentElement.getAttribute('data-theme')==='dark';var a=d?(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent')):localStorage.getItem('ms-accent-light');if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
+<script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    :root {
-        --bg-primary: #ffffff;
-        --text-primary: #0a0a0a;
-        --text-secondary: #666666;
-        --border: #e0e0e0;
-    }
-    [data-theme="dark"] {
-        --bg-primary: #080808;
-        --text-primary: #f0f0f0;
-        --text-secondary: #888888;
-        --border: #222222;
-    }
-    body {
-        font-family: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
-        background: var(--bg-primary);
-        color: var(--text-primary);
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
-    }
-    .nf {
-        text-align: center;
-        max-width: 480px;
-    }
-    .nf-label {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 11px;
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        color: var(--text-secondary);
-    }
-    .nf-code {
-        font-size: clamp(88px, 22vw, 160px);
-        font-weight: 800;
-        line-height: 1.05;
-        letter-spacing: -4px;
-        margin: 8px 0 4px;
-    }
-    .nf-text {
-        font-size: 16px;
-        color: var(--text-secondary);
-        margin-bottom: 36px;
-        line-height: 1.6;
-    }
-    .nf-btn {
-        display: inline-block;
-        padding: 13px 32px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        color: var(--text-primary);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        letter-spacing: 0.3px;
-        transition: all 0.25s ease;
-    }
-    .nf-btn:hover {
-        background: var(--text-primary);
-        color: var(--bg-primary);
-        border-color: var(--text-primary);
-    }
-    .nf-sig {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 10px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: var(--text-secondary);
-        margin-top: 48px;
-        opacity: 0.7;
-    }
+.nf {
+    min-height: calc(100vh - var(--bar-h, 56px) - 220px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: var(--page-top, 32px) 0 40px;
+}
+.nf-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 2.4px;
+    text-transform: uppercase;
+    color: var(--signal-accent);
+}
+.nf-code {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: clamp(72px, 16vw, 132px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -4px;
+    color: var(--text-primary);
+}
+.nf-title {
+    margin-top: 12px;
+    font-size: clamp(20px, 2.6vw, 26px);
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+.nf-text {
+    margin-top: 10px;
+    max-width: 52ch;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+}
+.nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+}
 </style>
+<script defer src="/js/nav.js?v=2"></script>
 </head>
 <body>
+<header class="site-bar" data-active="">
+<div class="sb-inner">
+<a class="sb-brand" href="/"><span class="sb-brand-mark"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 32 32"><rect height="10" rx="1" width="4" x="4" y="14"></rect><line stroke-linecap="round" x1="6" x2="6" y1="10" y2="14"></line><line stroke-linecap="round" x1="6" x2="6" y1="24" y2="27"></line><rect height="12" rx="1" width="4" x="14" y="8"></rect><line stroke-linecap="round" x1="16" x2="16" y1="4" y2="8"></line><line stroke-linecap="round" x1="16" x2="16" y1="20" y2="24"></line><rect height="9" rx="1" width="4" x="24" y="11"></rect><line stroke-linecap="round" x1="26" x2="26" y1="7" y2="11"></line><line stroke-linecap="round" x1="26" x2="26" y1="20" y2="23"></line></svg><span>InvestroLog</span></span></a>
+<nav aria-label="Разделы" class="sb-nav">
+<div class="sb-dd-wrap">
+<button aria-expanded="false" aria-haspopup="menu" class="sb-tab" data-sb-markets-btn type="button">Рынки <svg aria-hidden="true" class="sb-chev" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"></path></svg></button>
+<div class="sb-dd" data-sb-markets-menu role="menu">
+<a class="sb-dd-item" href="/markets/ng/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">NG</span> Натуральный газ</span><span class="sb-dd-desc">Henry Hub · COT, опционы, уровни</span></span></a>
+<a class="sb-dd-item" href="/markets/cl/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">CL</span> Нефть WTI</span><span class="sb-dd-desc">NYMEX · позиционирование и сентимент</span></span></a>
+<a class="sb-dd-item" href="/markets/gc/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">GC</span> Золото</span><span class="sb-dd-desc">COMEX · 5 слоёв согласия</span></span></a>
+<a class="sb-dd-item" href="/markets/si/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">SI</span> Серебро</span><span class="sb-dd-desc">COMEX · волатильность и поток</span></span></a>
+<a class="sb-dd-item" href="/markets/cc/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">CC</span> Какао</span><span class="sb-dd-desc">ICE · история сигналов</span></span></a>
+<a class="sb-dd-item" href="/markets/kc/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">KC</span> Кофе</span><span class="sb-dd-desc">ICE · история сигналов</span></span></a>
+<div class="sb-dd-sep" role="separator"></div>
+<a class="sb-dd-item" href="/ng-moex/" role="menuitem"><span class="sb-dd-left"><span class="sb-dd-title"><span class="sb-dd-sym">MOEX</span> Калькулятор NG ↔ MOEX</span><span class="sb-dd-desc">Спред базиса CME и Мосбиржи</span></span></a>
+</div>
+</div>
+<a class="sb-tab" href="/track/">Журнал</a>
+<a class="sb-tab" href="/methodology/">Методика</a>
+<a class="sb-tab" href="/about/">О проекте</a>
+</nav>
+<div class="sb-actions">
+<a class="sb-cta" href="/terminal/">Терминал</a>
+<nav aria-label="Язык сайта" class="sb-lang">
+<a aria-current="page" class="language-link active" data-language-link href="/" hreflang="ru" lang="ru">RU</a>
+<a class="language-link" data-language-link href="/en/" hreflang="en" lang="en">EN</a>
+</nav>
+<button aria-label="Переключить тему" class="sb-icon-btn" data-sb-theme title="Переключить тему" type="button"><svg aria-hidden="true" class="sb-icon-sun" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="16"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg><svg aria-hidden="true" class="sb-icon-moon" fill="none" height="15" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" width="15"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
+</div>
+</div>
+</header>
+<div class="container">
 <main class="nf">
-<div class="nf-label">Signal lost</div>
+<span class="nf-kicker">Signal lost · 404</span>
 <div class="nf-code">404</div>
-<p class="nf-text">Такой страницы нет — возможно, ссылка устарела или в адресе опечатка.</p>
-<a class="nf-btn" href="/">На главную</a>
-<div class="nf-sig">InvestroLog × DataMatrix</div>
+<h1 class="nf-title">Страница не найдена</h1>
+<p class="nf-text">Возможно, ссылка устарела или в адресе опечатка. Откройте матрицу согласия или перейдите сразу в нужный раздел.</p>
+<div class="nf-actions">
+<a class="btn btn-primary" href="/">Открыть матрицу</a>
+<a class="btn" href="/track/">Журнал</a>
+<a class="btn" href="/ng-moex/">Калькулятор NG ↔ MOEX</a>
+<a class="btn" href="/terminal/">Терминал</a>
+</div>
 </main>
+<footer>
+<nav aria-label="Навигация в подвале" class="ft-top">
+<div class="ft-links"><a href="/">Матрица</a><a href="/track/">Журнал</a><a href="/methodology/">Методика</a><a href="/ng-moex/">NG ↔ MOEX</a><a href="/terminal/">Терминал</a><a href="/about/">О проекте</a></div>
+<div class="ft-legal"><a href="https://t.me/investrolog" rel="noopener" target="_blank">Telegram ↗</a><a href="/offer/">Оферта</a><a href="/privacy/">Приватность</a></div>
+</nav>
+<div class="ft-meta">
+<span>© 2026 InvestroLog × DataMatrix</span>
+<span class="footer-tagline">Трейдинг, словно симфония чисел.</span>
+</div>
+</footer>
+</div>
 </body>
 </html>

@@ -1,7 +1,25 @@
 #!/usr/bin/env python3
-"""Canonical unified site header (<header class="site-bar">) shared by pages and builders."""
+"""Canonical unified site header (<header class="site-bar">) and asset versions shared by pages and builders."""
 
-NAV_SCRIPT_TAG = '<script defer src="/js/nav.js?v=1"></script>'
+ASSET_VERSIONS = {
+    "/css/fonts.css": 1,
+    "/css/home.css": 11,
+    "/css/matrix.css": 16,
+    "/css/ng-moex.css": 20,
+    "/css/styles.css": 34,
+    "/css/terminal-options.css": 15,
+    "/css/terminal-showcase.css": 14,
+    "/js/main.js": 30,
+    "/js/matrix.js": 7,
+    "/js/mcp-demo.js": 3,
+    "/js/nav.js": 2,
+    "/js/ng-moex-card.js": 5,
+    "/js/ng-moex.js": 26,
+    "/js/terminal-options.js": 21,
+    "/js/terminal.js": 27,
+}
+
+NAV_SCRIPT_TAG = f'<script defer src="/js/nav.js?v={ASSET_VERSIONS["/js/nav.js"]}"></script>'
 
 LOGO_SVG = (
     '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 32 32">'
@@ -202,7 +220,69 @@ def render_header(
         en_link,
         '</nav>',
         theme_btn + music_btn,
-        '</div>',
-        '</div>',
-        '</header>',
+        "</div>",
+        "</div>",
+        "</header>",
+    ))
+
+
+FOOTER_LABELS = {
+    "ru": {
+        "nav_label": "Навигация в подвале",
+        "links": (
+            ("Матрица", "/"),
+            ("Журнал", "/track/"),
+            ("Методика", "/methodology/"),
+            ("NG ↔ MOEX", "/ng-moex/"),
+            ("Терминал", "/terminal/"),
+            ("О проекте", "/about/"),
+        ),
+        "legal": (
+            ("Telegram", "https://t.me/investrolog", True),
+            ("Оферта", "/offer/", False),
+            ("Приватность", "/privacy/", False),
+        ),
+        "tagline": "Трейдинг, словно симфония чисел.",
+    },
+    "en": {
+        "nav_label": "Footer navigation",
+        "links": (
+            ("Matrix", "/en/"),
+            ("Journal", "/en/track/"),
+            ("Methodology", "/en/methodology/"),
+            ("NG ↔ MOEX", "/ng-moex/"),
+            ("Terminal", "/en/terminal/"),
+            ("About", "/en/about/"),
+        ),
+        "legal": (
+            ("Telegram", "https://t.me/investrolog", True),
+            ("Terms", "/en/offer/", False),
+            ("Privacy", "/en/privacy/", False),
+        ),
+        "tagline": "Trading, like a symphony of numbers.",
+    },
+}
+
+
+def render_footer(lang="ru"):
+    """Render the unified site footer HTML."""
+    f = FOOTER_LABELS[lang]
+    nav_links = "".join(f'<a href="{href}">{label}</a>' for label, href in f["links"])
+    legal_links = "".join(
+        f'<a href="{href}" rel="noopener" target="_blank">{label} ↗</a>'
+        if ext
+        else f'<a href="{href}">{label}</a>'
+        for label, href, ext in f["legal"]
+    )
+    return "\n".join((
+        "<footer>",
+        f'<nav aria-label="{f["nav_label"]}" class="ft-top">',
+        f'<div class="ft-links">{nav_links}</div>',
+        f'<div class="ft-legal">{legal_links}</div>',
+        "</nav>",
+        '<div class="ft-meta">',
+        "<span>© 2026 InvestroLog × DataMatrix</span>",
+        f'<span class="footer-tagline">{f["tagline"]}</span>',
+        "</div>",
+        "</footer>",
     ))

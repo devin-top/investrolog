@@ -58,6 +58,10 @@
             --font-sans: 'Geologica', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
             --font-display: 'Syne', sans-serif;
+            --page-max: 1000px;
+            --page-gutter: 20px;
+            --page-top: 32px;
+            --bar-h: 56px;
             transition: --signal-accent 0.5s ease, --session-halo 0.5s ease;
         }
 
@@ -134,9 +138,9 @@
         }
 
         .container {
-            max-width: 1000px;
+            max-width: var(--page-max);
             margin: 0 auto;
-            padding: 20px;
+            padding: 0 var(--page-gutter) 20px;
             position: relative;
             z-index: 10;
         }
@@ -144,7 +148,7 @@
         /* ── HEADER ── */
         /* ── UNIFIED SITE BAR ── */
         body:has(> .site-bar) {
-            padding-top: 64px;
+            padding-top: var(--bar-h);
         }
 
         .site-bar {
@@ -153,7 +157,7 @@
             left: 0;
             right: 0;
             z-index: 900;
-            height: 56px;
+            height: var(--bar-h);
             padding: 0;
             display: block;
             background: rgba(8, 8, 8, 0.92);
@@ -190,10 +194,10 @@
         }
 
         .sb-inner {
-            max-width: 1120px;
+            max-width: var(--page-max);
             margin: 0 auto;
             height: 100%;
-            padding: 0 24px;
+            padding: 0 var(--page-gutter);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -514,13 +518,18 @@
         }
 
         @media (max-width: 860px) {
+            :root { --page-gutter: 16px; }
             .sb-tab { padding: 0 9px; font-size: 11px; }
-            .sb-inner { padding: 0 16px; gap: 10px; }
+            .sb-inner { gap: 10px; }
         }
 
         @media (max-width: 768px) {
+            :root {
+                --page-gutter: 14px;
+                --page-top: 22px;
+            }
             .sb-nav { display: none; }
-            .sb-inner { padding: 0 14px; gap: 8px; }
+            .sb-inner { gap: 8px; }
             .sb-brand { font-size: 13px; }
             .sb-cta { padding: 0 10px; font-size: 12px; }
             .sb-music-btn { display: none; }
@@ -762,7 +771,7 @@
         /* ── HERO ── */
         /* нижний отступ компенсирует высоту COT-ленты в виджете */
         .hero {
-            padding: 30px 0 0;
+            padding: var(--page-top) 0 0;
             display: flex;
             align-items: flex-start;
             justify-content: space-between;
@@ -1453,19 +1462,53 @@
 
         /* ── FOOTER ── */
         footer {
-            padding: 40px 0;
+            padding: 36px 0 40px;
             border-top: 1px solid var(--border);
-            margin-top: 40px;
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        .ft-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 12px 24px;
+        }
+
+        .ft-links,
+        .ft-legal {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 18px;
+        }
+
+        footer a {
             color: var(--text-secondary);
-            font-family: var(--font-mono);
-            font-size: 14px;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.5s forwards;
+            text-decoration: none;
+            transition: color 0.18s ease;
+        }
+
+        footer a:hover {
+            color: var(--text-primary);
+        }
+
+        .ft-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            opacity: 0.85;
         }
 
         .footer-tagline {
@@ -1491,9 +1534,9 @@
         /* ── RESPONSIVE ── */
         @media (min-width: 1600px) and (hover: none),
                (min-width: 1600px) and (pointer: coarse) {
-            .container {
-                max-width: clamp(1280px, 55vw, 1800px);
-                padding: clamp(28px, 1.5vw, 44px);
+            :root {
+                --page-max: clamp(1280px, 55vw, 1800px);
+                --page-gutter: clamp(28px, 1.5vw, 44px);
             }
 
             header { padding: clamp(44px, 3vw, 72px) 0; }
@@ -1575,11 +1618,11 @@
         }
 
         @media (max-width: 768px) {
-            .container { padding: 15px; }
+            .container { padding: 0 var(--page-gutter) 16px; }
             header { padding: 20px 0; }
             .header-controls { gap: 8px; }
             .language-switcher { margin-top: 1px; }
-            .hero { padding: 40px 0 12px; }
+            .hero { padding: var(--page-top) 0 12px; }
             .hero h1 { letter-spacing: -1px; }
             .hero .subtitle { font-size: 14px; }
             .hero .description { font-size: 15px; }
@@ -1598,7 +1641,8 @@
             .hero-widget { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 0; }
             .ms-widget { max-width: 310px; }
             .ms-foot { letter-spacing: 1.6px; }
-            footer { flex-direction: column; align-items: flex-start; margin-top: 60px; }
+            footer { margin-top: 40px; padding: 28px 0 32px; gap: 16px; }
+            .ft-top, .ft-meta { flex-direction: column; align-items: flex-start; gap: 12px; }
             .contact-info {
                 flex-direction: column;
                 align-items: flex-start; /* если хочешь по центру — поставь center */

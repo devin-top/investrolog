@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 import build_market_pages as bmp
+from site_header import NAV_SCRIPT_TAG
 
 HEAD = (bmp.ROOT / "index.html").read_text(encoding="utf-8")
 SNAPSHOT = json.loads((bmp.ROOT / "next" / "snapshot.json").read_text(encoding="utf-8"))
@@ -100,7 +101,7 @@ class BuildTest(unittest.TestCase):
             self.assertEqual(page.count("<script"), 4, path)
             self.assertEqual(page.count('<script type="application/ld+json">'), 1, path)
             self.assertEqual(page.count('<script defer src="/js/umami-investrolog.js"></script>'), 1, path)
-            self.assertEqual(page.count('<script defer src="/js/nav.js?v=1"></script>'), 1, path)
+            self.assertEqual(page.count(NAV_SCRIPT_TAG), 1, path)
             self.assertNotIn("<script src", page, path)
 
     def test_languages(self):
