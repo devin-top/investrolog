@@ -436,7 +436,7 @@ def document(lang, title, description, path, head_links, body, robots=None, trai
         "document.querySelector('meta[name=\"theme-color\"]').setAttribute('content','#f2f0eb')}"
         "var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));"
         "if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>",
-        '<link href="/css/matrix.css?v=7" rel="stylesheet"/>',
+        '<link href="/css/matrix.css?v=15" rel="stylesheet"/>',
         '<script defer src="/js/umami-investrolog.js"></script>',
         NAV_SCRIPT_TAG,
         "</head>",

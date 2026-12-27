@@ -1,8 +1,8 @@
 /* NG NYMEX ↔ MOEX calculator — inherits InvestroLog dark/light tokens */
 .ngb {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 36px 0 72px;
+    max-width: none;
+    margin: 0;
+    padding: var(--page-top) 0 72px;
 }
 
 .ngb-nav {
@@ -44,10 +44,10 @@
 
 .ngb-title {
     font-family: var(--font-sans);
-    font-size: clamp(1.65rem, 3.6vw, 2.35rem);
-    font-weight: 500;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
+    font-size: clamp(26px, 3.2vw, 34px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.6px;
     margin-bottom: 10px;
 }
 
