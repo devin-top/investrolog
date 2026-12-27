@@ -36,22 +36,6 @@
         "ru": "Цена выше VWAP, скользящие выстроены вверх: внутридневной режим бычий.",
         "en": "Price is above VWAP and the moving averages are stacked up: the intraday regime is bullish."
       }
-    },
-    "CC": {
-      "signal": 0,
-      "metric": "> VWAP",
-      "note": {
-        "ru": "Направленного внутридневного режима нет: рынок в диапазоне или сигналы расходятся.",
-        "en": "No directional intraday regime: the market is ranging or the signals disagree."
-      }
-    },
-    "KC": {
-      "signal": 1,
-      "metric": "> VWAP",
-      "note": {
-        "ru": "Цена выше VWAP, скользящие выстроены вверх: внутридневной режим бычий.",
-        "en": "Price is above VWAP and the moving averages are stacked up: the intraday regime is bullish."
-      }
     }
   }
 }
