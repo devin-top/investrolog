@@ -212,6 +212,15 @@
       if (!sections.length) return;
       var nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
       if (nearBottom) {
+        var hashId = location.hash ? location.hash.slice(1) : '';
+        var hashItem = hashId && sections.filter(function (s) { return s.el.id === hashId; })[0];
+        if (hashItem) {
+          var rect = hashItem.el.getBoundingClientRect();
+          if (rect.top >= 0 && rect.top < window.innerHeight) {
+            setActiveToc(hashId);
+            return;
+          }
+        }
         setActiveToc(sections[sections.length - 1].el.id);
         return;
       }
@@ -235,6 +244,7 @@
       sections.forEach(function (s) { obs.observe(s.el); });
     }
     window.addEventListener('scroll', syncTocFromScroll, { passive: true });
+    window.addEventListener('hashchange', syncTocFromScroll);
     syncTocFromScroll();
   }
 })();
