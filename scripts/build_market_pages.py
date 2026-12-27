@@ -16,7 +16,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from site_header import NAV_SCRIPT_TAG, render_header
+from site_header import ASSET_VERSIONS, NAV_SCRIPT_TAG, render_header
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_DIR = ROOT / "next" / "archive"
@@ -436,7 +436,7 @@ def document(lang, title, description, path, head_links, body, robots=None, trai
         "document.querySelector('meta[name=\"theme-color\"]').setAttribute('content','#f2f0eb')}"
         "var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));"
         "if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>",
-        '<link href="/css/matrix.css?v=15" rel="stylesheet"/>',
+        f'<link href="/css/matrix.css?v={ASSET_VERSIONS["/css/matrix.css"]}" rel="stylesheet"/>',
         '<script defer src="/js/umami-investrolog.js"></script>',
         NAV_SCRIPT_TAG,
         "</head>",
