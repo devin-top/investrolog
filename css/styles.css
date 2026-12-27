@@ -58,8 +58,8 @@
             --font-sans: 'Geologica', -apple-system, BlinkMacSystemFont, sans-serif;
             --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
             --font-display: 'Syne', sans-serif;
-            --page-max: 1120px;
-            --page-gutter: 24px;
+            --page-max: 1000px;
+            --page-gutter: 20px;
             --page-top: 32px;
             --bar-h: 56px;
             transition: --signal-accent 0.5s ease, --session-halo 0.5s ease;
