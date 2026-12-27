@@ -19,8 +19,13 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 from site_header import ASSET_VERSIONS, render_header
 
-HEADER_RE = re.compile(r'<header class="site-bar"[^>]*>.*?</header>', re.S)
+HEADER_RE = re.compile(r'<header\b[^>]*\bclass="[^"]*\bsite-bar\b[^"]*"[^>]*>.*?</header>', re.S)
 ASSET_VER_RE = re.compile(r'(/(?:css|js)/[a-z0-9._-]+)\?v=([0-9]+)')
+NO_HEADER_PAGES = frozenset({
+    "404.html",
+    "terminal/options/index.html",
+    "en/terminal/options/index.html",
+})
 
 
 def iter_html_pages(root: Path = ROOT) -> list[Path]:
@@ -105,7 +110,7 @@ def header_params_for(rel_posix: str) -> dict:
     }
 
 
-def sync_page_text(rel_posix: str, text: str, versions: dict[str, int] = ASSET_VERSIONS) -> tuple[str, list[str]]:
+def sync_page_text(rel_posix: str, text: str, versions: dict[str, int] = ASSET_VERSIONS) -> tuple[str, list[str], bool]:
     unknown: list[str] = []
 
     def replace_asset(match: re.Match[str]) -> str:
@@ -117,11 +122,14 @@ def sync_page_text(rel_posix: str, text: str, versions: dict[str, int] = ASSET_V
 
     updated = ASSET_VER_RE.sub(replace_asset, text)
 
+    missing_header = False
     if HEADER_RE.search(updated):
         expected_header = render_header(**header_params_for(rel_posix))
         updated = HEADER_RE.sub(lambda _: expected_header, updated, count=1)
+    elif rel_posix not in NO_HEADER_PAGES:
+        missing_header = True
 
-    return updated, sorted(set(unknown))
+    return updated, sorted(set(unknown)), missing_header
 
 
 def verify_assets_exist(root: Path = ROOT, versions: dict[str, int] = ASSET_VERSIONS) -> list[str]:
@@ -143,14 +151,17 @@ def sync_all(root: Path = ROOT, check: bool = False, versions: dict[str, int] = 
     pages = iter_html_pages(root)
     stale: list[str] = []
     unknown_refs: list[tuple[str, list[str]]] = []
+    missing_headers: list[str] = []
     changed = 0
 
     for path in pages:
         rel = path.relative_to(root).as_posix()
         original = path.read_text(encoding="utf-8")
-        updated, unknown = sync_page_text(rel, original, versions)
+        updated, unknown, missing_header = sync_page_text(rel, original, versions)
         if unknown:
             unknown_refs.append((rel, unknown))
+        if missing_header:
+            missing_headers.append(rel)
         if updated != original:
             if check:
                 stale.append(rel)
@@ -161,6 +172,11 @@ def sync_all(root: Path = ROOT, check: bool = False, versions: dict[str, int] = 
     if unknown_refs:
         for rel, assets in unknown_refs:
             print(f"{rel}: versioned asset not in ASSET_VERSIONS: {', '.join(assets)}", file=sys.stderr)
+        return 1
+
+    if missing_headers:
+        for rel in missing_headers:
+            print(f"{rel}: missing <header class=\"site-bar\">", file=sys.stderr)
         return 1
 
     if check:

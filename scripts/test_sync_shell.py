@@ -84,6 +84,36 @@ class SyncShellTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(sync_shell.sync_all(Path(tmp), check=True, versions=versions), 1)
 
+    def test_missing_header_on_regular_page_fails_but_exempt_page_passes(self):
+        versions = {"/css/styles.css": 1}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "css").mkdir()
+            (root / "css" / "styles.css").write_text("", encoding="utf-8")
+            (root / "404.html").write_text('<link href="/css/styles.css?v=1"/>', encoding="utf-8")
+            self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 0)
+
+            (root / "methodology").mkdir()
+            (root / "methodology" / "index.html").write_text('<link href="/css/styles.css?v=1"/>', encoding="utf-8")
+            self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 1)
+
+    def test_reordered_header_attributes_are_detected_and_synced(self):
+        versions = {"/css/styles.css": 1}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "css").mkdir()
+            (root / "css" / "styles.css").write_text("", encoding="utf-8")
+            (root / "methodology").mkdir()
+            page = root / "methodology" / "index.html"
+            page.write_text(
+                '<link href="/css/styles.css?v=1"/>'
+                '<header data-active="methodology" class="site-bar">old</header>',
+                encoding="utf-8",
+            )
+            self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 1)
+            self.assertEqual(sync_shell.sync_all(root, check=False, versions=versions), 0)
+            self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 0)
+
 
 if __name__ == "__main__":
     unittest.main()
