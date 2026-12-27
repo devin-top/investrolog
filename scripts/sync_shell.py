@@ -17,12 +17,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from site_header import ASSET_VERSIONS, render_header
+from site_header import ASSET_VERSIONS, render_footer, render_header
 
 HEADER_RE = re.compile(r'<header\b[^>]*\bclass="[^"]*\bsite-bar\b[^"]*"[^>]*>.*?</header>', re.S)
+FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 ASSET_VER_RE = re.compile(r'(/(?:css|js)/[a-z0-9._-]+)\?v=([0-9]+)')
-NO_HEADER_PAGES = frozenset({
-    "404.html",
+NO_SHELL_PAGES = frozenset({
     "terminal/options/index.html",
     "en/terminal/options/index.html",
 })
@@ -53,6 +53,17 @@ def header_params_for(rel_posix: str) -> dict:
         ru_path = "/"
     en_path = norm if is_en else ("/en" + norm)
 
+    if rel_posix == "404.html":
+        return {
+            "lang": "ru",
+            "active": "",
+            "ru_href": "/",
+            "en_href": "/en/",
+            "current_path": "/404.html",
+            "home_intro": False,
+            "show_music": False,
+            "theme_mode": "nav",
+        }
     if rel_posix == "ng-moex/index.html":
         return {
             "lang": "ru",
@@ -110,11 +121,13 @@ def header_params_for(rel_posix: str) -> dict:
     }
 
 
-def sync_page_text(rel_posix: str, text: str, versions: dict[str, int] = ASSET_VERSIONS) -> tuple[str, list[str], bool]:
+def sync_page_text(
+    rel_posix: str, text: str, versions: dict[str, int] = ASSET_VERSIONS
+) -> tuple[str, list[str], bool, bool]:
     unknown: list[str] = []
 
     def replace_asset(match: re.Match[str]) -> str:
-        asset, current = match.group(1), match.group(2)
+        asset = match.group(1)
         if asset not in versions:
             unknown.append(asset)
             return match.group(0)
@@ -123,13 +136,21 @@ def sync_page_text(rel_posix: str, text: str, versions: dict[str, int] = ASSET_V
     updated = ASSET_VER_RE.sub(replace_asset, text)
 
     missing_header = False
-    if HEADER_RE.search(updated):
-        expected_header = render_header(**header_params_for(rel_posix))
-        updated = HEADER_RE.sub(lambda _: expected_header, updated, count=1)
-    elif rel_posix not in NO_HEADER_PAGES:
-        missing_header = True
+    missing_footer = False
+    if rel_posix not in NO_SHELL_PAGES:
+        params = header_params_for(rel_posix)
+        if HEADER_RE.search(updated):
+            expected_header = render_header(**params)
+            updated = HEADER_RE.sub(lambda _: expected_header, updated, count=1)
+        else:
+            missing_header = True
+        if FOOTER_RE.search(updated):
+            expected_footer = render_footer(params["lang"])
+            updated = FOOTER_RE.sub(lambda _: expected_footer, updated, count=1)
+        else:
+            missing_footer = True
 
-    return updated, sorted(set(unknown)), missing_header
+    return updated, sorted(set(unknown)), missing_header, missing_footer
 
 
 def verify_assets_exist(root: Path = ROOT, versions: dict[str, int] = ASSET_VERSIONS) -> list[str]:
@@ -152,16 +173,19 @@ def sync_all(root: Path = ROOT, check: bool = False, versions: dict[str, int] = 
     stale: list[str] = []
     unknown_refs: list[tuple[str, list[str]]] = []
     missing_headers: list[str] = []
+    missing_footers: list[str] = []
     changed = 0
 
     for path in pages:
         rel = path.relative_to(root).as_posix()
         original = path.read_text(encoding="utf-8")
-        updated, unknown, missing_header = sync_page_text(rel, original, versions)
+        updated, unknown, missing_header, missing_footer = sync_page_text(rel, original, versions)
         if unknown:
             unknown_refs.append((rel, unknown))
         if missing_header:
             missing_headers.append(rel)
+        if missing_footer:
+            missing_footers.append(rel)
         if updated != original:
             if check:
                 stale.append(rel)
@@ -176,7 +200,12 @@ def sync_all(root: Path = ROOT, check: bool = False, versions: dict[str, int] = 
 
     if missing_headers:
         for rel in missing_headers:
-            print(f"{rel}: missing <header class=\"site-bar\">", file=sys.stderr)
+            print(f'{rel}: missing <header class="site-bar">', file=sys.stderr)
+        return 1
+
+    if missing_footers:
+        for rel in missing_footers:
+            print(f"{rel}: missing <footer>", file=sys.stderr)
         return 1
 
     if check:

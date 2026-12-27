@@ -52,7 +52,7 @@ class SyncShellTests(unittest.TestCase):
                 '<!doctype html><head>'
                 '<link href="/css/styles.css?v=1" rel="stylesheet"/>'
                 '<script defer src="/js/nav.js?v=1"></script>'
-                '</head><body><header class="site-bar" data-active="old">stale</header><main/></body>',
+                '</head><body><header class="site-bar" data-active="old">stale</header><main/><footer>old</footer></body>',
                 encoding="utf-8",
             )
             # next/ redirect stubs must be ignored
@@ -68,6 +68,7 @@ class SyncShellTests(unittest.TestCase):
             self.assertIn("/css/styles.css?v=99", synced)
             self.assertIn("/js/nav.js?v=2", synced)
             self.assertIn(site_header.render_header(**sync_shell.header_params_for("methodology/index.html")), synced)
+            self.assertIn(site_header.render_footer("ru"), synced)
             self.assertEqual(stub.read_text(encoding="utf-8"), '<link href="/css/styles.css?v=1"/>')
 
     def test_unknown_versioned_asset_fails_check(self):
@@ -84,13 +85,16 @@ class SyncShellTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(sync_shell.sync_all(Path(tmp), check=True, versions=versions), 1)
 
-    def test_missing_header_on_regular_page_fails_but_exempt_page_passes(self):
+    def test_missing_header_or_footer_fails_but_exempt_page_passes(self):
         versions = {"/css/styles.css": 1}
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root / "css").mkdir()
             (root / "css" / "styles.css").write_text("", encoding="utf-8")
-            (root / "404.html").write_text('<link href="/css/styles.css?v=1"/>', encoding="utf-8")
+            (root / "terminal" / "options").mkdir(parents=True)
+            (root / "terminal" / "options" / "index.html").write_text(
+                '<link href="/css/styles.css?v=1"/>', encoding="utf-8"
+            )
             self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 0)
 
             (root / "methodology").mkdir()
@@ -107,7 +111,8 @@ class SyncShellTests(unittest.TestCase):
             page = root / "methodology" / "index.html"
             page.write_text(
                 '<link href="/css/styles.css?v=1"/>'
-                '<header data-active="methodology" class="site-bar">old</header>',
+                '<header data-active="methodology" class="site-bar">old</header>'
+                '<footer>old</footer>',
                 encoding="utf-8",
             )
             self.assertEqual(sync_shell.sync_all(root, check=True, versions=versions), 1)

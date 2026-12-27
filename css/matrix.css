@@ -635,6 +635,7 @@
     color: var(--text-secondary);
 }
 .doc-toc a {
+    position: relative;
     display: block;
     padding: 5px 0;
     font-size: 13px;
@@ -644,6 +645,20 @@
     transition: color 0.18s ease;
 }
 .doc-toc a:hover { color: var(--text-primary); }
+.doc-toc a.is-active {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+.doc-toc a.is-active::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--signal-accent);
+}
 @media (max-width: 900px) {
     .doc-grid { grid-template-columns: 1fr; gap: 0; margin-top: 22px; padding-top: 22px; }
     .doc-toc { display: none; }

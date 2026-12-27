@@ -187,7 +187,64 @@
   // Persist explicit language choice
   bar.querySelectorAll('[data-language-link]').forEach(function (link) {
     link.addEventListener('click', function () {
-      try { localStorage.setItem('site-lang', link.getAttribute('lang') || 'ru'); } catch (e) {}
+      try { localStorage.setItem('ms-lang', link.getAttribute('hreflang') || link.getAttribute('lang') || 'ru'); } catch (e) {}
     });
   });
+
+  // Scroll-spy for sticky documentation table of contents (.doc-toc)
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.doc-toc a[href^="#"]'));
+  if (tocLinks.length) {
+    var sections = tocLinks.map(function (a) {
+      var id = a.getAttribute('href').slice(1);
+      return { link: a, el: document.getElementById(id) };
+    }).filter(function (item) { return item.el; });
+
+    var setActiveToc = function (id) {
+      tocLinks.forEach(function (a) {
+        var on = a.getAttribute('href') === '#' + id;
+        a.classList.toggle('is-active', on);
+        if (on) a.setAttribute('aria-current', 'location');
+        else a.removeAttribute('aria-current');
+      });
+    };
+
+    var syncTocFromScroll = function () {
+      if (!sections.length) return;
+      var nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+      if (nearBottom) {
+        var hashId = location.hash ? location.hash.slice(1) : '';
+        var hashItem = hashId && sections.filter(function (s) { return s.el.id === hashId; })[0];
+        if (hashItem) {
+          var rect = hashItem.el.getBoundingClientRect();
+          if (rect.top >= 0 && rect.top < window.innerHeight) {
+            setActiveToc(hashId);
+            return;
+          }
+        }
+        setActiveToc(sections[sections.length - 1].el.id);
+        return;
+      }
+      var threshold = 112;
+      var current = sections[0].el.id;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.getBoundingClientRect().top <= threshold) {
+          current = sections[i].el.id;
+        } else {
+          break;
+        }
+      }
+      setActiveToc(current);
+    };
+
+    if ('IntersectionObserver' in window && sections.length) {
+      var obs = new IntersectionObserver(syncTocFromScroll, {
+        rootMargin: '-88px 0px -65% 0px',
+        threshold: [0, 1]
+      });
+      sections.forEach(function (s) { obs.observe(s.el); });
+    }
+    window.addEventListener('scroll', syncTocFromScroll, { passive: true });
+    window.addEventListener('hashchange', syncTocFromScroll);
+    syncTocFromScroll();
+  }
 })();
