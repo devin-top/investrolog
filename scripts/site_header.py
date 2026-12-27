@@ -1,7 +1,25 @@
 #!/usr/bin/env python3
-"""Canonical unified site header (<header class="site-bar">) shared by pages and builders."""
+"""Canonical unified site header (<header class="site-bar">) and asset versions shared by pages and builders."""
 
-NAV_SCRIPT_TAG = '<script defer src="/js/nav.js?v=1"></script>'
+ASSET_VERSIONS = {
+    "/css/fonts.css": 1,
+    "/css/home.css": 11,
+    "/css/matrix.css": 15,
+    "/css/ng-moex.css": 20,
+    "/css/styles.css": 33,
+    "/css/terminal-options.css": 15,
+    "/css/terminal-showcase.css": 14,
+    "/js/main.js": 30,
+    "/js/matrix.js": 7,
+    "/js/mcp-demo.js": 3,
+    "/js/nav.js": 1,
+    "/js/ng-moex-card.js": 5,
+    "/js/ng-moex.js": 26,
+    "/js/terminal-options.js": 21,
+    "/js/terminal.js": 27,
+}
+
+NAV_SCRIPT_TAG = f'<script defer src="/js/nav.js?v={ASSET_VERSIONS["/js/nav.js"]}"></script>'
 
 LOGO_SVG = (
     '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 32 32">'

@@ -16,6 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
+      - name: Verify shared header and asset versions across HTML pages
+        run: python3 scripts/sync_shell.py --check
+
+      - name: Test the shared shell sync script
+        run: cd scripts && python3 test_sync_shell.py
+
       - name: Verify generated pages and SEO
         run: python3 scripts/build_locales.py --check
 
@@ -44,6 +50,9 @@ jobs:
       - name: Test the market history pages
         run: cd scripts && python3 test_build_market_pages.py
 
+      - name: Verify the generated consensus journal pages
+        run: python3 scripts/build_track.py --check
+
       - name: Test the consensus journal
         run: cd scripts && python3 test_build_track.py
 
@@ -62,3 +71,7 @@ jobs:
         run: cd scripts && python3 test_build_terminal_options.py
       - name: Test the weekly letter
         run: cd scripts && python3 test_weekly_letter_function.py
+      - name: Test the MCP server function
+        run: cd scripts && python3 test_mcp_function.py
+      - name: Test the cloud function release script
+        run: cd scripts && python3 test_release_function.py
