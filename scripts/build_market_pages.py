@@ -16,7 +16,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from site_header import ASSET_VERSIONS, NAV_SCRIPT_TAG, render_header
+from site_header import ASSET_VERSIONS, NAV_SCRIPT_TAG, render_footer, render_header
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE_DIR = ROOT / "next" / "archive"
@@ -453,10 +453,7 @@ def document(lang, title, description, path, head_links, body, robots=None, trai
         '<main class="mh">',
         *body,
         "</main>",
-        "<footer>",
-        "<span>© 2026 InvestroLog × DataMatrix</span>",
-        f'<span class="footer-tagline">{esc(t["tagline"])}</span>',
-        "</footer>",
+        render_footer(lang),
         "</div>",
         "</body>",
         "</html>",

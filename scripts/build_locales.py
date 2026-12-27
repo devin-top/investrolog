@@ -7,7 +7,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from site_header import render_header
+from site_header import render_footer, render_header
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +17,7 @@ HOME_LOCALE_PATH = ROOT / "locales" / "home.en.json"
 OUTPUT_PATH = ROOT / "en" / "index.html"
 LANGUAGE_REDIRECT_RE = re.compile(r"<script data-lang-redirect>.*?</script>\n", re.S)
 SITE_BAR_RE = re.compile(r'<header class="site-bar"[^>]*>.*?</header>', re.S)
+FOOTER_RE = re.compile(r"<footer>.*?</footer>", re.S)
 CYRILLIC_RE = re.compile(r"[\u0400-\u04FF]+[^<>\n\"]*")
 
 
@@ -103,6 +104,9 @@ def render_english(source, locale, own):
     )
     if bars != 1:
         raise ValueError(f"Expected one site-bar header, found {bars}")
+    html, footers = FOOTER_RE.subn(lambda _: render_footer("en"), html)
+    if footers != 1:
+        raise ValueError(f"Expected one footer, found {footers}")
     for source_text, target_text in structural_replacements:
         html = replace_once(html, source_text, target_text)
 
