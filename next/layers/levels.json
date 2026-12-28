@@ -5,6 +5,14 @@
   "report_date": "2026-12-27",
   "valid_until": "2026-12-30",
   "cells": {
+    "NG": {
+      "signal": -1,
+      "metric": "< VWAP",
+      "note": {
+        "ru": "Цена ниже VWAP, скользящие выстроены вниз: внутридневной режим медвежий.",
+        "en": "Price is below VWAP and the moving averages are stacked down: the intraday regime is bearish."
+      }
+    },
     "CL": {
       "signal": -1,
       "metric": "< VWAP",
