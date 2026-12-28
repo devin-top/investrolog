@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-28",
-  "captured_at": "2026-12-28T00:12:56Z",
+  "captured_at": "2026-12-28T07:20:28Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -13,7 +13,7 @@
     },
     "sentiment": {
       "votes": true,
-      "report_date": "2026-12-27"
+      "report_date": "2026-12-28"
     },
     "flow": {
       "votes": true,
@@ -21,11 +21,11 @@
     },
     "levels": {
       "votes": true,
-      "report_date": null
+      "report_date": "2026-12-28"
     },
     "moex": {
       "votes": false,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-25"
     },
     "vol": {
       "votes": false,
@@ -52,18 +52,18 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 59%",
-            "en": "bears 59%"
+            "ru": "быки 51%",
+            "en": "bulls 51%"
           }
         },
         "flow": {
           "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "metric": "×4.2"
         },
-        "levels": null,
+        "levels": {
+          "signal": -1,
+          "metric": "< VWAP"
+        },
         "moex": {
           "level": 1,
           "metric": {
@@ -78,9 +78,9 @@
       },
       "consensus": {
         "bull": 2,
-        "bear": 0,
+        "bear": 1,
         "lead": 2,
-        "total": 4,
+        "total": 5,
         "dir": "bull",
         "aligned": false
       }
@@ -100,12 +100,12 @@
         },
         "flow": {
           "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "metric": "×3.7"
         },
-        "levels": null,
+        "levels": {
+          "signal": -1,
+          "metric": "< VWAP"
+        },
         "moex": {
           "level": 0,
           "metric": {
@@ -120,10 +120,10 @@
       },
       "consensus": {
         "bull": 1,
-        "bear": 1,
-        "lead": 1,
-        "total": 4,
-        "dir": "flat",
+        "bear": 2,
+        "lead": 2,
+        "total": 5,
+        "dir": "bear",
         "aligned": false
       }
     },
@@ -140,23 +140,23 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 54%",
-            "en": "bears 54%"
+            "ru": "медведи 61%",
+            "en": "bears 61%"
           }
         },
         "flow": {
-          "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "signal": -1,
+          "metric": "×8.0"
         },
-        "levels": null,
+        "levels": {
+          "signal": 0,
+          "metric": "< VWAP"
+        },
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p90",
-            "en": "INST p90"
+            "ru": "ЮЛ p98",
+            "en": "INST p98"
           }
         },
         "vol": {
@@ -166,10 +166,10 @@
       },
       "consensus": {
         "bull": 0,
-        "bear": 0,
-        "lead": 0,
-        "total": 4,
-        "dir": "flat",
+        "bear": 1,
+        "lead": 1,
+        "total": 5,
+        "dir": "bear",
         "aligned": false
       }
     },
@@ -184,21 +184,28 @@
           "metric": "RR p54"
         },
         "sentiment": {
-          "signal": 0
+          "signal": 0,
+          "metric": {
+            "ru": "быки 60%",
+            "en": "bulls 60%"
+          }
         },
         "flow": {
           "signal": 0,
+          "metric": "×18.6"
+        },
+        "levels": {
+          "signal": 0,
           "metric": {
-            "ru": "тихо",
-            "en": "quiet"
+            "ru": "у VWAP",
+            "en": "at VWAP"
           }
         },
-        "levels": null,
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p8",
-            "en": "INST p8"
+            "ru": "ЮЛ p7",
+            "en": "INST p7"
           }
         },
         "vol": {
@@ -210,7 +217,7 @@
         "bull": 1,
         "bear": 0,
         "lead": 1,
-        "total": 4,
+        "total": 5,
         "dir": "bull",
         "aligned": false
       }
