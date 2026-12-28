@@ -2,39 +2,39 @@
   "schema": 1,
   "layer": "flow",
   "source": "Cloud Detected",
-  "report_date": "2026-12-27",
-  "valid_until": "2026-12-30",
+  "report_date": "2026-12-28",
+  "valid_until": "2026-12-31",
   "cells": {
     "NG": {
-      "signal": 0,
-      "metric": "×4.2",
+      "signal": -1,
+      "metric": "×4.7",
       "note": {
-        "ru": "Всплесков объёма за сутки: 1, перевеса одной стороны нет; крупнейший — ×4.2 к среднему объёму.",
-        "en": "Volume spikes over the last day: 1, neither side dominates; the largest was ×4.2 the average volume."
+        "ru": "Всплесков объёма за сутки: 13, перевес на стороне продажи; крупнейший — ×4.7 к среднему объёму.",
+        "en": "Volume spikes over the last day: 13, the balance favours sellers; the largest was ×4.7 the average volume."
       }
     },
     "CL": {
-      "signal": 0,
-      "metric": "×3.7",
+      "signal": 1,
+      "metric": "×5.4",
       "note": {
-        "ru": "Всплесков объёма за сутки: 2, перевеса одной стороны нет; крупнейший — ×3.7 к среднему объёму. Данные по Brent.",
-        "en": "Volume spikes over the last day: 2, neither side dominates; the largest was ×3.7 the average volume. Based on Brent."
+        "ru": "Всплесков объёма за сутки: 7, перевес на стороне покупки; крупнейший — ×5.4 к среднему объёму. Данные по Brent.",
+        "en": "Volume spikes over the last day: 7, the balance favours buyers; the largest was ×5.4 the average volume. Based on Brent."
       }
     },
     "GC": {
       "signal": -1,
       "metric": "×8.0",
       "note": {
-        "ru": "Всплесков объёма за сутки: 4, перевес на стороне продажи; крупнейший — ×8.0 к среднему объёму.",
-        "en": "Volume spikes over the last day: 4, the balance favours sellers; the largest was ×8.0 the average volume."
+        "ru": "Всплесков объёма за сутки: 7, перевес на стороне продажи; крупнейший — ×8.0 к среднему объёму.",
+        "en": "Volume spikes over the last day: 7, the balance favours sellers; the largest was ×8.0 the average volume."
       }
     },
     "SI": {
       "signal": 0,
       "metric": "×18.6",
       "note": {
-        "ru": "Всплесков объёма за сутки: 13, перевеса одной стороны нет; крупнейший — ×18.6 к среднему объёму.",
-        "en": "Volume spikes over the last day: 13, neither side dominates; the largest was ×18.6 the average volume."
+        "ru": "Всплесков объёма за сутки: 29, перевеса одной стороны нет; крупнейший — ×18.6 к среднему объёму.",
+        "en": "Volume spikes over the last day: 29, neither side dominates; the largest was ×18.6 the average volume."
       }
     },
     "CC": {
