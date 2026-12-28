@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-28",
-  "captured_at": "2026-12-28T04:25:56Z",
+  "captured_at": "2026-12-28T04:45:38Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -25,7 +25,7 @@
     },
     "moex": {
       "votes": false,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-25"
     },
     "vol": {
       "votes": false,
@@ -158,8 +158,8 @@
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p90",
-            "en": "INST p90"
+            "ru": "ЮЛ p98",
+            "en": "INST p98"
           }
         },
         "vol": {
@@ -204,8 +204,8 @@
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p8",
-            "en": "INST p8"
+            "ru": "ЮЛ p7",
+            "en": "INST p7"
           }
         },
         "vol": {
