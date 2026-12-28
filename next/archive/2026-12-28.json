@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-28",
-  "captured_at": "2026-12-28T02:25:42Z",
+  "captured_at": "2026-12-28T03:25:34Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -21,7 +21,7 @@
     },
     "levels": {
       "votes": true,
-      "report_date": null
+      "report_date": "2026-12-27"
     },
     "moex": {
       "votes": false,
@@ -52,8 +52,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 59%",
-            "en": "bears 59%"
+            "ru": "медведи 63%",
+            "en": "bears 63%"
           }
         },
         "flow": {
@@ -105,7 +105,10 @@
             "en": "quiet"
           }
         },
-        "levels": null,
+        "levels": {
+          "signal": -1,
+          "metric": "< VWAP"
+        },
         "moex": {
           "level": 0,
           "metric": {
@@ -120,10 +123,10 @@
       },
       "consensus": {
         "bull": 1,
-        "bear": 1,
-        "lead": 1,
-        "total": 4,
-        "dir": "flat",
+        "bear": 2,
+        "lead": 2,
+        "total": 5,
+        "dir": "bear",
         "aligned": false
       }
     },
@@ -138,11 +141,7 @@
           "metric": "RR p40"
         },
         "sentiment": {
-          "signal": 0,
-          "metric": {
-            "ru": "медведи 56%",
-            "en": "bears 56%"
-          }
+          "signal": 0
         },
         "flow": {
           "signal": 0,
@@ -151,7 +150,10 @@
             "en": "quiet"
           }
         },
-        "levels": null,
+        "levels": {
+          "signal": 1,
+          "metric": "> VWAP"
+        },
         "moex": {
           "level": 2,
           "metric": {
@@ -165,11 +167,11 @@
         }
       },
       "consensus": {
-        "bull": 0,
+        "bull": 1,
         "bear": 0,
-        "lead": 0,
-        "total": 4,
-        "dir": "flat",
+        "lead": 1,
+        "total": 5,
+        "dir": "bull",
         "aligned": false
       }
     },
@@ -184,7 +186,11 @@
           "metric": "RR p54"
         },
         "sentiment": {
-          "signal": 0
+          "signal": 0,
+          "metric": {
+            "ru": "медведи 75%",
+            "en": "bears 75%"
+          }
         },
         "flow": {
           "signal": 0,
@@ -193,7 +199,10 @@
             "en": "quiet"
           }
         },
-        "levels": null,
+        "levels": {
+          "signal": 1,
+          "metric": "> VWAP"
+        },
         "moex": {
           "level": 2,
           "metric": {
@@ -207,10 +216,10 @@
         }
       },
       "consensus": {
-        "bull": 1,
+        "bull": 2,
         "bear": 0,
-        "lead": 1,
-        "total": 4,
+        "lead": 2,
+        "total": 5,
         "dir": "bull",
         "aligned": false
       }

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "layer": "levels",
+  "source": "Market Desk",
+  "report_date": "2026-12-27",
+  "valid_until": "2026-12-30",
+  "cells": {
+    "CL": {
+      "signal": -1,
+      "metric": "< VWAP",
+      "note": {
+        "ru": "Цена ниже VWAP, скользящие выстроены вниз: внутридневной режим медвежий.",
+        "en": "Price is below VWAP and the moving averages are stacked down: the intraday regime is bearish."
+      }
+    },
+    "GC": {
+      "signal": 1,
+      "metric": "> VWAP",
+      "note": {
+        "ru": "Цена выше VWAP, скользящие выстроены вверх: внутридневной режим бычий.",
+        "en": "Price is above VWAP and the moving averages are stacked up: the intraday regime is bullish."
+      }
+    },
+    "SI": {
+      "signal": 1,
+      "metric": "> VWAP",
+      "note": {
+        "ru": "Цена выше VWAP, скользящие выстроены вверх: внутридневной режим бычий.",
+        "en": "Price is above VWAP and the moving averages are stacked up: the intraday regime is bullish."
+      }
+    }
+  }
+}
