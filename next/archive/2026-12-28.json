@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-28",
-  "captured_at": "2026-12-28T03:45:37Z",
+  "captured_at": "2026-12-28T04:05:36Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -21,7 +21,7 @@
     },
     "levels": {
       "votes": true,
-      "report_date": "2026-12-27"
+      "report_date": "2026-12-28"
     },
     "moex": {
       "votes": false,
@@ -103,10 +103,7 @@
         },
         "flow": {
           "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "metric": "×3.1"
         },
         "levels": {
           "signal": -1,
@@ -147,11 +144,8 @@
           "signal": 0
         },
         "flow": {
-          "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "signal": -1,
+          "metric": "×8.0"
         },
         "levels": {
           "signal": 1,
@@ -171,10 +165,10 @@
       },
       "consensus": {
         "bull": 1,
-        "bear": 0,
+        "bear": 1,
         "lead": 1,
         "total": 5,
-        "dir": "bull",
+        "dir": "flat",
         "aligned": false
       }
     },
@@ -196,11 +190,8 @@
           }
         },
         "flow": {
-          "signal": 0,
-          "metric": {
-            "ru": "тихо",
-            "en": "quiet"
-          }
+          "signal": -1,
+          "metric": "×3.3"
         },
         "levels": {
           "signal": 1,
@@ -220,7 +211,7 @@
       },
       "consensus": {
         "bull": 2,
-        "bear": 0,
+        "bear": 1,
         "lead": 2,
         "total": 5,
         "dir": "bull",
