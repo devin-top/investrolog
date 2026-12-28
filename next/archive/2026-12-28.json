@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-28",
-  "captured_at": "2026-12-28T01:25:39Z",
+  "captured_at": "2026-12-28T02:25:42Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -138,7 +138,11 @@
           "metric": "RR p40"
         },
         "sentiment": {
-          "signal": 0
+          "signal": 0,
+          "metric": {
+            "ru": "медведи 56%",
+            "en": "bears 56%"
+          }
         },
         "flow": {
           "signal": 0,
