@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T04:25:39Z",
+  "captured_at": "2026-12-29T04:49:03Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -9,7 +9,7 @@
     },
     "options": {
       "votes": true,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-28"
     },
     "sentiment": {
       "votes": true,
@@ -29,7 +29,7 @@
     },
     "vol": {
       "votes": false,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-28"
     }
   },
   "regime": {
@@ -47,7 +47,7 @@
         },
         "options": {
           "signal": 1,
-          "metric": "RR p100"
+          "metric": "RR p98"
         },
         "sentiment": {
           "signal": 0,
@@ -139,7 +139,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p40"
+          "metric": "RR p38"
         },
         "sentiment": {
           "signal": 0,
@@ -165,7 +165,7 @@
         },
         "vol": {
           "level": 1,
-          "metric": "IV p64"
+          "metric": "IV p72"
         }
       },
       "consensus": {
@@ -185,7 +185,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p54"
+          "metric": "RR p56"
         },
         "sentiment": {
           "signal": 0,
@@ -210,8 +210,8 @@
           }
         },
         "vol": {
-          "level": 0,
-          "metric": "IV p49"
+          "level": 1,
+          "metric": "IV p52"
         }
       },
       "consensus": {
@@ -231,7 +231,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p67"
+          "metric": "RR p42"
         },
         "sentiment": {
           "signal": 0,
@@ -260,7 +260,7 @@
         },
         "vol": {
           "level": 0,
-          "metric": "IV p8"
+          "metric": "IV p24"
         }
       },
       "consensus": {
@@ -280,7 +280,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p60"
+          "metric": "RR p62"
         },
         "sentiment": {
           "signal": 0
@@ -308,7 +308,7 @@
         },
         "vol": {
           "level": 0,
-          "metric": "IV p1"
+          "metric": "IV p8"
         }
       },
       "consensus": {
