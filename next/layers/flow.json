@@ -7,10 +7,10 @@
   "cells": {
     "NG": {
       "signal": -1,
-      "metric": "×4.7",
+      "metric": "×13.2",
       "note": {
-        "ru": "Всплесков объёма за сутки: 14, перевес на стороне продажи; крупнейший — ×4.7 к среднему объёму.",
-        "en": "Volume spikes over the last day: 14, the balance favours sellers; the largest was ×4.7 the average volume."
+        "ru": "Всплесков объёма за сутки: 16, перевес на стороне продажи; крупнейший — ×13.2 к среднему объёму.",
+        "en": "Volume spikes over the last day: 16, the balance favours sellers; the largest was ×13.2 the average volume."
       }
     },
     "CL": {
