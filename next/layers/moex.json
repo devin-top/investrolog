@@ -41,12 +41,12 @@
     "SI": {
       "level": 2,
       "metric": {
-        "ru": "ЮЛ p7",
-        "en": "INST p7"
+        "ru": "ЮЛ p4",
+        "en": "INST p4"
       },
       "note": {
-        "ru": "Чистая позиция юрлиц MOEX — шорт, 7-й перцентиль за 250 торг. дн.; физлица зеркально, в лонге 83% из них. Событий с подтверждённым направлением за сутки не было.",
-        "en": "MOEX institutions are net short, 7th percentile over 250 trading days; retail mirrors them, 83% of retail traders are long. No events with a confirmed direction over the last day."
+        "ru": "Чистая позиция юрлиц MOEX — шорт, 4-й перцентиль за 250 торг. дн.; физлица зеркально, в лонге 85% из них. Событий с подтверждённым направлением за сутки не было.",
+        "en": "MOEX institutions are net short, 4th percentile over 250 trading days; retail mirrors them, 85% of retail traders are long. No events with a confirmed direction over the last day."
       }
     },
     "CC": {
