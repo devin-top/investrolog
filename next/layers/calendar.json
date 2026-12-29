@@ -40,6 +40,17 @@
     },
     {
       "title": {
+        "ru": "Протокол заседания FOMC",
+        "en": "FOMC minutes"
+      },
+      "asset": {
+        "ru": "Золото, серебро, USD",
+        "en": "Gold, silver, USD"
+      },
+      "at": "2026-12-30T19:00:00Z"
+    },
+    {
+      "title": {
         "ru": "Отчёт COT",
         "en": "COT report"
       },
