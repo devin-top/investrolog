@@ -2,51 +2,47 @@
   "schema": 1,
   "layer": "sentiment",
   "source": "Track",
-  "report_date": "2026-12-28",
-  "valid_until": "2026-12-30",
+  "report_date": "2026-12-29",
+  "valid_until": "2026-12-31",
   "cells": {
     "NG": {
       "signal": 0,
       "metric": {
-        "ru": "медведи 54%",
-        "en": "bears 54%"
+        "ru": "быки 56%",
+        "en": "bulls 56%"
       },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
+        "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
       }
     },
     "CL": {
       "signal": 0,
       "metric": {
-        "ru": "быки 55%",
-        "en": "bulls 55%"
-      },
-      "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
-        "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
-      }
-    },
-    "GC": {
-      "signal": 0,
-      "metric": {
-        "ru": "медведи 71%",
-        "en": "bears 71%"
+        "ru": "медведи 89%",
+        "en": "bears 89%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
         "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
       }
     },
-    "SI": {
+    "GC": {
       "signal": 0,
       "metric": {
-        "ru": "быки 52%",
-        "en": "bulls 52%"
+        "ru": "быки 57%",
+        "en": "bulls 57%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
         "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
+      }
+    },
+    "SI": {
+      "signal": 0,
+      "note": {
+        "ru": "Контрарного сигнала за последние сутки нет. Медведи и быки в комментариях уравновешены.",
+        "en": "No contrarian signal in the last 24 hours. Bears and bulls in the comments are balanced."
       }
     },
     "CC": {

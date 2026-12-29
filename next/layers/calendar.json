@@ -2,8 +2,8 @@
   "schema": 1,
   "layer": "calendar",
   "source": "InvestroLog Calendar",
-  "report_date": "2026-12-28",
-  "valid_until": "2027-01-05",
+  "report_date": "2026-12-29",
+  "valid_until": "2027-01-06",
   "events": [
     {
       "title": {
@@ -67,6 +67,17 @@
         "en": "all markets"
       },
       "at": "2027-01-04T20:30:00Z"
+    },
+    {
+      "title": {
+        "ru": "Отчёт COT",
+        "en": "COT report"
+      },
+      "asset": {
+        "ru": "все рынки",
+        "en": "all markets"
+      },
+      "at": "2027-01-06T20:30:00Z"
     }
   ]
 }
