@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T20:05:42Z",
+  "captured_at": "2026-12-29T20:25:37Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -52,8 +52,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 52%",
-            "en": "bulls 52%"
+            "ru": "быки 51%",
+            "en": "bulls 51%"
           }
         },
         "flow": {
@@ -98,8 +98,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 63%",
-            "en": "bears 63%"
+            "ru": "медведи 58%",
+            "en": "bears 58%"
           }
         },
         "flow": {
@@ -200,10 +200,7 @@
         },
         "levels": {
           "signal": 0,
-          "metric": {
-            "ru": "у VWAP",
-            "en": "at VWAP"
-          }
+          "metric": "< VWAP"
         },
         "moex": {
           "level": 2,
@@ -248,7 +245,7 @@
           "metric": "×5.2"
         },
         "levels": {
-          "signal": 0,
+          "signal": -1,
           "metric": "< VWAP"
         },
         "moex": {
@@ -265,8 +262,8 @@
       },
       "consensus": {
         "bull": 0,
-        "bear": 1,
-        "lead": 1,
+        "bear": 2,
+        "lead": 2,
         "total": 5,
         "dir": "bear",
         "aligned": false
