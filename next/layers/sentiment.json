@@ -2,51 +2,43 @@
   "schema": 1,
   "layer": "sentiment",
   "source": "Track",
-  "report_date": "2026-12-29",
-  "valid_until": "2026-12-31",
+  "report_date": "2026-12-30",
+  "valid_until": "2027-01-01",
   "cells": {
     "NG": {
       "signal": 0,
-      "metric": {
-        "ru": "медведи 54%",
-        "en": "bears 54%"
-      },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Медведи и быки в комментариях уравновешены.",
+        "en": "No contrarian signal in the last 24 hours. Bears and bulls in the comments are balanced."
       }
     },
     "CL": {
       "signal": 0,
-      "metric": {
-        "ru": "медведи 57%",
-        "en": "bears 57%"
-      },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Медведи и быки в комментариях уравновешены.",
+        "en": "No contrarian signal in the last 24 hours. Bears and bulls in the comments are balanced."
       }
     },
     "GC": {
       "signal": 0,
       "metric": {
-        "ru": "медведи 53%",
-        "en": "bears 53%"
+        "ru": "быки 69%",
+        "en": "bulls 69%"
       },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
+        "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
       }
     },
     "SI": {
       "signal": 0,
       "metric": {
-        "ru": "медведи 60%",
-        "en": "bears 60%"
+        "ru": "быки 56%",
+        "en": "bulls 56%"
       },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
+        "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
       }
     },
     "CC": {

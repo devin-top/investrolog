@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-30",
-  "captured_at": "2026-12-29T23:54:43Z",
+  "captured_at": "2026-12-30T07:11:03Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -9,11 +9,11 @@
     },
     "options": {
       "votes": true,
-      "report_date": "2026-12-24"
+      "report_date": null
     },
     "sentiment": {
       "votes": true,
-      "report_date": "2026-12-29"
+      "report_date": "2026-12-30"
     },
     "flow": {
       "votes": true,
@@ -21,15 +21,15 @@
     },
     "levels": {
       "votes": true,
-      "report_date": "2026-12-29"
+      "report_date": "2026-12-30"
     },
     "moex": {
       "votes": false,
-      "report_date": "2026-12-28"
+      "report_date": "2026-12-29"
     },
     "vol": {
       "votes": false,
-      "report_date": "2026-12-24"
+      "report_date": null
     }
   },
   "regime": {
@@ -45,42 +45,32 @@
           "signal": 1,
           "metric": "p3"
         },
-        "options": {
-          "signal": 1,
-          "metric": "RR p100"
-        },
+        "options": null,
         "sentiment": {
-          "signal": 0,
-          "metric": {
-            "ru": "медведи 54%",
-            "en": "bears 54%"
-          }
+          "signal": 0
         },
         "flow": {
           "signal": 0,
-          "metric": "×13.2"
+          "metric": "×6.9"
         },
         "levels": {
           "signal": 0,
           "metric": "< VWAP"
         },
         "moex": {
-          "level": 2,
+          "level": 1,
           "metric": {
-            "ru": "ЮЛ p4",
-            "en": "INST p4"
+            "ru": "ЮЛ p12",
+            "en": "INST p12"
           }
         },
-        "vol": {
-          "level": 2,
-          "metric": "IV p95"
-        }
+        "vol": null
       },
       "consensus": {
-        "bull": 2,
+        "bull": 1,
         "bear": 0,
-        "lead": 2,
-        "total": 5,
+        "lead": 1,
+        "total": 4,
         "dir": "bull",
         "aligned": false
       }
@@ -91,16 +81,9 @@
           "signal": 1,
           "metric": "p5"
         },
-        "options": {
-          "signal": -1,
-          "metric": "RR p12"
-        },
+        "options": null,
         "sentiment": {
-          "signal": 0,
-          "metric": {
-            "ru": "медведи 57%",
-            "en": "bears 57%"
-          }
+          "signal": 0
         },
         "flow": {
           "signal": 0,
@@ -117,17 +100,14 @@
             "en": "INST p67"
           }
         },
-        "vol": {
-          "level": 0,
-          "metric": "IV p1"
-        }
+        "vol": null
       },
       "consensus": {
         "bull": 1,
-        "bear": 2,
-        "lead": 2,
-        "total": 5,
-        "dir": "bear",
+        "bear": 1,
+        "lead": 1,
+        "total": 4,
+        "dir": "flat",
         "aligned": false
       }
     },
@@ -137,15 +117,12 @@
           "signal": 0,
           "metric": "p49"
         },
-        "options": {
-          "signal": 0,
-          "metric": "RR p40"
-        },
+        "options": null,
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 53%",
-            "en": "bears 53%"
+            "ru": "быки 69%",
+            "en": "bulls 69%"
           }
         },
         "flow": {
@@ -159,20 +136,17 @@
         "moex": {
           "level": 1,
           "metric": {
-            "ru": "ЮЛ p86",
-            "en": "INST p86"
+            "ru": "ЮЛ p80",
+            "en": "INST p80"
           }
         },
-        "vol": {
-          "level": 1,
-          "metric": "IV p64"
-        }
+        "vol": null
       },
       "consensus": {
         "bull": 0,
         "bear": 1,
         "lead": 1,
-        "total": 5,
+        "total": 4,
         "dir": "bear",
         "aligned": false
       }
@@ -183,19 +157,16 @@
           "signal": 1,
           "metric": "p11"
         },
-        "options": {
-          "signal": 0,
-          "metric": "RR p54"
-        },
+        "options": null,
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 60%",
-            "en": "bears 60%"
+            "ru": "быки 56%",
+            "en": "bulls 56%"
           }
         },
         "flow": {
-          "signal": 0,
+          "signal": -1,
           "metric": "×32.6"
         },
         "levels": {
@@ -205,21 +176,18 @@
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p4",
-            "en": "INST p4"
+            "ru": "ЮЛ p3",
+            "en": "INST p3"
           }
         },
-        "vol": {
-          "level": 0,
-          "metric": "IV p49"
-        }
+        "vol": null
       },
       "consensus": {
         "bull": 1,
-        "bear": 1,
-        "lead": 1,
-        "total": 5,
-        "dir": "flat",
+        "bear": 2,
+        "lead": 2,
+        "total": 4,
+        "dir": "bear",
         "aligned": false
       }
     },
@@ -229,10 +197,7 @@
           "signal": 0,
           "metric": "p21"
         },
-        "options": {
-          "signal": 0,
-          "metric": "RR p67"
-        },
+        "options": null,
         "sentiment": {
           "signal": 0
         },
@@ -245,22 +210,19 @@
           "metric": "< VWAP"
         },
         "moex": {
-          "level": 1,
+          "level": 0,
           "metric": {
-            "ru": "ЮЛ p79",
-            "en": "INST p79"
+            "ru": "ЮЛ p68",
+            "en": "INST p68"
           }
         },
-        "vol": {
-          "level": 0,
-          "metric": "IV p8"
-        }
+        "vol": null
       },
       "consensus": {
         "bull": 0,
         "bear": 2,
         "lead": 2,
-        "total": 5,
+        "total": 4,
         "dir": "bear",
         "aligned": false
       }
@@ -271,10 +233,7 @@
           "signal": 1,
           "metric": "p15"
         },
-        "options": {
-          "signal": 0,
-          "metric": "RR p60"
-        },
+        "options": null,
         "sentiment": {
           "signal": 0
         },
@@ -287,22 +246,19 @@
           "metric": "< VWAP"
         },
         "moex": {
-          "level": 1,
+          "level": 0,
           "metric": {
-            "ru": "ЮЛ p82",
-            "en": "INST p82"
+            "ru": "ЮЛ p63",
+            "en": "INST p63"
           }
         },
-        "vol": {
-          "level": 0,
-          "metric": "IV p1"
-        }
+        "vol": null
       },
       "consensus": {
         "bull": 1,
         "bear": 2,
         "lead": 2,
-        "total": 5,
+        "total": 4,
         "dir": "bear",
         "aligned": false
       }
