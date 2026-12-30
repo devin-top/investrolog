@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-31",
-  "captured_at": "2026-12-30T22:25:38Z",
+  "captured_at": "2026-12-30T23:05:39Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -58,7 +58,7 @@
         },
         "flow": {
           "signal": -1,
-          "metric": "×5.5"
+          "metric": "×5.2"
         },
         "levels": {
           "signal": -1,
