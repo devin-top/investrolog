@@ -8,19 +8,19 @@
     "NG": {
       "signal": 0,
       "metric": {
-        "ru": "медведи 51%",
-        "en": "bears 51%"
+        "ru": "быки 63%",
+        "en": "bulls 63%"
       },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
-        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
+        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
+        "en": "No contrarian signal in the last 24 hours. Bulls dominate the comments."
       }
     },
     "CL": {
       "signal": 0,
       "metric": {
-        "ru": "быки 56%",
-        "en": "bulls 56%"
+        "ru": "быки 54%",
+        "en": "bulls 54%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
@@ -30,8 +30,8 @@
     "GC": {
       "signal": 0,
       "metric": {
-        "ru": "быки 58%",
-        "en": "bulls 58%"
+        "ru": "быки 53%",
+        "en": "bulls 53%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
@@ -41,8 +41,8 @@
     "SI": {
       "signal": 0,
       "metric": {
-        "ru": "медведи 56%",
-        "en": "bears 56%"
+        "ru": "медведи 51%",
+        "en": "bears 51%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
@@ -51,9 +51,13 @@
     },
     "CC": {
       "signal": 0,
+      "metric": {
+        "ru": "медведи 89%",
+        "en": "bears 89%"
+      },
       "note": {
-        "ru": "Контрарного сигнала за последние сутки нет. Комментариев слишком мало, чтобы оценить перекос толпы.",
-        "en": "No contrarian signal in the last 24 hours. Too few comments to measure the crowd skew."
+        "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают медведи.",
+        "en": "No contrarian signal in the last 24 hours. Bears dominate the comments."
       }
     },
     "KC": {
