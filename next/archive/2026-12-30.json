@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-30",
-  "captured_at": "2026-12-30T07:11:03Z",
+  "captured_at": "2026-12-30T15:34:12Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -17,7 +17,7 @@
     },
     "flow": {
       "votes": true,
-      "report_date": "2026-12-29"
+      "report_date": "2026-12-30"
     },
     "levels": {
       "votes": true,
@@ -47,14 +47,18 @@
         },
         "options": null,
         "sentiment": {
-          "signal": 0
+          "signal": 0,
+          "metric": {
+            "ru": "медведи 51%",
+            "en": "bears 51%"
+          }
         },
         "flow": {
           "signal": 0,
           "metric": "×6.9"
         },
         "levels": {
-          "signal": 0,
+          "signal": -1,
           "metric": "< VWAP"
         },
         "moex": {
@@ -68,10 +72,10 @@
       },
       "consensus": {
         "bull": 1,
-        "bear": 0,
+        "bear": 1,
         "lead": 1,
         "total": 4,
-        "dir": "bull",
+        "dir": "flat",
         "aligned": false
       }
     },
@@ -83,11 +87,15 @@
         },
         "options": null,
         "sentiment": {
-          "signal": 0
+          "signal": 0,
+          "metric": {
+            "ru": "быки 56%",
+            "en": "bulls 56%"
+          }
         },
         "flow": {
           "signal": 0,
-          "metric": "×17.7"
+          "metric": "×7.7"
         },
         "levels": {
           "signal": -1,
@@ -121,8 +129,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 69%",
-            "en": "bulls 69%"
+            "ru": "быки 58%",
+            "en": "bulls 58%"
           }
         },
         "flow": {
@@ -161,13 +169,13 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 56%",
-            "en": "bulls 56%"
+            "ru": "медведи 56%",
+            "en": "bears 56%"
           }
         },
         "flow": {
           "signal": -1,
-          "metric": "×32.6"
+          "metric": "×18.1"
         },
         "levels": {
           "signal": -1,
@@ -202,8 +210,8 @@
           "signal": 0
         },
         "flow": {
-          "signal": -1,
-          "metric": "×5.2"
+          "signal": 0,
+          "metric": "×4.1"
         },
         "levels": {
           "signal": -1,
@@ -220,8 +228,8 @@
       },
       "consensus": {
         "bull": 0,
-        "bear": 2,
-        "lead": 2,
+        "bear": 1,
+        "lead": 1,
         "total": 4,
         "dir": "bear",
         "aligned": false
@@ -239,7 +247,7 @@
         },
         "flow": {
           "signal": -1,
-          "metric": "×4.2"
+          "metric": "×9.1"
         },
         "levels": {
           "signal": -1,
