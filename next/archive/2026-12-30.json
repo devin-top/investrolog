@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-30",
-  "captured_at": "2026-12-30T03:25:36Z",
+  "captured_at": "2026-12-30T04:05:45Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -21,7 +21,7 @@
     },
     "levels": {
       "votes": true,
-      "report_date": "2026-12-29"
+      "report_date": "2026-12-30"
     },
     "moex": {
       "votes": false,
@@ -201,8 +201,8 @@
         "moex": {
           "level": 2,
           "metric": {
-            "ru": "ЮЛ p4",
-            "en": "INST p4"
+            "ru": "ЮЛ p3",
+            "en": "INST p3"
           }
         },
         "vol": {
