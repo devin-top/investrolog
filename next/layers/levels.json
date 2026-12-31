@@ -2,8 +2,8 @@
   "schema": 1,
   "layer": "levels",
   "source": "Market Desk",
-  "report_date": "2026-12-30",
-  "valid_until": "2027-01-02",
+  "report_date": "2026-12-31",
+  "valid_until": "2027-01-03",
   "cells": {
     "NG": {
       "signal": 0,
@@ -14,27 +14,27 @@
       }
     },
     "CL": {
-      "signal": -1,
-      "metric": "< VWAP",
+      "signal": 0,
+      "metric": "> VWAP",
       "note": {
-        "ru": "Цена ниже VWAP, скользящие выстроены вниз: внутридневной режим медвежий.",
-        "en": "Price is below VWAP and the moving averages are stacked down: the intraday regime is bearish."
+        "ru": "Направленного внутридневного режима нет: рынок в диапазоне или сигналы расходятся.",
+        "en": "No directional intraday regime: the market is ranging or the signals disagree."
       }
     },
     "GC": {
-      "signal": -1,
+      "signal": 0,
       "metric": "< VWAP",
       "note": {
-        "ru": "Цена ниже VWAP, скользящие выстроены вниз: внутридневной режим медвежий.",
-        "en": "Price is below VWAP and the moving averages are stacked down: the intraday regime is bearish."
+        "ru": "Направленного внутридневного режима нет: рынок в диапазоне или сигналы расходятся.",
+        "en": "No directional intraday regime: the market is ranging or the signals disagree."
       }
     },
     "SI": {
-      "signal": -1,
-      "metric": "< VWAP",
+      "signal": 0,
+      "metric": "> VWAP",
       "note": {
-        "ru": "Цена ниже VWAP, скользящие выстроены вниз: внутридневной режим медвежий.",
-        "en": "Price is below VWAP and the moving averages are stacked down: the intraday regime is bearish."
+        "ru": "Направленного внутридневного режима нет: рынок в диапазоне или сигналы расходятся.",
+        "en": "No directional intraday regime: the market is ranging or the signals disagree."
       }
     },
     "CC": {
