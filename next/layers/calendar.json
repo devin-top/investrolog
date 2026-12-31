@@ -2,53 +2,9 @@
   "schema": 1,
   "layer": "calendar",
   "source": "InvestroLog Calendar",
-  "report_date": "2026-12-30",
-  "valid_until": "2027-01-07",
+  "report_date": "2026-12-31",
+  "valid_until": "2027-01-08",
   "events": [
-    {
-      "title": {
-        "ru": "EIA: запасы нефти",
-        "en": "EIA crude stocks"
-      },
-      "asset": {
-        "ru": "Нефть",
-        "en": "Crude Oil"
-      },
-      "at": "2026-12-30T15:30:00Z"
-    },
-    {
-      "title": {
-        "ru": "Baker Hughes: буровые",
-        "en": "Baker Hughes rig count"
-      },
-      "asset": {
-        "ru": "Нефть",
-        "en": "Crude Oil"
-      },
-      "at": "2026-12-30T18:00:00Z"
-    },
-    {
-      "title": {
-        "ru": "Протокол заседания FOMC",
-        "en": "FOMC minutes"
-      },
-      "asset": {
-        "ru": "Золото, серебро, USD",
-        "en": "Gold, silver, USD"
-      },
-      "at": "2026-12-30T19:00:00Z"
-    },
-    {
-      "title": {
-        "ru": "Отчёт COT",
-        "en": "COT report"
-      },
-      "asset": {
-        "ru": "все рынки",
-        "en": "all markets"
-      },
-      "at": "2026-12-30T20:30:00Z"
-    },
     {
       "title": {
         "ru": "EIA: запасы газа",
@@ -78,6 +34,17 @@
         "en": "all markets"
       },
       "at": "2027-01-06T20:30:00Z"
+    },
+    {
+      "title": {
+        "ru": "Отчёт COT",
+        "en": "COT report"
+      },
+      "asset": {
+        "ru": "все рынки",
+        "en": "all markets"
+      },
+      "at": "2027-01-08T20:30:00Z"
     }
   ]
 }
