@@ -2,55 +2,55 @@
   "schema": 1,
   "layer": "vol",
   "source": "Options Desk",
-  "report_date": "2026-12-29",
-  "valid_until": "2027-01-03",
+  "report_date": "2026-12-30",
+  "valid_until": "2027-01-04",
   "cells": {
     "NG": {
       "level": 2,
-      "metric": "IV p92",
+      "metric": "IV p90",
       "note": {
-        "ru": "ATM IV 86% — 92-й перцентиль за 133 торг. дн. Историческая за 20 дн. — 57%. Ближний контракт дороже следующего: рынок платит за риск ближайших дней.",
-        "en": "ATM IV 86% is at percentile 92 of 133 sessions. 20-day realised is 57%. The front contract is priced above the next one: the market pays for near-term risk."
+        "ru": "ATM IV 86% — 90-й перцентиль за 134 торг. дн. Историческая за 20 дн. — 56%. Ближний контракт дороже следующего: рынок платит за риск ближайших дней.",
+        "en": "ATM IV 86% is at percentile 90 of 134 sessions. 20-day realised is 56%. The front contract is priced above the next one: the market pays for near-term risk."
       }
     },
     "CL": {
       "level": 0,
-      "metric": "IV p4",
+      "metric": "IV p9",
       "note": {
-        "ru": "ATM IV 33% — 4-й перцентиль за 136 торг. дн. Историческая за 20 дн. — 41%.",
-        "en": "ATM IV 33% is at percentile 4 of 136 sessions. 20-day realised is 41%."
+        "ru": "ATM IV 35% — 9-й перцентиль за 137 торг. дн. Историческая за 20 дн. — 38%.",
+        "en": "ATM IV 35% is at percentile 9 of 137 sessions. 20-day realised is 38%."
       }
     },
     "GC": {
-      "level": 1,
-      "metric": "IV p77",
+      "level": 2,
+      "metric": "IV p83",
       "note": {
-        "ru": "ATM IV 24% — 77-й перцентиль за 133 торг. дн. Историческая за 20 дн. — 22%.",
-        "en": "ATM IV 24% is at percentile 77 of 133 sessions. 20-day realised is 22%."
+        "ru": "ATM IV 25% — 83-й перцентиль за 134 торг. дн. Историческая за 20 дн. — 22%.",
+        "en": "ATM IV 25% is at percentile 83 of 134 sessions. 20-day realised is 22%."
       }
     },
     "SI": {
       "level": 1,
-      "metric": "IV p70",
+      "metric": "IV p75",
       "note": {
-        "ru": "ATM IV 43% — 70-й перцентиль за 133 торг. дн. Историческая за 20 дн. — 40%.",
-        "en": "ATM IV 43% is at percentile 70 of 133 sessions. 20-day realised is 40%."
+        "ru": "ATM IV 44% — 75-й перцентиль за 134 торг. дн. Историческая за 20 дн. — 41%.",
+        "en": "ATM IV 44% is at percentile 75 of 134 sessions. 20-day realised is 41%."
       }
     },
     "CC": {
       "level": 0,
-      "metric": "IV p18",
+      "metric": "IV p11",
       "note": {
-        "ru": "ATM IV 40% — 18-й перцентиль за 132 торг. дн. Историческая за 20 дн. — 34%.",
-        "en": "ATM IV 40% is at percentile 18 of 132 sessions. 20-day realised is 34%."
+        "ru": "ATM IV 39% — 11-й перцентиль за 133 торг. дн. Историческая за 20 дн. — 37%.",
+        "en": "ATM IV 39% is at percentile 11 of 133 sessions. 20-day realised is 37%."
       }
     },
     "KC": {
       "level": 0,
       "metric": "IV p1",
       "note": {
-        "ru": "ATM IV 31% — 1-й перцентиль за 118 торг. дн. Историческая за 20 дн. — 30%.",
-        "en": "ATM IV 31% is at percentile 1 of 118 sessions. 20-day realised is 30%."
+        "ru": "ATM IV 28% — 1-й перцентиль за 119 торг. дн. Историческая за 20 дн. — 29%.",
+        "en": "ATM IV 28% is at percentile 1 of 119 sessions. 20-day realised is 29%."
       }
     }
   }
