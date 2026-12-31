@@ -234,6 +234,32 @@ def jump(page, home):
     }""")
 
 
+def mobile_back_to_top(page):
+    button = page.locator("#toTop")
+    page.evaluate("scrollTo({top: innerHeight * 1.5, behavior: 'instant'})")
+    expect(button).to_have_css("position", "fixed")
+    expect(button).to_have_css("opacity", "1")
+    expect(button).to_be_in_viewport(ratio=1)
+    page.evaluate("scrollTo({top: document.body.scrollHeight, behavior: 'instant'})")
+    assert button.evaluate("""button => {
+        const arrow = button.getBoundingClientRect();
+        const nav = document.querySelector('.sb-bnav').getBoundingClientRect();
+        return arrow.bottom <= nav.top && arrow.left > innerWidth / 2;
+    }""")
+    button.click()
+    page.wait_for_function("scrollY === 0")
+    expect(button).to_be_hidden()
+    page.locator('.cta-note a[href="#subscribe"]').click()
+    page.wait_for_function("""() => {
+        const form = document.querySelector('#subscribe').getBoundingClientRect();
+        const arrow = document.querySelector('#toTop').getBoundingClientRect();
+        return form.bottom <= arrow.top;
+    }""")
+    expect(page.locator("#subscribe .btn")).to_be_in_viewport(ratio=1)
+    button.click()
+    page.wait_for_function("scrollY === 0")
+
+
 def availability(page, home, output, lang):
     def fail(route):
         route.fulfill(status=503)
@@ -367,6 +393,7 @@ def check(browser, origin, output, lang):
                 page.goto(home + path)
                 assert header_geometry(page) == geometry, (width, lang, path)
         if width == 390:
+            mobile_back_to_top(page)
             for sheet in ("markets", "more"):
                 escape(page, f'[data-sb-bnav="{sheet}"]', f'[data-sb-sheet="{sheet}"]')
             page.goto(home + "methodology/")
@@ -390,6 +417,8 @@ def check(browser, origin, output, lang):
         expect(page.locator("html")).to_have_attribute("data-accent", "amber")
         assert page.evaluate("localStorage.getItem('ms-theme')") == theme
         expect(page.locator("html.is-theme-switching")).to_have_count(0)
+        if theme == "light":
+            mobile_back_to_top(page)
 
     # GitHub Pages returns the same 404 body at any unknown URL, without a redirect.
     missing = home + "missing/nested/"
