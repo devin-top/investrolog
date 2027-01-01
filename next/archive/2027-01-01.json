@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2027-01-01",
-  "captured_at": "2027-01-01T16:25:34Z",
+  "captured_at": "2027-01-01T17:25:36Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -52,8 +52,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 67%",
-            "en": "bulls 67%"
+            "ru": "быки 60%",
+            "en": "bulls 60%"
           }
         },
         "flow": {
@@ -98,8 +98,8 @@
         "sentiment": {
           "signal": 1,
           "metric": {
-            "ru": "быки 70%",
-            "en": "bulls 70%"
+            "ru": "быки 69%",
+            "en": "bulls 69%"
           }
         },
         "flow": {
