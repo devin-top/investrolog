@@ -2,17 +2,9 @@
   "schema": 1,
   "layer": "calendar",
   "source": "InvestroLog Calendar",
-  "report_date": "2026-12-31",
-  "valid_until": "2027-01-08",
+  "report_date": "2027-01-01",
+  "valid_until": "2027-01-09",
   "events": [
-    {
-      "title": {
-        "ru": "EIA: запасы газа",
-        "en": "EIA gas storage"
-      },
-      "asset": "NG",
-      "at": "2026-12-31T15:30:00Z"
-    },
     {
       "title": {
         "ru": "Отчёт COT",
