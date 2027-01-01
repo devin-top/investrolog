@@ -2,14 +2,14 @@
   "schema": 1,
   "layer": "sentiment",
   "source": "Track",
-  "report_date": "2026-12-31",
-  "valid_until": "2027-01-02",
+  "report_date": "2027-01-01",
+  "valid_until": "2027-01-03",
   "cells": {
     "NG": {
       "signal": 0,
       "metric": {
-        "ru": "быки 54%",
-        "en": "bulls 54%"
+        "ru": "быки 100%",
+        "en": "bulls 100%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
@@ -18,20 +18,16 @@
     },
     "CL": {
       "signal": 1,
-      "metric": {
-        "ru": "быки 52%",
-        "en": "bulls 52%"
-      },
       "note": {
-        "ru": "Сигнал в пользу роста подан, когда толпа была в медвежьей крайности; действует сутки. Метрика в клетке — перекос толпы за окно 6 часов с задержкой публикации.",
-        "en": "The signal in favour of a rally fired when the crowd was at a bearish extreme; valid for 24 hours. The cell metric is the crowd skew over a 6-hour window, published with a delay."
+        "ru": "Сигнал в пользу роста подан, когда толпа была в медвежьей крайности; действует сутки.",
+        "en": "The signal in favour of a rally fired when the crowd was at a bearish extreme; valid for 24 hours."
       }
     },
     "GC": {
       "signal": 0,
       "metric": {
-        "ru": "быки 53%",
-        "en": "bulls 53%"
+        "ru": "быки 100%",
+        "en": "bulls 100%"
       },
       "note": {
         "ru": "Контрарного сигнала за последние сутки нет. Среди комментариев преобладают быки.",
@@ -40,13 +36,9 @@
     },
     "SI": {
       "signal": 1,
-      "metric": {
-        "ru": "медведи 51%",
-        "en": "bears 51%"
-      },
       "note": {
-        "ru": "Сигнал в пользу роста подан, когда толпа была в медвежьей крайности; действует сутки. Метрика в клетке — перекос толпы за окно 6 часов с задержкой публикации.",
-        "en": "The signal in favour of a rally fired when the crowd was at a bearish extreme; valid for 24 hours. The cell metric is the crowd skew over a 6-hour window, published with a delay."
+        "ru": "Сигнал в пользу роста подан, когда толпа была в медвежьей крайности; действует сутки.",
+        "en": "The signal in favour of a rally fired when the crowd was at a bearish extreme; valid for 24 hours."
       }
     },
     "CC": {
