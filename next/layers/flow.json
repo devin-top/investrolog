@@ -7,10 +7,10 @@
   "cells": {
     "NG": {
       "signal": 0,
-      "metric": "×5.1",
+      "metric": "×6.1",
       "note": {
-        "ru": "Всплесков объёма за сутки: 8, перевеса одной стороны нет; крупнейший — ×5.1 к среднему объёму.",
-        "en": "Volume spikes over the last day: 8, neither side dominates; the largest was ×5.1 the average volume."
+        "ru": "Всплесков объёма за сутки: 10, перевеса одной стороны нет; крупнейший — ×6.1 к среднему объёму.",
+        "en": "Volume spikes over the last day: 10, neither side dominates; the largest was ×6.1 the average volume."
       }
     },
     "CL": {
