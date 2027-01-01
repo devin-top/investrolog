@@ -2,8 +2,8 @@
   "schema": 1,
   "layer": "levels",
   "source": "Market Desk",
-  "report_date": "2026-12-31",
-  "valid_until": "2027-01-03",
+  "report_date": "2027-01-01",
+  "valid_until": "2027-01-04",
   "cells": {
     "NG": {
       "signal": -1,
