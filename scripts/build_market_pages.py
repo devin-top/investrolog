@@ -347,10 +347,13 @@ def render_gauges(latest_market, latest_c, lang):
         vol_p = _pct_from_metric(vol_m)
         if vol_p is not None:
             vol_tone = "accent" if vol_p >= 75 else "flat"
-            vol_lbl = "Волатильность" if lang == "ru" else "Volatility"
+            vol_label = (
+                '<span class="mh-vol-long">Волатильность</span><span class="mh-vol-short">Вола</span>'
+                if lang == "ru" else "<span>Volatility</span>"
+            )
             tiles.append(
                 f'<div class="mh-gauge">{gauge_svg(vol_p, f"{vol_p}", vol_tone)}'
-                f'<div class="mh-gauge-meta"><span>{esc(vol_lbl)}</span><b>{esc(vol_m)}</b></div></div>'
+                f'<div class="mh-gauge-meta">{vol_label}<b>{esc(vol_m)}</b></div></div>'
             )
 
     if latest_c and latest_c.get("total"):

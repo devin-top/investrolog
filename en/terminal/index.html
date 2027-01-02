@@ -16,8 +16,10 @@
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=44" rel="stylesheet"/>
-<link href="/css/matrix.css?v=23" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=19" rel="stylesheet"/>
+<link href="/css/matrix.css?v=24" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=23" rel="stylesheet"/>
+<link href="/css/telegram-topics.css?v=2" rel="stylesheet"/>
+<script defer src="/js/telegram-topics.js?v=1"></script>
 <script defer src="/js/nav.js?v=15"></script>
 </head>
 <body>
@@ -137,7 +139,7 @@
 <div>
 <span class="tms-kicker">DiTrade Terminal</span>
 <h1 class="tms-title">Terminal and options module</h1>
-<p class="tms-lead">A live Telegram terminal with detailed market notes and a trader workspace, paired with a private web section featuring an interactive options module across six markets and MCP access for your AI agent.</p>
+<p class="tms-lead">Natural gas, oil, gold, silver, cocoa and coffee. Track risk, volume and price reactions to events in the private Telegram group. On the website, compare options sessions and connect your AI agent via MCP.</p>
 <ul class="tms-facts">
 <li>6 matrix markets · NG, CL, GC, SI, CC, KC</li>
 <li>Options levels and strike history · CME, ICE</li>
@@ -176,12 +178,12 @@
 <div class="tms-inside-grid">
 <article class="tms-card">
 <span class="tms-card-tag">Core product · Telegram</span>
-<h3>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal (workspace + chat)</h3>
-<p>Live workspace for daily market analysis and scenario discussion.</p>
+<h3>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal</h3>
+<p>Start with the broader market, then check your scenario for a specific commodity.</p>
 <ul class="tms-list">
-<li>Live summaries of key events, data, flow, and structure</li>
-<li>Options maps and intraday open-interest shifts</li>
-<li>Private trader community without market noise</li>
+<li>Before the session, assess market risk and check the event calendar.</li>
+<li>During the session, track volume spikes and changes in open interest by strike.</li>
+<li>After a release, check whether price action confirmed your scenario and discuss it with other traders.</li>
 </ul>
 </article>
 <article class="tms-card">
@@ -231,39 +233,45 @@
 <h2 id="plan-preview-title">What each plan unlocks</h2>
 <p class="tms-section-sub">Switch plans and click pins 1–4 to inspect what is included before subscribing.</p>
 </div>
+<div class="tms-pv-choice">
 <div class="tms-pv-seg" role="group" aria-label="Preview plan" data-pv-seg>
 <button class="tms-pv-btn" type="button" data-pv-plan="site" aria-pressed="false">Site</button>
 <button class="tms-pv-btn" type="button" data-pv-plan="bundle" aria-pressed="true">Site + TG<span class="tms-pv-best">Best value</span></button>
 <button class="tms-pv-btn" type="button" data-pv-plan="tg" aria-pressed="false">Telegram</button>
+</div>
+<a class="tms-pv-price" href="#plan-bundle" aria-live="polite"></a>
 </div>
 </div>
 
 <div class="tms-pv-shell">
 <div class="tms-pv-chrome">
 <div class="tms-pv-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="tms-pv-url"><b>investrolog.pro/en/terminal/</b> · NG · Natural gas · sample</div>
+<span class="tms-pv-sample">Sample</span>
+<div class="tms-pv-url"><b>investrolog.pro/en/terminal/ · </b>NG · Natural gas</div>
 <div class="tms-pv-hint">Click pin <b>1–4</b></div>
 </div>
 
 <div class="tms-pv-canvas">
-<div class="tms-pv-col">
 <article class="tms-pv-pane is-active" data-pv-pin="1" data-pv-plans="site,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Pin 1: Historical options database">1</button>
 <div class="tms-pv-head">
-<span class="tms-pv-title">Historical options DB · NG</span>
+<span class="tms-pv-title">Options archive · NGG27</span>
 <span class="tms-pv-status" data-pv-status>Included</span>
 </div>
-<div class="tms-pv-kvs">
-<div class="tms-pv-kv"><span>Max Pain</span><b>3.45</b></div>
-<div class="tms-pv-kv"><span>Net GEX</span><b class="is-up">+18.4 M</b></div>
-<div class="tms-pv-kv"><span>25Δ RR</span><b class="is-acc">Calls +2.1%</b></div>
-<div class="tms-pv-kv"><span>IV / HV</span><b>1.14×</b></div>
+<div class="tms-pv-seg tms-pv-dates" role="group" aria-label="December 2026 options sessions">
+<button class="tms-pv-btn" type="button" data-session="first" aria-pressed="false">Dec 30</button>
+<button class="tms-pv-btn" type="button" data-session="second" aria-pressed="false">Dec 31</button>
+<button class="tms-pv-btn" type="button" data-session="compare" aria-pressed="true">Compare</button>
 </div>
-<div class="tms-pv-ladder" aria-hidden="true">
-<div class="tms-pv-lrow"><span class="tms-pv-k">3.60</span><span class="tms-pv-bar-l"><i style="width:22%"></i></span><span class="tms-pv-lbl">Call wall</span><span class="tms-pv-bar-r"><i style="width:88%"></i></span></div>
-<div class="tms-pv-lrow"><span class="tms-pv-k">3.50</span><span class="tms-pv-bar-l"><i style="width:38%"></i></span><span class="tms-pv-lbl">+ΔOI</span><span class="tms-pv-bar-r"><i style="width:64%"></i></span></div>
-<div class="tms-pv-lrow is-spot"><span class="tms-pv-k">3.42</span><span class="tms-pv-bar-l"><i style="width:45%"></i></span><span class="tms-pv-lbl">SPOT</span><span class="tms-pv-bar-r"><i style="width:52%"></i></span></div>
-<div class="tms-pv-lrow"><span class="tms-pv-k">3.30</span><span class="tms-pv-bar-l"><i style="width:82%"></i></span><span class="tms-pv-lbl">Put wall</span><span class="tms-pv-bar-r"><i style="width:20%"></i></span></div>
+<div aria-live="polite" aria-atomic="true">
+<table class="tms-pv-oi">
+<caption>Open interest · CME · Dec 2026</caption>
+<thead></thead><tbody></tbody>
+</table>
+<div class="tms-pv-kvs">
+<div class="tms-pv-kv"><span>Max Pain</span><b data-max-pain></b></div>
+<div class="tms-pv-kv"><span>Gamma Flip</span><b data-gamma-flip></b></div>
+</div>
 </div>
 </article>
 
@@ -275,12 +283,10 @@
 </div>
 <div class="tms-pv-mcp">
 <div><span class="is-acc">→</span> get_market_brief(symbol="NG", layers=["cot","options","eia"])</div>
-<div><span class="is-up">✓</span> COT 82 pctl · Call wall 3.60 · EIA scenario −120 Bcf</div>
+<div><span class="is-up">✓</span> COT 2 pctl · Call wall 3.50 · EIA scenario −120 Bcf</div>
 </div>
 </article>
-</div>
 
-<div class="tms-pv-col">
 <article class="tms-pv-pane" data-pv-pin="3" data-pv-plans="tg,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Pin 3: DiTrade Terminal">3</button>
 <div class="tms-pv-head">
@@ -288,24 +294,24 @@
 <span class="tms-pv-status" data-pv-status>Included</span>
 </div>
 <div class="tms-pv-tg">
-<div class="tms-pv-tg-row"><div><b>Options Desk</b><span>NG: fresh γ-level map and OI skew</span></div><span class="tms-pv-time">09:15</span></div>
-<div class="tms-pv-tg-row"><div><b>AI Lyra · NG Weather</b><span>14-day US HDD forecast + EIA estimate</span></div><span class="tms-pv-time">10:02</span></div>
-<div class="tms-pv-tg-row"><div><b>Event Radar</b><span>EIA storage in 1h 12m · guide −118 Bcf</span></div><span class="tms-pv-time">16:18</span></div>
+<div class="tms-pv-tg-row"><b>Options Desk · NG</b><span>Put open interest peaks at the 2.50 strike</span><span class="tms-pv-time">09:15</span></div>
+<div class="tms-pv-tg-row"><b>AI Lyra · NG Weather</b><span>14-day forecast for US heating demand</span><span class="tms-pv-time">10:02</span></div>
+<div class="tms-pv-tg-row"><b>Event Radar · EIA</b><span>Gas draw: 79 Bcf vs. 120 Bcf in the scenario</span><span class="tms-pv-time">18:30</span></div>
+<div class="tms-pv-tg-row tms-pv-scenario"><b>NG Board</b><span>Gas rose 0.87% in the 30 minutes after the report. The bearish scenario didn’t play out.</span><span class="tms-pv-time">19:00</span></div>
 </div>
 </article>
 
 <article class="tms-pv-pane" data-pv-pin="4" data-pv-plans="tg,bundle">
-<button class="tms-pv-pin" type="button" aria-label="Pin 4: Traders community">4</button>
+<button class="tms-pv-pin" type="button" aria-label="Pin 4: Learning and trade reviews in the private group">4</button>
 <div class="tms-pv-head">
-<span class="tms-pv-title">Community · 20 channels</span>
+<span class="tms-pv-title">Private group · 6&nbsp;markets · 20&nbsp;topics</span>
 <span class="tms-pv-status" data-pv-status>Included</span>
 </div>
 <div class="tms-pv-comm">
-<b>Trade Room · Edge Journal · Academy</b>
-<span>Pre/post-release scenario reviews, working scripts and templates in ToolBox</span>
+<b>Academy · Trade&nbsp;Room · Edge&nbsp;Journal</b>
+<span>Learn to read reports, discuss your scenario with other traders and review the trade in your journal.</span>
 </div>
 </article>
-</div>
 </div>
 
 <div class="tms-pv-inspector" aria-live="polite">
@@ -370,8 +376,8 @@
 </div>
 <div class="tms-price-meta" data-plan-meta>Save 500 ₽/mo vs separate plans</div>
 <ul class="tms-list">
-<li>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal workspace</li>
-<li>Private trader community</li>
+<li><button type="button" aria-haspopup="dialog" aria-controls="topics">All 20 Telegram topics</button></li>
+<li>Scenario reviews and private trader chat</li>
 <li>Options across 6 markets on the site</li>
 <li>MCP access for 16 AI programs</li>
 </ul>
@@ -383,15 +389,17 @@
 <div class="tms-plan-head">
 <h3>Telegram</h3>
 </div>
-<p class="tms-plan-desc">Core live product: DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal — trader workspace.</p>
+<p class="tms-plan-desc">Briefings and alerts on natural gas, oil, gold, silver, cocoa and coffee.</p>
 <div class="tms-price-row">
 <span class="tms-price" data-plan-price>2 000 ₽</span>
 <span class="tms-price-period" data-plan-period>/ 30 days</span>
 </div>
 <div class="tms-price-meta" data-plan-meta></div>
 <ul class="tms-list">
-<li>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal workspace</li>
-<li>Private trader community</li>
+<li><button type="button" aria-haspopup="dialog" aria-controls="topics">All 20 Telegram topics</button></li>
+<li>Risk regime and event calendar</li>
+<li>Volume spikes and options levels</li>
+<li>Scenario reviews with other traders</li>
 <li class="tms-list-muted">No private web section</li>
 </ul>
 <a class="btn" data-plan-cta href="https://t.me/DiTradeApp?start=buy_m1" rel="noopener noreferrer" target="_blank">Get Telegram access</a>
@@ -505,6 +513,46 @@
 </form>
 </section>
 </main>
+<dialog id="topics" aria-labelledby="topicsTitle">
+  <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+  <div class="topics-label">DiTrade ◆ Terminal</div>
+  <h2 id="topicsTitle">Inside Telegram</h2>
+  <div id="directory">
+    <section>
+      <h3>Session prep</h3>
+      <p><b>Navigator</b>Find your way around</p>
+      <p><b>Risk Matrix</b>Market risk assessment</p>
+      <p><b>Event Radar</b>Calendar and releases</p>
+      <p><b>News Pulse</b>News and market impact</p>
+      <p><b>AI Lyra</b>AI analysis including NG weather</p>
+    </section>
+    <section>
+      <h3>Check your scenario</h3>
+      <p><b>Options Desk</b>Options maps, gamma and open interest</p>
+      <p><b>Market Desk</b>Price levels, regimes and scenarios</p>
+      <p><b>Sentiment Track</b>Shifts in sentiment</p>
+      <p><b>Signal Lab</b>Signal research</p>
+      <p><b>ToolBox</b>Scripts, indicators and templates</p>
+    </section>
+    <section>
+      <h3>Market boards</h3>
+      <div class="topics-flow">Volume alerts, AlgoPack signals and ETF data</div>
+      <p><b>NG Board</b>Natural gas (NG)</p>
+      <p><b>Oil Board</b>WTI crude oil (CL)</p>
+      <p><b>Metal Board</b>Gold (GC) and silver (SI)</p>
+      <p><b>Soft Board</b>Cocoa (CC) and coffee (KC)</p>
+    </section>
+    <section>
+      <h3>Community and learning</h3>
+      <p><b>Trade Room</b>Share trading ideas</p>
+      <p><b>Edge Journal</b>Trade journal</p>
+      <p><b>Academy</b>Reading reports and using modules</p>
+      <p><b>Mindset</b>Trading psychology</p>
+      <p><b>Library Vault</b>Research library</p>
+      <p><b>Lounge / Off-topic</b>After-hours chat</p>
+    </section>
+  </div>
+</dialog>
 <footer>
 <div class="ft-grid">
 <div class="ft-brand-col">
@@ -533,7 +581,7 @@
 </div>
 </footer>
 </div>
-<script src="/js/terminal.js?v=32"></script>
+<script src="/js/terminal.js?v=36"></script>
 <script defer src="/js/mcp-demo.js?v=4"></script>
 </body>
 </html>

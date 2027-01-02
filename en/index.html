@@ -78,8 +78,10 @@
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=44" rel="stylesheet"/>
 <link href="/css/btn-primary.css?v=1" rel="stylesheet"/>
-<link href="/css/matrix.css?v=23" rel="stylesheet"/>
-<link href="/css/home.css?v=17" rel="stylesheet"/>
+<link href="/css/matrix.css?v=24" rel="stylesheet"/>
+<link href="/css/home.css?v=18" rel="stylesheet"/>
+<link href="/css/telegram-topics.css?v=2" rel="stylesheet"/>
+<script defer src="/js/telegram-topics.js?v=1"></script>
 <noscript><style>.section,.skill-card,.project-card{opacity:1;transform:none}.cmx-status,.today[hidden]{display:none}</style></noscript>
 <script defer src="/js/umami-investrolog.js"></script>
 <script defer src="/js/nav.js?v=15"></script>
@@ -134,7 +136,7 @@
 <h1>InvestroLog<br/><span class="cross">×</span> DataMatrix</h1>
 <p class="subtitle">Working with data, not noise</p>
 <p class="description">
-                Six commodity markets and five independent data layers: positioning, options, sentiment, volume flow, levels. A signal appears where the layers agree.
+                Six commodity markets and seven independent data layers: positioning, options, sentiment, volume flow, levels. A signal appears where the layers agree.
             </p>
 <div class="cta-buttons">
 <a class="btn btn-primary" data-target-s="#matrix-table" href="#matrix-table">View the matrix</a>
@@ -288,7 +290,7 @@
       <h3 id="promise"></h3>
       <p id="purpose"></p>
       <ul id="benefits"></ul>
-      <button id="explore" aria-haspopup="dialog">All 20 Telegram topics</button>
+      <button id="explore" type="button" aria-haspopup="dialog" aria-controls="topics">All 20 Telegram topics</button>
       <div class="cost"><strong id="amount"></strong> / 30 days</div>
       <button class="btn btn-primary" id="choose"></button>
       <a class="compare" href="/en/terminal/#plan-preview">Compare plans</a>
@@ -305,8 +307,8 @@
   <div class="already">Already subscribed? <a href="/en/terminal/#signin">Sign in</a></div>
 </section>
 <dialog id="topics" aria-labelledby="topicsTitle">
-  <form method="dialog"><button aria-label="Close" class="module-close" autofocus>×</button></form>
-  <div class="overline">DiTrade ◆ Terminal</div>
+  <form method="dialog"><button aria-label="Close" autofocus>×</button></form>
+  <div class="topics-label">DiTrade ◆ Terminal</div>
   <h2 id="topicsTitle">Inside Telegram</h2>
   <div id="directory">
     <section>
@@ -327,10 +329,11 @@
     </section>
     <section>
       <h3>Market boards</h3>
-      <p><b>NG Board</b>Natural gas</p>
-      <p><b>Oil Board</b>Oil</p>
-      <p><b>Metal Board</b>Metals</p>
-      <p><b>Soft Board</b>Coffee and cocoa</p>
+      <div class="topics-flow">Volume alerts, AlgoPack signals and ETF data</div>
+      <p><b>NG Board</b>Natural gas (NG)</p>
+      <p><b>Oil Board</b>WTI crude oil (CL)</p>
+      <p><b>Metal Board</b>Gold (GC) and silver (SI)</p>
+      <p><b>Soft Board</b>Cocoa (CC) and coffee (KC)</p>
     </section>
     <section>
       <h3>Community and learning</h3>
@@ -549,7 +552,7 @@
 </div><!-- /container -->
 <script defer src="/js/radar-calendar.js?v=1"></script>
 <script defer src="/js/main.js?v=42"></script>
-<script defer src="/js/home-demo.js?v=1"></script>
+<script defer src="/js/home-demo.js?v=2"></script>
 <script defer src="/js/matrix.js?v=19"></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4d6c88ae444d5f838b5c51fad0477c"}'></script><!-- End Cloudflare Web Analytics -->

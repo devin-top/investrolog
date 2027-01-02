@@ -16,8 +16,10 @@
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=44" rel="stylesheet"/>
-<link href="/css/matrix.css?v=23" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=19" rel="stylesheet"/>
+<link href="/css/matrix.css?v=24" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=23" rel="stylesheet"/>
+<link href="/css/telegram-topics.css?v=2" rel="stylesheet"/>
+<script defer src="/js/telegram-topics.js?v=1"></script>
 <script defer src="/js/nav.js?v=15"></script>
 </head>
 <body>
@@ -137,7 +139,7 @@
 <div>
 <span class="tms-kicker">DiTrade Terminal</span>
 <h1 class="tms-title">Терминал и опционный модуль</h1>
-<p class="tms-lead">Оперативный терминал с детальным разбором и рабочей средой для трейдеров в закрытой Telegram-группе, плюс закрытый раздел сайта с интерактивным опционным модулем по шести рынкам и доступом для ИИ-агента по MCP.</p>
+<p class="tms-lead">Природный газ, нефть, золото, серебро, какао и кофе. В закрытой группе Telegram следите за риском, объёмами и реакцией цены на события. На сайте сравнивайте опционные сессии и подключайте ИИ-агента по MCP.</p>
 <ul class="tms-facts">
 <li>6 рынков матрицы · NG, CL, GC, SI, CC, KC</li>
 <li>Опционные уровни и история по страйкам · CME, ICE</li>
@@ -176,12 +178,12 @@
 <div class="tms-inside-grid">
 <article class="tms-card">
 <span class="tms-card-tag">Основной продукт · Telegram</span>
-<h3>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal (рабочая среда + чат)</h3>
-<p>Оперативная рабочая среда для ежедневного анализа инструментов и обсуждения сценариев.</p>
+<h3>DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal</h3>
+<p>От общей картины рынка до проверки сценария по вашему инструменту.</p>
 <ul class="tms-list">
-<li>Оперативные сводки по ключевым событиям, данным, потоку и структуре</li>
-<li>Опционные карты и изменения открытого интереса в течение дня</li>
-<li>Закрытое сообщество трейдеров без инфошума</li>
+<li>До сессии оцените рыночный риск и проверьте календарь событий.</li>
+<li>В течение дня следите за всплесками объёма и изменениями открытого интереса по страйкам.</li>
+<li>После отчёта проверьте, подтвердила ли цена ваш сценарий, и обсудите результат с трейдерами.</li>
 </ul>
 </article>
 <article class="tms-card">
@@ -231,39 +233,45 @@
 <h2 id="plan-preview-title">Что открывается по подписке</h2>
 <p class="tms-section-sub">Переключайте тариф и нажимайте точки 1–4, чтобы увидеть состав доступа до оплаты.</p>
 </div>
+<div class="tms-pv-choice">
 <div class="tms-pv-seg" role="group" aria-label="Предпросмотр тарифа" data-pv-seg>
 <button class="tms-pv-btn" type="button" data-pv-plan="site" aria-pressed="false">Сайт</button>
 <button class="tms-pv-btn" type="button" data-pv-plan="bundle" aria-pressed="true">Сайт + TG<span class="tms-pv-best">Выгодно</span></button>
 <button class="tms-pv-btn" type="button" data-pv-plan="tg" aria-pressed="false">Telegram</button>
+</div>
+<a class="tms-pv-price" href="#plan-bundle" aria-live="polite"></a>
 </div>
 </div>
 
 <div class="tms-pv-shell">
 <div class="tms-pv-chrome">
 <div class="tms-pv-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-<div class="tms-pv-url"><b>investrolog.pro/terminal/</b> · NG · Природный газ · пример</div>
+<span class="tms-pv-sample">Пример</span>
+<div class="tms-pv-url"><b>investrolog.pro/terminal/ · </b>NG · Природный газ</div>
 <div class="tms-pv-hint">Нажмите точку <b>1–4</b></div>
 </div>
 
 <div class="tms-pv-canvas">
-<div class="tms-pv-col">
 <article class="tms-pv-pane is-active" data-pv-pin="1" data-pv-plans="site,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Точка 1: Историческая БД опционов">1</button>
 <div class="tms-pv-head">
-<span class="tms-pv-title">Историческая БД опционов · NG</span>
+<span class="tms-pv-title">Архив опционов · NGG27</span>
 <span class="tms-pv-status" data-pv-status>Открыто</span>
 </div>
-<div class="tms-pv-kvs">
-<div class="tms-pv-kv"><span>Max Pain</span><b>3,45</b></div>
-<div class="tms-pv-kv"><span>Net GEX</span><b class="is-up">+18,4 M</b></div>
-<div class="tms-pv-kv"><span>25Δ RR</span><b class="is-acc">Calls +2,1%</b></div>
-<div class="tms-pv-kv"><span>IV / HV</span><b>1,14×</b></div>
+<div class="tms-pv-seg tms-pv-dates" role="group" aria-label="Опционные сессии за декабрь 2026">
+<button class="tms-pv-btn" type="button" data-session="first" aria-pressed="false">30 дек</button>
+<button class="tms-pv-btn" type="button" data-session="second" aria-pressed="false">31 дек</button>
+<button class="tms-pv-btn" type="button" data-session="compare" aria-pressed="true">Сравнить</button>
 </div>
-<div class="tms-pv-ladder" aria-hidden="true">
-<div class="tms-pv-lrow"><span class="tms-pv-k">3,60</span><span class="tms-pv-bar-l"><i style="width:22%"></i></span><span class="tms-pv-lbl">Call wall</span><span class="tms-pv-bar-r"><i style="width:88%"></i></span></div>
-<div class="tms-pv-lrow"><span class="tms-pv-k">3,50</span><span class="tms-pv-bar-l"><i style="width:38%"></i></span><span class="tms-pv-lbl">+ΔOI</span><span class="tms-pv-bar-r"><i style="width:64%"></i></span></div>
-<div class="tms-pv-lrow is-spot"><span class="tms-pv-k">3,42</span><span class="tms-pv-bar-l"><i style="width:45%"></i></span><span class="tms-pv-lbl">SPOT</span><span class="tms-pv-bar-r"><i style="width:52%"></i></span></div>
-<div class="tms-pv-lrow"><span class="tms-pv-k">3,30</span><span class="tms-pv-bar-l"><i style="width:82%"></i></span><span class="tms-pv-lbl">Put wall</span><span class="tms-pv-bar-r"><i style="width:20%"></i></span></div>
+<div aria-live="polite" aria-atomic="true">
+<table class="tms-pv-oi">
+<caption>Открытый интерес · CME · дек 2026</caption>
+<thead></thead><tbody></tbody>
+</table>
+<div class="tms-pv-kvs">
+<div class="tms-pv-kv"><span>Max Pain</span><b data-max-pain></b></div>
+<div class="tms-pv-kv"><span>Gamma Flip</span><b data-gamma-flip></b></div>
+</div>
 </div>
 </article>
 
@@ -275,12 +283,10 @@
 </div>
 <div class="tms-pv-mcp">
 <div><span class="is-acc">→</span> get_market_brief(symbol="NG", layers=["cot","options","eia"])</div>
-<div><span class="is-up">✓</span> COT 82 pctl · Call wall 3,60 · EIA сценарий −120 Bcf</div>
+<div><span class="is-up">✓</span> COT 2 pctl · Call wall 3,50 · EIA сценарий −120 Bcf</div>
 </div>
 </article>
-</div>
 
-<div class="tms-pv-col">
 <article class="tms-pv-pane" data-pv-pin="3" data-pv-plans="tg,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Точка 3: DiTrade Terminal">3</button>
 <div class="tms-pv-head">
@@ -288,24 +294,24 @@
 <span class="tms-pv-status" data-pv-status>Открыто</span>
 </div>
 <div class="tms-pv-tg">
-<div class="tms-pv-tg-row"><div><b>Options Desk</b><span>NG: свежая карта γ-уровней и перекос OI</span></div><span class="tms-pv-time">09:15</span></div>
-<div class="tms-pv-tg-row"><div><b>AI Lyra · Погода NG</b><span>HDD-прогноз США на 14 дней + оценка EIA</span></div><span class="tms-pv-time">10:02</span></div>
-<div class="tms-pv-tg-row"><div><b>Event Radar</b><span>Отчёт EIA через 1 ч 12 м · ориентир −118 Bcf</span></div><span class="tms-pv-time">16:18</span></div>
+<div class="tms-pv-tg-row"><b>Options Desk · NG</b><span>Больше всего путов открыто на страйке 2,50</span><span class="tms-pv-time">09:15</span></div>
+<div class="tms-pv-tg-row"><b>AI Lyra · Погода NG</b><span>Спрос на отопление в США: прогноз на 14 дней</span><span class="tms-pv-time">10:02</span></div>
+<div class="tms-pv-tg-row"><b>Event Radar · EIA</b><span>Отбор газа: 79 Bcf против 120 Bcf по сценарию</span><span class="tms-pv-time">18:30</span></div>
+<div class="tms-pv-tg-row tms-pv-scenario"><b>NG Board</b><span>За 30 минут после отчёта газ вырос на 0,87%. Сценарий снижения не подтвердился.</span><span class="tms-pv-time">19:00</span></div>
 </div>
 </article>
 
 <article class="tms-pv-pane" data-pv-pin="4" data-pv-plans="tg,bundle">
-<button class="tms-pv-pin" type="button" aria-label="Точка 4: Сообщество трейдеров">4</button>
+<button class="tms-pv-pin" type="button" aria-label="Точка 4: Обучение и разбор сделок в закрытой группе">4</button>
 <div class="tms-pv-head">
-<span class="tms-pv-title">Сообщество · 20 веток</span>
+<span class="tms-pv-title">Закрытая группа · 6&nbsp;рынков · 20&nbsp;разделов</span>
 <span class="tms-pv-status" data-pv-status>Открыто</span>
 </div>
 <div class="tms-pv-comm">
-<b>Trade Room · Edge Journal · Academy</b>
-<span>Разбор сценариев до и после релизов, рабочие скрипты и шаблоны в ToolBox</span>
+<b>Academy · Trade&nbsp;Room · Edge&nbsp;Journal</b>
+<span>Научитесь читать отчёты, обсудите сценарий с трейдерами и разберите сделку в дневнике.</span>
 </div>
 </article>
-</div>
 </div>
 
 <div class="tms-pv-inspector" aria-live="polite">
@@ -370,8 +376,8 @@
 </div>
 <div class="tms-price-meta" data-plan-meta>Экономия 500 ₽/мес против раздельной покупки</div>
 <ul class="tms-list">
-<li>Рабочая среда DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal</li>
-<li>Закрытое сообщество трейдеров</li>
+<li><button type="button" aria-haspopup="dialog" aria-controls="topics">Все 20 разделов Telegram</button></li>
+<li>Разборы и закрытый чат трейдеров</li>
 <li>Опционы по 6 рынкам на сайте</li>
 <li>MCP-доступ для 16 ИИ-программ</li>
 </ul>
@@ -383,15 +389,17 @@
 <div class="tms-plan-head">
 <h3>Telegram</h3>
 </div>
-<p class="tms-plan-desc">Основной оперативный продукт: DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal – рабочая среда трейдеров.</p>
+<p class="tms-plan-desc">Сводки и алерты по природному газу, нефти, золоту, серебру, какао и кофе.</p>
 <div class="tms-price-row">
 <span class="tms-price" data-plan-price>2 000 ₽</span>
 <span class="tms-price-period" data-plan-period>/ 30 дней</span>
 </div>
 <div class="tms-price-meta" data-plan-meta></div>
 <ul class="tms-list">
-<li>Рабочая среда DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal</li>
-<li>Закрытое сообщество трейдеров</li>
+<li><button type="button" aria-haspopup="dialog" aria-controls="topics">Все 20 разделов Telegram</button></li>
+<li>Режим риска и календарь событий</li>
+<li>Всплески объёма и опционные уровни</li>
+<li>Разбор сценариев с трейдерами</li>
 <li class="tms-list-muted">Без закрытого раздела сайта</li>
 </ul>
 <a class="btn" data-plan-cta href="https://t.me/DiTradeApp?start=buy_m1" rel="noopener noreferrer" target="_blank">Подключить Telegram</a>
@@ -505,6 +513,46 @@
 </form>
 </section>
 </main>
+<dialog id="topics" aria-labelledby="topicsTitle">
+  <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
+  <div class="topics-label">DiTrade ◆ Terminal</div>
+  <h2 id="topicsTitle">Что внутри Telegram</h2>
+  <div id="directory">
+    <section>
+      <h3>Подготовка к сессии</h3>
+      <p><b>Navigator</b>Навигация по системе</p>
+      <p><b>Risk Matrix</b>Оценка рыночного риска</p>
+      <p><b>Event Radar</b>Календарь и фактические данные</p>
+      <p><b>News Pulse</b>Новости и их влияние на рынки</p>
+      <p><b>AI Lyra</b>Аналитика ИИ, включая погоду для NG</p>
+    </section>
+    <section>
+      <h3>Проверка сценария</h3>
+      <p><b>Options Desk</b>Карты опционов, гамма, открытый интерес</p>
+      <p><b>Market Desk</b>Подход цены к уровням, режим и сценарий</p>
+      <p><b>Sentiment Track</b>Динамика настроений участников</p>
+      <p><b>Signal Lab</b>Исследование сигналов</p>
+      <p><b>ToolBox</b>Скрипты, индикаторы и шаблоны</p>
+    </section>
+    <section>
+      <h3>По вашему рынку</h3>
+      <div class="topics-flow">Алерты по объёму, сигналы AlgoPack и данные по ETF</div>
+      <p><b>NG Board</b>Природный газ (NG)</p>
+      <p><b>Oil Board</b>Нефть WTI (CL)</p>
+      <p><b>Metal Board</b>Золото (GC) и серебро (SI)</p>
+      <p><b>Soft Board</b>Какао (CC) и кофе (KC)</p>
+    </section>
+    <section>
+      <h3>Обсуждение и обучение</h3>
+      <p><b>Trade Room</b>Торговые идеи с участниками группы</p>
+      <p><b>Edge Journal</b>Дневник сделок</p>
+      <p><b>Academy</b>Как читать отчёты и работать с модулями</p>
+      <p><b>Mindset</b>Психология торговли</p>
+      <p><b>Library Vault</b>Библиотека материалов</p>
+      <p><b>Lounge / Off-topic</b>Общение вне торговой сессии</p>
+    </section>
+  </div>
+</dialog>
 <footer>
 <div class="ft-grid">
 <div class="ft-brand-col">
@@ -533,7 +581,7 @@
 </div>
 </footer>
 </div>
-<script src="/js/terminal.js?v=32"></script>
+<script src="/js/terminal.js?v=36"></script>
 <script defer src="/js/mcp-demo.js?v=4"></script>
 </body>
 </html>

@@ -214,12 +214,21 @@ def radar_pages():
         yield ROOT / "en" / source.relative_to(ROOT), html
 
 
+def terminal_topics(home, path):
+    dialog = re.compile(r'<dialog id="topics".*?</dialog>', re.S)
+    source = dialog.search(home)
+    terminal = path.read_text(encoding="utf-8")
+    if not source or not dialog.search(terminal):
+        raise ValueError(f"Missing Telegram directory for {path}")
+    return path, dialog.sub(lambda _: source.group(), terminal, count=1)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Fail if the English home or Radar pages are out of date.",
+        help="Check the English home and Radar pages and both Terminal directories.",
     )
     args = parser.parse_args()
 
@@ -229,7 +238,12 @@ def main():
     english = render_english(source, locale, own)
     validate(source, english)
 
-    for path, text in [(OUTPUT_PATH, english), *radar_pages()]:
+    for path, text in [
+        (OUTPUT_PATH, english),
+        terminal_topics(source, ROOT / "terminal" / "index.html"),
+        terminal_topics(english, ROOT / "en" / "terminal" / "index.html"),
+        *radar_pages(),
+    ]:
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 print(f"{path.relative_to(ROOT)} is stale; run python3 scripts/build_locales.py", file=sys.stderr)

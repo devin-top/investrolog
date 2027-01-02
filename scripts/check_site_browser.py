@@ -725,6 +725,46 @@ def portrait(browser, origin, output):
     page.close()
 
 
+def plan_preview(page, lang):
+    preview = page.locator("#plan-preview")
+    expect(preview.locator(".tms-pv-sample")).to_have_text("Пример" if lang == "ru" else "Sample")
+    assert preview.locator(".tms-pv-shell").evaluate("e => e.scrollWidth <= e.clientWidth")
+    academy = preview.locator('[data-pv-pin="4"]')
+    expect(academy).to_contain_text("Academy")
+    academy.locator("button").click()
+    expect(preview.locator("[data-pv-title]")).to_contain_text("VIX")
+    row = preview.locator(".tms-pv-oi tbody tr").nth(1)
+    for mode, value in (("first", "20626"), ("second", "24437"), ("compare", "+3811")):
+        preview.locator(f'[data-session="{mode}"]').click()
+        assert "".join(row.locator("td").last.inner_text().split()).replace(",", "") == value
+    price = preview.locator(".tms-pv-price")
+    for plan, amount in (("tg", "2000"), ("bundle", "2500"), ("site", "1000")):
+        preview.locator(f'[data-pv-plan="{plan}"]').click()
+        expect(price).to_have_attribute("href", "#plan-" + plan)
+        assert amount in "".join(price.inner_text().split())
+    price.click()
+    expect(page.locator("#plan-site h3")).to_be_in_viewport()
+    page.locator('[data-period="3"]').click()
+    assert "2500" in "".join(price.inner_text().split())
+    for plan in ("bundle", "tg"):
+        opener = page.locator(f'#plan-{plan} [aria-controls="topics"]')
+        opener.click()
+        dialog = page.locator("#topics")
+        expect(dialog).to_be_visible()
+        expect(dialog.locator("#directory p")).to_have_count(20)
+        expect(dialog.locator(".topics-flow")).to_contain_text("AlgoPack")
+        for symbol in ("NG", "CL", "GC", "SI", "CC", "KC"):
+            expect(dialog).to_contain_text(f"({symbol})")
+        assert dialog.evaluate("e => e.scrollWidth <= e.clientWidth")
+        if plan == "bundle":
+            page.keyboard.press("Escape")
+        else:
+            dialog.locator("button").click()
+        expect(dialog).not_to_be_visible()
+        expect(opener).to_be_focused()
+        expect(page.locator('[data-period="3"]')).to_have_attribute("aria-pressed", "true")
+
+
 def check(browser, origin, output, lang):
     prefix = "/en/" if lang == "en" else "/"
     home = origin + prefix
@@ -768,6 +808,7 @@ def check(browser, origin, output, lang):
         page.goto(home + "terminal/")
         assert header_geometry(page) == geometry, (width, lang, "terminal")
         page.locator(".site-bar").screenshot(path=output / f"{lang}-{width}-terminal.png")
+        plan_preview(page, lang)
     assert not music_requests, music_requests
     music_controls(page)
     assert music_requests
