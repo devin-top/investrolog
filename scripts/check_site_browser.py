@@ -16,7 +16,7 @@ from ng_card_autopost import ROOT, local_site
 
 def header(page, output, lang, width):
     code = page.locator("#codeText")
-    expect(code).to_have_text("signals()" if width <= 1024 else "signals = parse(report)")
+    expect(code).to_have_text("hello(trader)" if width <= 1024 else "trade(data, noise=False)")
     page.evaluate("document.fonts.ready")
     for state, mark in (("typing", code), ("logo", page.locator(".sb-brand-mark"))):
         expect(mark).to_have_css("opacity", "1")
