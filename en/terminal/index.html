@@ -17,7 +17,7 @@
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=42" rel="stylesheet"/>
 <link href="/css/matrix.css?v=23" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=18" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=19" rel="stylesheet"/>
 <script defer src="/js/nav.js?v=15"></script>
 </head>
 <body>
@@ -123,7 +123,7 @@
 <p class="tm-email-has">Linked address: <span data-email-hint></span>. To change it, enter a new one.</p>
 <form data-email-set novalidate>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Your email" type="email"/>
 <button class="btn" type="submit">Link address</button>
 </div>
 </form>
@@ -144,14 +144,14 @@
 <li>Personal MCP key for AI apps · up to 200 requests/day</li>
 </ul>
 <div class="tms-actions">
-<a class="btn tms-btn-primary" href="#plans">Choose access</a>
+<a class="btn tms-btn-primary" href="#plan-preview">Choose access</a>
 <a class="btn" href="https://t.me/DiTradeApp" rel="noopener noreferrer" target="_blank">Already subscribed · Sign in</a>
 </div>
 <p class="tms-login-hint">Sign in to the site with a one-time link from @DiTradeApp: “My access” → “Open site”, or with a link from a letter.</p>
 <form aria-label="Sign in by e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">No access to Telegram? Sign in with the e-mail you linked in your account.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Your email" type="email"/>
 <button class="btn" type="submit">Send me a link</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -438,7 +438,7 @@
 <form aria-label="Sign in by e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">No access to Telegram? Sign in with the e-mail you linked in your account.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Your email" type="email"/>
 <button class="btn" type="submit">Send me a link</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -451,7 +451,7 @@
 <form aria-label="Sign in by e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">No access to Telegram? Sign in with the e-mail you linked in your account.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Your email" type="email"/>
 <button class="btn" type="submit">Send me a link</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -475,8 +475,8 @@
 <p class="tm-notice" data-checkout-status role="status"></p>
 <a class="btn tms-btn-primary tm-pay-open" data-checkout-link hidden rel="noopener noreferrer" target="_blank">Open in Telegram</a>
 <form class="tm-pay-form" data-checkout-form hidden>
-<label class="tm-pay-field" data-checkout-mail><span>Your email</span>
-<input class="order-input" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required/>
+<label class="tm-pay-field" data-checkout-mail>
+<input aria-label="Your email" class="order-input" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Your email" required/>
 </label>
 <p class="tm-pay-hint" data-checkout-guest>Already have an account? <a href="#signin">Sign in</a> first: the payment will extend it instead of creating a new one.</p>
 <p class="tm-pay-hint" data-checkout-member hidden>Payment to account <b data-checkout-account></b></p>
