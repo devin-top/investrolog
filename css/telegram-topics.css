@@ -42,6 +42,11 @@ body:has(#topics[open]) { overflow: hidden; }
     text-transform: uppercase;
     letter-spacing: 1px;
 }
+#directory .topics-flow {
+    margin-bottom: 10px;
+    font: 13px/1.4 var(--font-sans);
+    color: var(--text-secondary);
+}
 #directory p {
     display: grid;
     grid-template-columns: 38% 1fr;

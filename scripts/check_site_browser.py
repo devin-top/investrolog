@@ -729,6 +729,10 @@ def plan_preview(page, lang):
     preview = page.locator("#plan-preview")
     expect(preview.locator(".tms-pv-sample")).to_have_text("Пример" if lang == "ru" else "Sample")
     assert preview.locator(".tms-pv-shell").evaluate("e => e.scrollWidth <= e.clientWidth")
+    academy = preview.locator('[data-pv-pin="4"]')
+    expect(academy).to_contain_text("Academy")
+    academy.locator("button").click()
+    expect(preview.locator("[data-pv-title]")).to_contain_text("VIX")
     row = preview.locator(".tms-pv-oi tbody tr").nth(1)
     for mode, value in (("first", "20626"), ("second", "24437"), ("compare", "+3811")):
         preview.locator(f'[data-session="{mode}"]').click()
@@ -748,6 +752,7 @@ def plan_preview(page, lang):
         dialog = page.locator("#topics")
         expect(dialog).to_be_visible()
         expect(dialog.locator("#directory p")).to_have_count(20)
+        expect(dialog.locator(".topics-flow")).to_contain_text("AlgoPack")
         for symbol in ("NG", "CL", "GC", "SI", "CC", "KC"):
             expect(dialog).to_contain_text(f"({symbol})")
         assert dialog.evaluate("e => e.scrollWidth <= e.clientWidth")

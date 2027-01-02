@@ -761,10 +761,10 @@
                 desc: 'See how the market reacted to the report alongside fund positioning (COT), options levels and volatility. One Telegram briefing saves you pulling the data together by hand.'
             },
             4: {
-                title: 'Six markets in one private group',
+                title: 'Academy: how to read the VIX futures curve',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Site + TG',
-                desc: 'Start with Risk Matrix, then open the board for your market. Check levels in Market Desk, discuss the scenario in Trade Room and review trades in Edge Journal.'
+                desc: 'Near-term VIX futures trading above longer-dated contracts can indicate stress in US equities. Learn how to account for this risk when sizing a position without treating it as a buy or sell signal.'
             }
         } : {
             1: {
@@ -786,10 +786,10 @@
                 desc: 'Сопоставьте реакцию цены на отчёт с позициями фондов (COT), опционными уровнями и волатильностью. Всё в одной сводке Telegram — не нужно собирать данные вручную.'
             },
             4: {
-                title: 'Шесть рынков в одной закрытой группе',
+                title: 'Academy: как читать кривую VIX',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Сайт + TG',
-                desc: 'Оцените общий риск в Risk Matrix и откройте сводку по своему рынку. Сверьте уровни в Market Desk, обсудите сценарий в Trade Room и разберите сделки в Edge Journal.'
+                desc: 'Ближние фьючерсы на VIX дороже дальних? Это возможный признак напряжения на рынке акций США, а не сигнал к покупке или продаже. Разберём, как учесть риск при выборе размера позиции.'
             }
         };
         var pvPlan = requestedPlan() || 'bundle';
