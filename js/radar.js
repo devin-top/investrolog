@@ -1383,7 +1383,7 @@
       "DTSTART:" + utc(start),
       "DTEND:" + utc(start + 900000),
       "SUMMARY:" + title,
-      "URL:https://investrolog.pro" + event.url,
+      "URL:https://investrolog.pro" + (event.reminderUrl || event.url),
       "BEGIN:VALARM",
       "ACTION:DISPLAY",
       "DESCRIPTION:" + title,

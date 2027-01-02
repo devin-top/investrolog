@@ -25,7 +25,7 @@ window.RadarCalendar = (() => {
       const schedule = feed?.calendar?.[code];
       if (!Array.isArray(schedule?.values) || !(now - Date.parse(schedule.checked) <= 7 * 86400000)) continue;
       const at = schedule.values.find(value => Date.parse(value) > now);
-      if (at) events.push({ code, title, at, url: metalLink(code, true) });
+      if (at) events.push({ code, title, at, url: metalLink(code, true), reminderUrl: metalLink(code) });
     }
     return events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   }
