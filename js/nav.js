@@ -481,7 +481,7 @@
 
   // Sliding pill progressive enhancement for segmented controls
   function initSegPills() {
-    var groups = document.querySelectorAll('.cmx-filter, .seg, .tms-periods, .tms-pv-seg');
+    var groups = document.querySelectorAll('.cmx-filter, .seg, .tms-periods, .tms-pv-seg, .sb-lang');
     groups.forEach(function (group) {
       if (group.dataset.segPillInit) return;
       group.dataset.segPillInit = '1';
@@ -493,7 +493,7 @@
 
       var ready = false;
       function sync() {
-        var active = group.querySelector('button[aria-pressed="true"]');
+        var active = group.querySelector('button[aria-pressed="true"], a.active');
         if (!active || active.offsetWidth === 0 || active.offsetHeight === 0) {
           pill.style.opacity = '0';
           return;
@@ -510,6 +510,21 @@
             });
           });
         }
+      }
+
+      if (group.classList.contains('sb-lang')) {
+        group.querySelectorAll('a.language-link').forEach(function (link) {
+          link.addEventListener('click', function (e) {
+            if (link.classList.contains('active') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (reduced) return;
+            e.preventDefault();
+            group.querySelectorAll('a.language-link.active').forEach(function (a) { a.classList.remove('active'); });
+            link.classList.add('active');
+            sync();
+            setTimeout(function () { window.location.href = link.href; }, 210);
+          });
+        });
       }
 
       if ('MutationObserver' in window) {

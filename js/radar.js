@@ -223,6 +223,30 @@
     set("nextRelease", stamp(feed.next));
     showSaved();
     if (!(Date.now() < deadline)) return closeScenario();
+    const nextEl = $("nextRelease");
+    if (nextEl) {
+      const cd = document.createElement("span");
+      cd.className = "eia-countdown";
+      cd.setAttribute("aria-live", "off");
+      nextEl.append(document.createTextNode(" · "), cd);
+      const tickCd = () => {
+        const left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+        if (left <= 0) {
+          cd.textContent = t("выход отчёта", "release now");
+          return;
+        }
+        const d = Math.floor(left / 86400);
+        const h = Math.floor((left % 86400) / 3600);
+        const m = Math.floor((left % 3600) / 60);
+        const s = left % 60;
+        const pad = n => String(n).padStart(2, "0");
+        const txt = (d ? `${d}${t("д ", "d ")}` : "") + `${pad(h)}:${pad(m)}:${pad(s)}`;
+        if (window.msOdo) window.msOdo(cd, txt);
+        else cd.textContent = txt;
+      };
+      tickCd();
+      setInterval(tickCd, 1000);
+    }
     if (hasAverage) {
       set(
         "scenarioIntro",
@@ -240,6 +264,12 @@
     }
     const initial = hasAverage ? (threshold < 0 ? -150 : 75) : 0;
     const ctrl = slider.closest(".control");
+    if (ctrl && !ctrl.querySelector(".eia-ruler")) {
+      const ruler = document.createElement("div");
+      ruler.className = "eia-ruler";
+      ruler.setAttribute("aria-hidden", "true");
+      slider.after(ruler);
+    }
     if (ctrl && hasAverage) {
       const pct = Math.max(2, Math.min(98, ((threshold - (-350)) / 550) * 100));
       ctrl.style.setProperty("--eia-norm", pct.toFixed(1) + "%");
@@ -265,11 +295,11 @@
       showSaved();
       const change = Number(slider.value);
       const balance = volume + change;
-      set("amount", signed(change) + " Bcf");
-      set("balance", number(balance));
+      setOdo("amount", signed(change) + " Bcf");
+      setOdo("balance", number(balance));
       if (!hasAverage) return;
       const delta = change - threshold;
-      set("over", signed(balance - feed.nextAverage));
+      setOdo("over", signed(balance - feed.nextAverage));
       set(
         "impact",
         delta === 0

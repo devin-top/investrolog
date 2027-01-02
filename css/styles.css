@@ -1971,13 +1971,20 @@
         .has-seg-pill {
             position: relative;
         }
-        .has-seg-pill > button {
+        .has-seg-pill > button,
+        .has-seg-pill > a {
             position: relative;
             z-index: 1;
         }
-        .has-seg-pill > button[aria-pressed="true"] {
+        .has-seg-pill > button[aria-pressed="true"],
+        .has-seg-pill > a.active {
             background: transparent !important;
             box-shadow: none !important;
+        }
+        @media (max-width: 374px) {
+            .sb-lang.has-seg-pill .ms-seg-pill {
+                display: none;
+            }
         }
         .ms-seg-pill {
             position: absolute;
