@@ -160,15 +160,22 @@
     return null;
   }
 
+  function setOdo(id, value) {
+    const el = $(id);
+    if (!el) return;
+    if (window.msOdo) window.msOdo(el, value);
+    else el.textContent = value;
+  }
+
   function compareScenario(week, release, actual) {
     const expected = savedChange(week, release);
     const panel = $("scenarioResult");
     panel.hidden = expected === null || !Number.isFinite(actual) || Date.now() < Date.parse(release);
     if (panel.hidden) return;
     const delta = actual - expected;
-    set("expected", signed(expected));
-    set("actual", signed(actual));
-    set("difference", signed(delta));
+    setOdo("expected", signed(expected));
+    setOdo("actual", signed(actual));
+    setOdo("difference", signed(delta));
     const min = Math.min(-350, actual), max = Math.max(200, actual);
     const position = value => ((value - min) * 100 / (max - min)) + "%";
     panel.style.setProperty("--expected", position(expected));
@@ -232,6 +239,12 @@
         "The five-year average is pending. You can still save a withdrawal (−) or injection (+) forecast."));
     }
     const initial = hasAverage ? (threshold < 0 ? -150 : 75) : 0;
+    const ctrl = slider.closest(".control");
+    if (ctrl && hasAverage) {
+      const pct = Math.max(2, Math.min(98, ((threshold - (-350)) / 550) * 100));
+      ctrl.style.setProperty("--eia-norm", pct.toFixed(1) + "%");
+      ctrl.classList.add("has-norm");
+    }
     slider.value = savedChange(week, feed.next) ?? initial;
     save.onclick = () => {
       const at = Date.now();
@@ -242,6 +255,7 @@
       try {
         localStorage.setItem(scenarioKey, JSON.stringify(current));
         showSaved();
+        if (window.msMorphDone) window.msMorphDone(save);
       } catch (_) {
         set("savedScenario", t("Не удалось сохранить сценарий в браузере.", "Could not save the scenario in this browser."));
       }
@@ -332,9 +346,9 @@
       [...$("dates").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       const [date, volume, average, change] = historyData[index];
       set("asof", t("Неделя по ", "Week ending ") + fullDate(date) + t(" · Отчёт от ", " · Released ") + dateLabel(reports[i || 1].time));
-      set("total", number(volume));
-      set("change", signed(change));
-      set("surplus", (volume > average ? "+" : "") + percent((volume / average - 1) * 100));
+      setOdo("total", number(volume));
+      setOdo("change", signed(change));
+      setOdo("surplus", (volume > average ? "+" : "") + percent((volume / average - 1) * 100));
       $("scenario").hidden = i !== 0;
       $("released").hidden = i === 0;
       if (i) {
@@ -1339,7 +1353,10 @@
     if (Date.parse(event.at) - Date.now() <= 30 * 60000) minutes = 15;
     save.onclick = () => {
       update();
-      if (!save.disabled) saveEvent(event, minutes);
+      if (!save.disabled) {
+        saveEvent(event, minutes);
+        if (window.msMorphDone) window.msMorphDone(save, t("Файл .ics готов", ".ics saved"));
+      }
     };
     dialog.append(head, element("p", stamp(event.at), "muted"), controls, note, save);
     document.body.append(dialog);

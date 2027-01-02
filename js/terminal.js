@@ -414,7 +414,11 @@
             var periodEl = card.querySelector('[data-plan-period]');
             var metaEl = card.querySelector('[data-plan-meta]');
             var ctaEl = card.querySelector('[data-plan-cta]');
-            if (priceEl) priceEl.textContent = fmtRub(price);
+            if (priceEl) {
+                var formattedPrice = fmtRub(price);
+                if (window.msOdo) window.msOdo(priceEl, formattedPrice);
+                else priceEl.textContent = formattedPrice;
+            }
             if (periodEl) periodEl.textContent = labels[m] || '';
             if (metaEl) {
                 if (m === 1) {
@@ -652,6 +656,113 @@
             demoVideo.src = demoVideo.dataset.src;
         }
         syncVideoButton();
+    }
+
+    var pvRoot = root.querySelector('#plan-preview');
+    if (pvRoot) {
+        var pvEn = document.documentElement.lang === 'en';
+        var pvPins = pvEn ? {
+            1: {
+                title: 'Strike-level options across 6 markets',
+                plans: ['site', 'bundle'],
+                tag: 'Site · Site + TG',
+                desc: 'Strike ladder, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain and IV/HV for NG, CL, GC, SI, CC and KC.'
+            },
+            2: {
+                title: 'Personal MCP key for your AI client',
+                plans: ['site', 'bundle'],
+                tag: 'Site · Site + TG',
+                desc: 'Connect Claude, Cursor, ChatGPT and 13 more AI clients directly to DataMatrix layers without manual copy-paste.'
+            },
+            3: {
+                title: 'DiTrade ◆ Terminal live workspace',
+                plans: ['tg', 'bundle'],
+                tag: 'Telegram · Site + TG',
+                desc: 'Session briefings, AI Lyra US weather for NG, Options Desk, Market Desk and real-time Event Radar alerts.'
+            },
+            4: {
+                title: 'Private traders community & library',
+                plans: ['tg', 'bundle'],
+                tag: 'Telegram · Site + TG',
+                desc: 'Trade Room, Edge Journal, ToolBox scripts and Academy guides on reading COT, options and volatility.'
+            }
+        } : {
+            1: {
+                title: 'Детальные опционы по 6 рынкам',
+                plans: ['site', 'bundle'],
+                tag: 'Сайт · Сайт + TG',
+                desc: 'Лестница страйков, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain и IV/HV по NG, CL, GC, SI, CC и KC.'
+            },
+            2: {
+                title: 'Личный MCP-ключ для ИИ-агента',
+                plans: ['site', 'bundle'],
+                tag: 'Сайт · Сайт + TG',
+                desc: 'Подключайте Claude, Cursor, ChatGPT и ещё 13 клиентов напрямую к слоям DataMatrix — без ручного копирования отчётов.'
+            },
+            3: {
+                title: 'Оперативная среда DiTrade ◆ Terminal',
+                plans: ['tg', 'bundle'],
+                tag: 'Telegram · Сайт + TG',
+                desc: 'Разборы по сессиям, погодная аналитика AI Lyra для газа, Options Desk, Market Desk и алерты Event Radar по факту выхода.'
+            },
+            4: {
+                title: 'Закрытое сообщество и база знаний',
+                plans: ['tg', 'bundle'],
+                tag: 'Telegram · Сайт + TG',
+                desc: 'Trade Room, дневник сделок Edge Journal, скрипты ToolBox и Academy — как читать COT, опционы и волатильность на практике.'
+            }
+        };
+        var pvPlan = 'bundle';
+        var pvPin = 1;
+        var pvBtns = Array.from(pvRoot.querySelectorAll('[data-pv-plan]'));
+        var pvPanes = Array.from(pvRoot.querySelectorAll('[data-pv-pin]'));
+        var pvNum = pvRoot.querySelector('[data-pv-num]');
+        var pvTitle = pvRoot.querySelector('[data-pv-title]');
+        var pvTag = pvRoot.querySelector('[data-pv-tag]');
+        var pvDesc = pvRoot.querySelector('[data-pv-desc]');
+        var pvUnlock = pvRoot.querySelector('[data-pv-unlock]');
+
+        function renderPreview() {
+            pvBtns.forEach(function (b) {
+                b.setAttribute('aria-pressed', String(b.getAttribute('data-pv-plan') === pvPlan));
+            });
+            pvPanes.forEach(function (p) {
+                var id = Number(p.getAttribute('data-pv-pin'));
+                var allowed = pvPins[id].plans.indexOf(pvPlan) !== -1;
+                p.classList.toggle('is-locked', !allowed);
+                p.classList.toggle('is-active', id === pvPin);
+                var st = p.querySelector('[data-pv-status]');
+                if (st) st.textContent = allowed ? (pvEn ? 'Included' : 'Открыто') : (pvEn ? 'Not in plan' : 'Нет в тарифе');
+            });
+            var info = pvPins[pvPin];
+            if (pvNum) pvNum.textContent = String(pvPin);
+            if (pvTitle) pvTitle.textContent = info.title;
+            if (pvTag) pvTag.textContent = info.tag;
+            if (pvDesc) pvDesc.textContent = info.desc;
+            if (pvUnlock) pvUnlock.hidden = info.plans.indexOf(pvPlan) !== -1;
+            root.querySelectorAll('#plans [data-plan]').forEach(function (card) {
+                card.classList.toggle('is-preview-focus', card.getAttribute('data-plan') === pvPlan);
+            });
+        }
+
+        pvBtns.forEach(function (b) {
+            b.addEventListener('click', function () {
+                pvPlan = b.getAttribute('data-pv-plan');
+                renderPreview();
+            });
+        });
+        pvPanes.forEach(function (p) {
+            p.addEventListener('click', function () {
+                pvPin = Number(p.getAttribute('data-pv-pin'));
+                renderPreview();
+            });
+        });
+        var prevBtn = pvRoot.querySelector('[data-pv-prev]');
+        var nextBtn = pvRoot.querySelector('[data-pv-next]');
+        if (prevBtn) prevBtn.addEventListener('click', function () { pvPin = pvPin === 1 ? 4 : pvPin - 1; renderPreview(); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { pvPin = pvPin === 4 ? 1 : pvPin + 1; renderPreview(); });
+        if (pvUnlock) pvUnlock.addEventListener('click', function () { pvPlan = 'bundle'; renderPreview(); });
+        renderPreview();
     }
 
     setPeriod(1);

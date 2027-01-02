@@ -305,6 +305,70 @@ def render_head_rows(layers, lang):
     )
 
 
+def _pct_from_metric(metric):
+    m = re.search(r"\bp(\d{1,3})\b", metric or "")
+    if not m:
+        return None
+    return max(0, min(100, int(m.group(1))))
+
+
+def render_gauges(latest_market, latest_c, lang):
+    t = LANGS[lang]
+    tiles = []
+    circ = 100.53  # 2 * pi * 16
+
+    def gauge_svg(pct, label_inside, tone):
+        offset = round(circ * (1 - max(0.0, min(1.0, pct / 100.0))), 2)
+        return (
+            f'<svg aria-hidden="true" class="mh-gauge-svg" viewBox="0 0 40 40">'
+            f'<circle cx="20" cy="20" r="16" fill="none" stroke="var(--border)" stroke-width="3.5"/>'
+            f'<circle class="mh-gauge-arc" data-tone="{tone}" cx="20" cy="20" r="16" fill="none" '
+            f'stroke-width="3.5" stroke-linecap="round" stroke-dasharray="{circ}" '
+            f'stroke-dashoffset="{offset}" transform="rotate(-90 20 20)"/>'
+            f'<text x="20" y="23.5" text-anchor="middle">{esc(label_inside)}</text>'
+            f'</svg>'
+        )
+
+    cells_map = latest_market.get("cells") if isinstance(latest_market, dict) else None
+    if isinstance(cells_map, dict):
+        cot = cells_map.get("cot") if isinstance(cells_map.get("cot"), dict) else {}
+        cot_m = text(cot.get("metric"), lang, 16)
+        cot_p = _pct_from_metric(cot_m)
+        if cot_p is not None:
+            cot_state, _ = cell_state(cot, True)
+            cot_tone = cot_state if cot_state in ("bull", "bear") else "accent"
+            tiles.append(
+                f'<div class="mh-gauge">{gauge_svg(cot_p, f"{cot_p}", cot_tone)}'
+                f'<div class="mh-gauge-meta"><span>COT pctl</span><b>{esc(cot_m)}</b></div></div>'
+            )
+
+        vol = cells_map.get("vol") if isinstance(cells_map.get("vol"), dict) else {}
+        vol_m = text(vol.get("metric"), lang, 16)
+        vol_p = _pct_from_metric(vol_m)
+        if vol_p is not None:
+            vol_tone = "accent" if vol_p >= 75 else "flat"
+            vol_lbl = "Волатильность" if lang == "ru" else "Volatility"
+            tiles.append(
+                f'<div class="mh-gauge">{gauge_svg(vol_p, f"{vol_p}", vol_tone)}'
+                f'<div class="mh-gauge-meta"><span>{esc(vol_lbl)}</span><b>{esc(vol_m)}</b></div></div>'
+            )
+
+    if latest_c and latest_c.get("total"):
+        score_pct = (latest_c["lead"] / latest_c["total"]) * 100
+        score_txt = f"{latest_c['lead']}/{latest_c['total']}"
+        c_tone = latest_c["dir"] if latest_c["dir"] in ("bull", "bear") else "flat"
+        dir_txt = t["direction"][latest_c["dir"]]
+        c_val = f"{score_txt} {dir_txt}".strip()
+        tiles.append(
+            f'<div class="mh-gauge">{gauge_svg(score_pct, score_txt, c_tone)}'
+            f'<div class="mh-gauge-meta"><span>{esc(t["consensus"])}</span><b>{esc(c_val)}</b></div></div>'
+        )
+
+    if not tiles:
+        return ""
+    return f'<div class="mh-gauges" aria-label="{esc(t["consensus"])}">{"".join(tiles)}</div>'
+
+
 def render_page(instrument, instruments, layers, days, lang, head_links):
     t = LANGS[lang]
     ticker = instrument["id"]
@@ -315,9 +379,10 @@ def render_page(instrument, instruments, layers, days, lang, head_links):
         market = markets.get(ticker)
         row, c = render_row(day, market if isinstance(market, dict) else {}, layers, lang, votes)
         rows.append(row)
-        latest = latest or (day, c)
+        latest = latest or (day, c, market if isinstance(market, dict) else {})
     first_day = days[-1][0]
-    latest_day, latest_c = latest
+    latest_day, latest_c, latest_market = latest
+    gauges_html = render_gauges(latest_market, latest_c, lang)
     chip = (
         f'<span class="cmx-state is-aligned" data-s="{latest_c["dir"]}">{GLYPH}<span>{esc(t["aligned"])}</span></span>'
         if latest_c["aligned"]
@@ -342,6 +407,7 @@ def render_page(instrument, instruments, layers, days, lang, head_links):
             f'<p class="mh-verdict">{esc(t["on"](t["full_date"](latest_day, t["months_full"])))}: '
             f"{esc(verdict(latest_c, t))}</p>",
             f'<nav aria-label="{esc(t["markets"])}" class="mh-markets">{switch}</nav>',
+            gauges_html,
             '<div class="cmx-wrap">',
             '<span class="cmx-bracket tl"></span>',
             '<span class="cmx-bracket tr"></span>',

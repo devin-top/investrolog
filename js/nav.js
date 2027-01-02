@@ -478,4 +478,92 @@
     window.addEventListener('hashchange', syncTocFromScroll);
     syncTocFromScroll();
   }
+
+  // Sliding pill progressive enhancement for segmented controls
+  function initSegPills() {
+    var groups = document.querySelectorAll('.cmx-filter, .seg, .tms-periods, .tms-pv-seg');
+    groups.forEach(function (group) {
+      if (group.dataset.segPillInit) return;
+      group.dataset.segPillInit = '1';
+      var pill = document.createElement('span');
+      pill.className = 'ms-seg-pill';
+      pill.setAttribute('aria-hidden', 'true');
+      group.classList.add('has-seg-pill');
+      group.insertBefore(pill, group.firstChild);
+
+      var ready = false;
+      function sync() {
+        var active = group.querySelector('button[aria-pressed="true"]');
+        if (!active || active.offsetWidth === 0 || active.offsetHeight === 0) {
+          pill.style.opacity = '0';
+          return;
+        }
+        pill.style.opacity = '1';
+        pill.style.width = active.offsetWidth + 'px';
+        pill.style.height = active.offsetHeight + 'px';
+        pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0)';
+        if (!ready) {
+          ready = true;
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              pill.classList.add('is-ready');
+            });
+          });
+        }
+      }
+
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(sync);
+        mo.observe(group, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class', 'hidden'] });
+      }
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(sync);
+        ro.observe(group);
+      }
+      window.addEventListener('resize', sync);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+      sync();
+    });
+  }
+  initSegPills();
+
+  // TextContent-safe vertical digit odometer helper (shared across pages)
+  window.msOdo = function (el, nextText) {
+    if (!el) return;
+    var str = String(nextText == null ? '' : nextText);
+    var prev = el.dataset.odoText !== undefined ? el.dataset.odoText : (el.textContent || '').trim();
+    if (el.dataset.odoText === str) return;
+    el.dataset.odoText = str;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !/\d/.test(prev) || prev === str) {
+      if (el.textContent !== str) el.textContent = str;
+      return;
+    }
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      var span = document.createElement('span');
+      span.textContent = ch;
+      if (/\d/.test(ch) && prev.charAt(i) !== ch) {
+        span.className = 'ms-odo-d';
+      }
+      frag.appendChild(span);
+    }
+    el.textContent = '';
+    el.appendChild(frag);
+  };
+
+  // Tactile icon-to-checkmark morph feedback for action buttons (.ics, scenario save, copy)
+  window.msMorphDone = function (btn, doneText, ms) {
+    if (!btn) return;
+    if (btn._morphTimer) clearTimeout(btn._morphTimer);
+    if (!btn.dataset.morphOrig) btn.dataset.morphOrig = btn.textContent;
+    btn.classList.add('is-morph-done');
+    if (doneText) btn.textContent = doneText;
+    btn._morphTimer = setTimeout(function () {
+      btn.classList.remove('is-morph-done');
+      if (doneText && btn.dataset.morphOrig) btn.textContent = btn.dataset.morphOrig;
+      delete btn.dataset.morphOrig;
+    }, ms || 1700);
+  };
 })();

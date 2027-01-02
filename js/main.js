@@ -1480,7 +1480,10 @@ function initSessionsClock() {
         updatePins(now, zone);
 
         // ── Update HTML header / footer
-        document.getElementById('msTimeDigits').textContent = `${fmtH(zoneH)}:${String(zoneM).padStart(2, '0')}`;
+        const timeText = `${fmtH(zoneH)}:${String(zoneM).padStart(2, '0')}`;
+        const timeDigitsEl = document.getElementById('msTimeDigits');
+        if (window.msOdo) window.msOdo(timeDigitsEl, timeText);
+        else timeDigitsEl.textContent = timeText;
         document.getElementById('msTimeSuffix').textContent = fmtOffset(zOff);
         document.getElementById('msTzLabel').textContent = zone.short;
 
