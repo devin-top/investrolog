@@ -17,7 +17,7 @@ ASSET_VERSIONS = {
     "/js/main.js": 42,
     "/js/matrix.js": 17,
     "/js/mcp-demo.js": 4,
-    "/js/nav.js": 13,
+    "/js/nav.js": 14,
     "/js/radar-calendar.js": 1,
     "/js/radar.js": 11,
     "/js/ng-moex-card.js": 5,

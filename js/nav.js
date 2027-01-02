@@ -512,21 +512,6 @@
         }
       }
 
-      if (group.classList.contains('sb-lang')) {
-        group.querySelectorAll('a.language-link').forEach(function (link) {
-          link.addEventListener('click', function (e) {
-            if (link.classList.contains('active') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (reduced) return;
-            e.preventDefault();
-            group.querySelectorAll('a.language-link.active').forEach(function (a) { a.classList.remove('active'); });
-            link.classList.add('active');
-            sync();
-            setTimeout(function () { window.location.href = link.href; }, 210);
-          });
-        });
-      }
-
       if ('MutationObserver' in window) {
         var mo = new MutationObserver(sync);
         mo.observe(group, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class', 'hidden'] });
@@ -538,6 +523,21 @@
       window.addEventListener('resize', sync);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
       sync();
+
+      // Animate on arrival so language links retain native navigation and history.
+      if (group.classList.contains('sb-lang') && document.referrer && pill.animate &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var previous = group.querySelector('a:not(.active)');
+        var referrer = new URL(document.referrer);
+        if (previous && previous.offsetWidth && pill.offsetWidth &&
+            referrer.origin === location.origin && referrer.pathname === previous.pathname &&
+            performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+          pill.animate([
+            { transform: 'translate(' + previous.offsetLeft + 'px,' + previous.offsetTop + 'px)' },
+            { transform: pill.style.transform }
+          ], { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+        }
+      }
     });
   }
   initSegPills();
