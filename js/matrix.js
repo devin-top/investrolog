@@ -1028,7 +1028,8 @@
     }
 
     /* The matrix grows after the browser has jumped to #access or #contact: put the anchor back unless the reader moved */
-    let moved = false;
+    // A language switch already tracks the reader's offset from the fragment.
+    let moved = document.documentElement.hasAttribute('data-language-restore');
     for (const type of ['wheel', 'touchmove', 'keydown', 'pointerdown']) {
         addEventListener(type, () => { moved = true; }, { once: true, passive: true });
     }
