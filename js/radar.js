@@ -167,11 +167,9 @@
   function compareScenario(week, release, actual) {
     const expected = savedChange(week, release);
     const panel = $("scenarioResult");
-    panel.open = false;
     panel.hidden = expected === null || !Number.isFinite(actual) || Date.now() < Date.parse(release);
     if (panel.hidden) return;
     const delta = actual - expected;
-    set("scenarioDelta", t("Разница ", "Difference ") + signed(delta) + " Bcf");
     set("expected", signed(expected));
     set("actual", signed(actual));
     set("difference", signed(delta));
@@ -212,16 +210,12 @@
     }
     function closeScenario() {
       $("simulator").hidden = true;
-      $("gasReminder").hidden = true;
-      const nextLabel = $("dates").querySelector(".release small");
-      if (nextLabel) nextLabel.textContent = t("Ждём данные", "Awaiting data");
       set("scenarioIntro", t("Ждём данные EIA. Обновите страницу после выхода отчёта.", "Waiting for EIA data. Refresh after publication."));
       if (savedChange(week, feed.next) === null) set("savedScenario", "");
     }
     set("nextRelease", stamp(feed.next));
     showSaved();
     if (!(Date.now() < deadline)) return closeScenario();
-    setTimeout(closeScenario, Math.max(0, deadline - Date.now()));
     if (!feed.nextAverage) {
       $("simulator").hidden = true;
       set("scenarioIntro", t("Ожидаем новую пятилетнюю норму EIA.", "Waiting for the new EIA five-year average."));
@@ -248,6 +242,7 @@
         set("savedScenario", t("Не удалось сохранить сценарий в браузере.", "Could not save the scenario in this browser."));
       }
     };
+    setTimeout(closeScenario, Math.max(0, deadline - Date.now()));
     function recalculate() {
       showSaved();
       const change = Number(slider.value);
@@ -307,7 +302,7 @@
         element("small", i ? t("Отчёт EIA", "EIA report") : Date.now() < Date.parse(time) ? t("Ближайший", "Next") : t("Ждём данные", "Awaiting data")),
       );
       if (i && savedChange(historyData[index][0], time) !== null) {
-        label.lastChild.textContent = t("Факт EIA", "EIA actual");
+        label.lastChild.textContent = t("Мой сценарий", "My scenario");
       }
       button.append(
         label,

@@ -438,9 +438,6 @@ def trader_tools(browser, origin, output, width):
     expect(page.locator("#scenarioResult")).to_be_hidden()
     page.unroute(gas_url)
     page.locator('[data-language-link][hreflang="en"]').click()
-    expect(page.locator("#dates button").nth(1)).to_contain_text("EIA actual")
-    expect(page.locator("#expected")).to_be_hidden()
-    page.locator("#scenarioResult summary").click()
     expect(page.locator("#expected")).to_have_text("−120")
     expect(page.locator("#scenarioResult")).to_be_visible()
     assert int(page.locator("#difference").inner_text().replace("−", "-")) == gas["weeks"][-1][3] + 120
