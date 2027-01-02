@@ -2,7 +2,7 @@
   "replacements": {
     "Газ · Нефть · Металлы · Какао · Кофе": "Gas · Oil · Metals · Cocoa · Coffee",
     "Здесь работают с данными, а не с шумом": "Working with data, not noise",
-    "Шесть сырьевых рынков, семь слоёв данных. Пять формируют сигнал, ещё два показывают рыночный контекст.": "Six commodity markets, seven data layers. Five contribute to the signal, and two provide market context.",
+    "Шесть сырьевых рынков, семь слоёв. Пять формируют сигнал: позиционирование, опционы, сентимент, поток объёма, уровни. MOEX и волатильность дают рыночный контекст.": "Six commodity markets, seven data layers. Five shape the signal: positioning, options, sentiment, volume flow and levels. MOEX and volatility provide market context.",
     "Сегодня": "Today",
     "Матрица согласия": "Consensus matrix",
     "Каждая клетка — независимый слой данных по одному рынку. Нажмите на клетку, чтобы прочитать её; нажмите на тикер, чтобы увидеть рынок целиком.": "Each cell is one independent data layer for one market. Click a cell to read it; click a ticker to see the whole market.",
