@@ -91,7 +91,7 @@ LABELS = {
         "home": "/",
         "base": "",
         "items": (
-            ("NG", "Натуральный газ", "NYMEX · COT, опционы, уровни", "/markets/ng/"),
+            ("NG", "Нат газ", "NYMEX · COT, опционы, уровни", "/markets/ng/"),
             ("CL", "Нефть WTI", "NYMEX · позиционирование и сентимент", "/markets/cl/"),
             ("GC", "Золото", "COMEX · слои согласия", "/markets/gc/"),
             ("SI", "Серебро", "COMEX · волатильность и поток", "/markets/si/"),

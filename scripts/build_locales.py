@@ -87,6 +87,7 @@ def render_english(source, locale, own):
         ('<a href="/methodology/">', '<a href="/en/methodology/">'),
         ('<a href="/track/">', '<a href="/en/track/">'),
         ('href="/terminal/#plans"', 'href="/en/terminal/#plans"'),
+        ('href="/terminal/#plan-preview"', 'href="/en/terminal/#plan-preview"'),
         ('href="/terminal/#signin"', 'href="/en/terminal/#signin"'),
         ('href="/about/#projects"', 'href="/en/about/#projects"'),
         ('href="/about/#contact"', 'href="/en/about/#contact"'),
