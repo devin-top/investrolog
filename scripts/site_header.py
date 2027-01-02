@@ -85,7 +85,7 @@ LABELS = {
         "journal": "Журнал",
         "methodology": "Методика",
         "about": "О проекте",
-        "terminal": "Терминал",
+        "terminal": "Terminal",
         "theme_label": "Переключить тему",
         "music_label": "Включить или выключить музыку",
         "home": "/",
