@@ -43,7 +43,7 @@ STRUCTURAL_REPLACEMENTS = (
     ('<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestroLog × DataMatrix", "item": "https://investrolog.pro/"}, {"@type": "ListItem", "position": 2, "name": "О проекте", "item": "https://investrolog.pro/about/"}]}</script>',
      '<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "InvestroLog × DataMatrix", "item": "https://investrolog.pro/en/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://investrolog.pro/en/about/"}]}</script>'),
     ('<a class="btn" href="#projects">Проекты</a>', '<a class="btn" href="#projects">Projects</a>'),
-    ('<a class="btn" href="/terminal/">Терминал</a>', '<a class="btn" href="/en/terminal/">Terminal</a>'),
+    ('<a class="btn" href="#contact">Контакты</a>', '<a class="btn" href="#contact">Contacts</a>'),
 )
 META_RE = (
     (r"<title>.*?</title>", f"<title>{TITLE}</title>"),
