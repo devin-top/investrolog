@@ -466,26 +466,80 @@
         }
 
         .sb-cta {
+            position: relative;
+            isolation: isolate;
             display: inline-flex;
             align-items: center;
             height: 32px;
             padding: 0 13px;
             border-radius: 9px;
-            border: 1px solid color-mix(in srgb, var(--signal-accent) 55%, var(--border));
-            background: color-mix(in srgb, var(--signal-accent) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--signal-accent) 38%, transparent);
+            background: var(--bg-secondary);
             color: var(--text-primary);
             font-family: var(--font-sans);
             font-size: 12.5px;
             font-weight: 600;
             text-decoration: none;
             white-space: nowrap;
-            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--sb-ease);
+            transition: box-shadow 0.25s, border-color 0.2s ease, transform 0.2s var(--sb-ease);
         }
 
         .sb-cta:hover {
-            background: color-mix(in srgb, var(--signal-accent) 22%, transparent);
             border-color: var(--signal-accent);
             transform: translateY(-1px);
+        }
+
+        .sb-cta:not(.is-active) {
+            box-shadow: 0 0 14px color-mix(in srgb, var(--signal-accent) 12%, transparent);
+        }
+
+        .sb-cta:not(.is-active):hover {
+            box-shadow: 0 0 20px color-mix(in srgb, var(--signal-accent) 28%, transparent);
+        }
+
+        @property --terminal-angle {
+            syntax: '<angle>';
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes terminalBeacon {
+            to { --terminal-angle: 360deg; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .sb-cta:not(.is-active)::before,
+            .sb-cta:not(.is-active)::after {
+                content: '';
+                position: absolute;
+                inset: -1.5px;
+                border-radius: inherit;
+                pointer-events: none;
+                animation: terminalBeacon 3.6s linear infinite;
+            }
+
+            .sb-cta:not(.is-active)::before {
+                padding: 1.5px;
+                background: conic-gradient(from var(--terminal-angle),
+                    transparent 0 290deg,
+                    color-mix(in srgb, var(--signal-accent) 55%, transparent) 318deg,
+                    #fff3d6 338deg,
+                    color-mix(in srgb, var(--signal-accent) 55%, transparent) 350deg,
+                    transparent 360deg);
+                -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+                mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+            }
+
+            .sb-cta:not(.is-active)::after {
+                background: conic-gradient(from var(--terminal-angle),
+                    transparent 0 300deg,
+                    color-mix(in srgb, var(--signal-accent) 50%, transparent) 338deg,
+                    transparent 360deg);
+                filter: blur(7px);
+                opacity: 0.6;
+                z-index: -1;
+            }
         }
 
         .sb-cta.is-active {

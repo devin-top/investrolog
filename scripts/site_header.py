@@ -10,7 +10,7 @@ ASSET_VERSIONS = {
     "/js/home-demo.js": 1,
     "/css/matrix.css": 23,
     "/css/ng-moex.css": 20,
-    "/css/styles.css": 42,
+    "/css/styles.css": 43,
     "/css/radar.css": 12,
     "/css/terminal-options.css": 15,
     "/css/terminal-showcase.css": 19,
