@@ -415,9 +415,79 @@
     });
   }
 
+  // Use layout coordinates so section reveal animations don't shift the saved point.
+  function layoutTop(node) {
+    var top = 0;
+    while (node) {
+      top += node.offsetTop;
+      node = node.offsetParent;
+    }
+    return top;
+  }
+
+  var readingKey = 'ms-language-position';
+  function rememberReading(link) {
+    var path = location.pathname;
+    var translation = isEn ? path.slice(3) : '/en' + path;
+    if (link.origin !== location.origin || link.pathname !== translation) return;
+
+    var y = window.scrollY;
+    var position = { path: translation, y: y, time: Date.now() };
+    position.bottom = y > 0 && y + innerHeight >= document.documentElement.scrollHeight - 1;
+    var nearest = innerHeight;
+    var readingLine = bar.getBoundingClientRect().bottom;
+    document.querySelectorAll('section[id], h2[id], h3[id], #matrix-table, #cmx, #dates').forEach(function (node) {
+      if (!node.offsetHeight) return;
+      var offset = layoutTop(node) - y;
+      var distance = Math.abs(offset - readingLine);
+      if (distance < nearest) {
+        position.id = node.id;
+        position.offset = offset;
+        nearest = distance;
+      }
+    });
+    try { sessionStorage.setItem(readingKey, JSON.stringify(position)); } catch (e) {}
+  }
+
+  function restoreReading() {
+    var position;
+    try {
+      position = JSON.parse(sessionStorage.getItem(readingKey));
+      sessionStorage.removeItem(readingKey);
+    } catch (e) { return; }
+    if (!position || position.path !== location.pathname || Date.now() - position.time > 30000 ||
+        performance.getEntriesByType('navigation')[0]?.type !== 'navigate') return;
+
+    function restore() {
+      var anchor = document.getElementById(position.id);
+      var y = position.y;
+      if (position.bottom) y = document.documentElement.scrollHeight;
+      else if (y > 0 && anchor && anchor.offsetHeight) y = layoutTop(anchor) - position.offset;
+      window.scrollTo({ top: y, behavior: 'instant' });
+    }
+
+    // The matrix and Radar can grow after the first paint. Yield on the first user input.
+    var events = ['wheel', 'touchstart', 'pointerdown', 'keydown', 'pagehide', 'musicviewhide', 'hashchange'];
+    document.documentElement.dataset.languageRestore = "";
+    var observer = new ResizeObserver(restore);
+    function stop() {
+      observer.disconnect();
+      window.removeEventListener('pageshow', restore);
+      events.forEach(function (type) { window.removeEventListener(type, stop); });
+    }
+    events.forEach(function (type) { window.addEventListener(type, stop, { passive: true }); });
+    window.addEventListener('pageshow', restore, { once: true });
+    observer.observe(document.body);
+    setTimeout(stop, 3000);
+    restore();
+  }
+  restoreReading();
+
   // Persist explicit language choice
   bar.querySelectorAll('[data-language-link]').forEach(function (link) {
-    link.addEventListener('click', function () {
+    link.addEventListener('click', function (event) {
+      if (!event.defaultPrevented && !event.button && !event.metaKey && !event.ctrlKey &&
+          !event.shiftKey && !event.altKey) rememberReading(link);
       try { localStorage.setItem('ms-lang', link.getAttribute('hreflang') || link.getAttribute('lang') || 'ru'); } catch (e) {}
     });
   });

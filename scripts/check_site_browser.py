@@ -175,7 +175,11 @@ def continuous_music(browser, origin, width):
     page.evaluate("history.back()")
     playing("/methodology/#layers")
     assert frame.locator("body").evaluate("() => scrollY") == position
-    page.evaluate("history.go(-2)")
+    offset = frame.locator("#layers").evaluate("e => e.getBoundingClientRect().top")
+    frame.locator('[data-language-link][hreflang="en"]').click()
+    playing("/en/methodology/")
+    assert abs(frame.locator("#layers").evaluate("e => e.getBoundingClientRect().top") - offset) < 3
+    page.evaluate("history.go(-3)")
     playing("/track/")
     frame.locator("[data-sb-theme]").click()
     expect(page.locator('meta[name="theme-color"]')).to_have_attribute("content", "#f2f0eb")
@@ -745,6 +749,15 @@ def check(browser, origin, output, lang):
             page.goto(home + "methodology/")
             assert header_geometry(page) == geometry, (width, lang, "methodology")
             jump(page, home)
+            page.evaluate("scrollBy(0, 105)")
+            offset = page.locator("#matrix-table").evaluate("e => e.getBoundingClientRect().top")
+            page.locator("[data-language-link]:not(.active)").click()
+            expect(page.locator(".cmx-row[data-r]")).to_have_count(6)
+            page.wait_for_function("""top => Math.abs(
+                document.querySelector('#matrix-table').getBoundingClientRect().top - top
+            ) < 3""", arg=offset)
+            page.locator("[data-language-link]:not(.active)").click()
+            expect(page.locator("html")).to_have_attribute("lang", lang)
         page.goto(home + "terminal/")
         assert header_geometry(page) == geometry, (width, lang, "terminal")
         page.locator(".site-bar").screenshot(path=output / f"{lang}-{width}-terminal.png")
