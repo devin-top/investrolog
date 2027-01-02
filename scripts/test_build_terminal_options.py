@@ -283,7 +283,8 @@ class Publish(unittest.TestCase):
         with mock.patch.dict(os.environ, {**self.KEYS, **source}, clear=True), \
                 mock.patch.multiple(umo, prune=mock.DEFAULT, download=mock.DEFAULT, read_moves=mock.DEFAULT,
                                     build_layers=mock.DEFAULT, build_moves=mock.DEFAULT,
-                                    write_layers=mock.DEFAULT, write_moves=mock.DEFAULT) as parts, \
+                                    write_layers=mock.DEFAULT, write_moves=mock.DEFAULT,
+                                    write_ng_bridge=mock.DEFAULT) as parts, \
                 mock.patch("sqlite3.connect", return_value=db), mock.patch("urllib.request.urlopen") as network:
             self.assertEqual(umo.main(), 1)
         parts["write_layers"].assert_called_once_with(parts["build_layers"].return_value)

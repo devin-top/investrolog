@@ -71,6 +71,7 @@
             regimeTitle: 'Режим волатильности',
             deltaTitle: date => `Изменения с ${date}`,
             visit: 'С моего визита',
+            visitTitle: date => `Последний визит — ${date}. Сравнение с последним просмотром каждого рынка`,
             deltaCells: n => `${n} ${['клетка', 'клетки', 'клеток'][n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2]}`,
             deltaNone: 'Сигналы без изменений',
             deltaPartial: 'Сопоставимые сигналы без изменений',
@@ -146,6 +147,7 @@
             regimeTitle: 'Volatility regime',
             deltaTitle: date => `Changes since ${date}`,
             visit: 'Since my visit',
+            visitTitle: date => `Last visit — ${date}. Compared with the last view of each market`,
             deltaCells: n => `${n} ${n === 1 ? 'cell' : 'cells'}`,
             deltaNone: 'Signals unchanged',
             deltaPartial: 'Comparable signals unchanged',
@@ -433,8 +435,10 @@
 
     const visitKey = 'investrolog.matrix.visit.v1';
     // A tab refresh must still compare against the visit before this page load.
-    let previousVisit;
-    try { previousVisit = JSON.parse(localStorage.getItem(visitKey)); } catch (_) {}
+    function readVisit() {
+        try { return JSON.parse(localStorage.getItem(visitKey)); } catch (_) { return null; }
+    }
+    const previousVisit = readVisit();
     const visitButton = el('button', {
         class: 'cmx-visit', type: 'button', hidden: true,
         'aria-expanded': 'false', 'aria-controls': 'cmxChanges'
@@ -444,27 +448,34 @@
     toolbar.querySelector('.cmx-filter').after(visitButton);
     toolbar.after(changes);
 
-    // A home page load alone is not a visit to the matrix.
+    // Only replace signals for markets actually seen, including after a filter change.
     const seen = new IntersectionObserver(entries => {
-        if (entries.at(-1).intersectionRatio < 0.25 || document.hidden || !snapshot || snapshot.demo || snapshot.missing.length) return;
-        const states = {};
-        for (const market of snapshot.instruments) {
+        if (document.hidden || !snapshot || snapshot.demo || snapshot.missing.length) return;
+        const visible = entries.filter(({ target, intersectionRatio }) =>
+            intersectionRatio >= 0.25 && !target.hidden && grid.contains(target));
+        if (!visible.length) return;
+
+        const states = { ...readVisit()?.states };
+        for (const { target } of visible) {
+            const market = snapshot.instruments[Number(target.dataset.r)];
             for (const layer of snapshot.voting) {
+                const key = `${market.id}.${layer.id}`;
                 const state = market.cells[layer.id].state;
-                if (state !== 'na') states[`${market.id}.${layer.id}`] = state;
+                if (state === 'na') delete states[key];
+                else states[key] = state;
             }
+            seen.unobserve(target);
         }
         try { localStorage.setItem(visitKey, JSON.stringify({ at: Date.now(), states })); } catch (_) {}
-        seen.disconnect();
     }, { threshold: 0.25 });
 
     function renderVisit() {
         if (snapshot.demo) return;
         const previous = previousVisit;
-        seen.observe(grid);
+        for (const row of dataRows()) seen.observe(row);
         if (!Number.isSafeInteger(previous?.at) || previous.at <= 0 || previous.at > Date.now() || !previous.states) return;
         const date = T.eventTime(stampFormat.format(previous.at));
-        changes.replaceChildren(el('span', { text: T.deltaTitle(date) }));
+        changes.replaceChildren(el('span', { text: T.visitTitle(date) }));
         let count = 0, comparable = 0;
         for (const button of grid.querySelectorAll('.cmx-cell')) {
             const market = button.parentElement.dataset.market;
