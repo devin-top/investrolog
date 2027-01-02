@@ -151,16 +151,16 @@ def continuous_music(browser, origin, width):
     frame.locator(nav + ' a[href="/radar/"]').click()
     playing("/radar/")
     frame.locator("#feature a").click()
-    playing("/radar/metals/#nfp")
+    playing("/radar/metals/#nfp-before")
     expect(frame.locator("#report h2")).to_contain_text("NFP")
     frame.locator('[data-event="pce"]').click()
-    playing("/radar/metals/#pce")
+    playing("/radar/metals/#pce-before")
     frame.locator("#openCal").click()
-    frame.locator('#slots a[href="/radar/metals/#nfp"]').click()
-    playing("/radar/metals/#nfp")
+    frame.locator('#slots a[href="/radar/metals/#nfp-before"]').click()
+    playing("/radar/metals/#nfp-before")
     expect(frame.locator("#report h2")).to_contain_text("NFP")
     page.evaluate("history.back()")
-    playing("/radar/metals/#pce")
+    playing("/radar/metals/#pce-before")
     expect(frame.locator("#report h2")).to_contain_text("PCE")
     page.evaluate("history.go(-2)")
     playing("/track/")
@@ -415,7 +415,7 @@ def trader_tools(browser, origin, output, width):
     page.clock.set_fixed_time(release - timedelta(hours=1))
     # Use the preceding release as the upcoming report, then publish the actual feed.
     pending = dict(gas, date=gas["weeks"][-2][0], weeks=gas["weeks"][:-1],
-                   nextAverage=gas["weeks"][-1][2], next=gas["releases"][-1], releases=gas["releases"][:-1])
+                   nextAverage=None if width == 390 else gas["weeks"][-1][2], next=gas["releases"][-1], releases=gas["releases"][:-1])
     gas_url = "**/next/radar/gas.json"
     page.route(gas_url, lambda route: route.fulfill(json=pending))
     page.goto(origin + "/en/radar/")
@@ -425,6 +425,10 @@ def trader_tools(browser, origin, output, width):
     page.keyboard.press("Escape")
     page.locator('.radar-switch a[href="/en/radar/ng-storage/"]').click()
     page.locator("#dates button").first.click()
+    if pending["nextAverage"] is None:
+        expect(page.locator("#threshold")).to_be_hidden()
+        expect(page.locator("#over")).to_be_hidden()
+        expect(page.locator("#balance")).to_be_visible()
     page.locator("#draw").fill("-120")
     page.locator("#saveScenario").click()
     expect(page.locator("#savedScenario")).to_contain_text("−120 Bcf")
@@ -435,9 +439,11 @@ def trader_tools(browser, origin, output, width):
     page.reload()
     expect(page.locator("#gasPanels")).to_be_visible()
     expect(page.locator("#simulator")).to_be_hidden()
+    expect(page.locator("#gasReminder")).to_be_hidden()
     expect(page.locator("#scenarioResult")).to_be_hidden()
     page.unroute(gas_url)
     page.locator('[data-language-link][hreflang="en"]').click()
+    expect(page.locator("#dates button").nth(1)).to_contain_text("EIA actual")
     expect(page.locator("#expected")).to_have_text("−120")
     expect(page.locator("#scenarioResult")).to_be_visible()
     assert int(page.locator("#difference").inner_text().replace("−", "-")) == gas["weeks"][-1][3] + 120
@@ -456,6 +462,15 @@ def trader_tools(browser, origin, output, width):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=output / f"radar-metals-en-{width}.png")
     page.locator('[data-mode="before"]').click()
+    expect(page).to_have_url(re.compile("#pmi-before$"))
+    page.locator('[data-event="ip"]').click()
+    expect(page).to_have_url(re.compile("#ip-before$"))
+    page.reload()
+    expect(page.locator('[data-mode="before"]')).to_have_attribute("aria-pressed", "true")
+    page.locator('[data-mode="after"]').click()
+    expect(page).to_have_url(re.compile("#ip$"))
+    page.locator('[data-mode="before"]').click()
+    page.locator('[data-event="pmi"]').click()
     page.locator('[data-language-link][hreflang="ru"]').click()
     expect(page.locator("#report")).to_contain_text("Новые заказы")
     expect(page.locator('[data-mode="before"]')).to_have_attribute("aria-pressed", "true")
@@ -465,15 +480,30 @@ def trader_tools(browser, origin, output, width):
     second = dict(event, title={"ru": "Отчёт COT", "en": "COT report"})
     page.route("**/next/layers/calendar.json", lambda route: route.fulfill(json={
         "schema": 1, "layer": "calendar", "events": [event, second]}))
+    page.route("**/next/radar/fed.json", lambda route: route.abort())
+    page.route("**/next/radar/gas.json", lambda route: route.fulfill(json={"next": event["at"]}))
+    page.route("**/next/radar/macro.json", lambda route: route.fulfill(json={
+        "calendar": {"nfp": {"checked": release.date().isoformat(), "values": [event["at"]]}}
+    }))
+    # Opposite votes ensure the consensus filter initially hides every row.
+    def split_votes(route):
+        layer = json.loads((ROOT / urlsplit(route.request.url).path.lstrip("/")).read_text())
+        for cell in layer["cells"].values():
+            cell["signal"] = 1 if layer["layer"] == "cot" else -1
+        route.fulfill(json=layer)
+
+    page.route("**/next/layers/{cot,levels}.json", split_votes)
     flow = json.loads((ROOT / "next/layers/flow.json").read_text())
     flow["cells"]["NG"]["signal"] = 1
     page.route("**/next/layers/flow.json", lambda route: route.fulfill(json=flow))
     page.goto(origin + "/en/")
     pin = page.locator(".ms-pin")
     expect(pin).to_have_count(1)
+    expect(pin).to_have_attribute("aria-label", re.compile("NFP"))
     pin.click()
-    expect(page.locator(".ms-release")).to_contain_text("Gas storage")
+    expect(page.locator(".ms-release")).to_contain_text("EIA gas storage")
     expect(page.locator(".ms-release")).to_contain_text("COT report")
+    assert pin.get_attribute("aria-label").lower().count("gas storage") == 1
     page.locator("#msTzBtn").click()
     page.locator(".ms-opt").last.click()
     expect(page.locator(".ms-release")).to_contain_text(release.astimezone(timezone.utc).strftime("%H:%M UTC"))
@@ -481,9 +511,18 @@ def trader_tools(browser, origin, output, width):
     pin.press("Escape")
     expect(page.locator(".ms-release")).to_be_hidden()
     page.locator("#cmx").scroll_into_view_if_needed()
-    page.wait_for_function("localStorage.getItem('investrolog.matrix.visit.v1')")
+    page.wait_for_function("""JSON.parse(localStorage.getItem('investrolog.matrix.visit.v1'))?.states['NG.flow'] === 'bull'""")
     flow["cells"]["NG"]["signal"] = -1
     page.clock.set_fixed_time(release)
+    page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
+    page.reload()
+    expect(page.locator(".cmx-visit")).to_be_visible()
+    # Apply the filter before scrolling the headers into view.
+    page.locator('[data-filter="aligned"]').evaluate("button => button.click()")
+    page.locator("#cmx").scroll_into_view_if_needed()
+    expect(page.locator("#cmxStatus")).to_be_in_viewport()
+    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))")
+    assert page.evaluate("""JSON.parse(localStorage.getItem('investrolog.matrix.visit.v1')).states['NG.flow']""") == "bull"
     page.reload()
     page.locator(".cmx-visit").click()
     expect(pin).to_have_count(0)
@@ -501,14 +540,10 @@ def trader_tools(browser, origin, output, width):
     page.locator(".cmx-changes button").click()
     expect(page.locator('[data-market="NG"] .cmx-cell[data-layer="flow"]')).to_have_class(re.compile("is-active"))
     page.locator(".cmx-visit").click()
-    column = page.locator('button.cmx-col[data-layer="options"]')
-    column.click()
-    expect(page.locator(".cmx-cell.in-focus")).to_have_count(6)
-    column.press("Escape")
-    expect(column).to_have_attribute("aria-pressed", "false")
-    page.locator('[data-market="NG"] .cmx-cell[data-layer="options"]').hover()
-    expect(page.locator(".cmx-cell.in-focus")).to_have_count(12)
-    page.screenshot(path=output / f"focus-{width}.png")
+    expect(page.locator(".cmx-visit")).to_have_attribute("aria-expanded", "false")
+    expect(page.locator(".cmx-changes")).to_be_hidden()
+    expect(page.locator("button.cmx-col")).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()
 
