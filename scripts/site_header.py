@@ -23,7 +23,7 @@ ASSET_VERSIONS = {
     "/js/ng-moex-card.js": 5,
     "/js/ng-moex.js": 26,
     "/js/terminal-options.js": 21,
-    "/js/terminal.js": 31,
+    "/js/terminal.js": 32,
 }
 
 NAV_SCRIPT_TAG = f'<script defer src="/js/nav.js?v={ASSET_VERSIONS["/js/nav.js"]}"></script>'

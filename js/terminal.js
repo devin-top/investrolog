@@ -663,10 +663,10 @@
         var pvEn = document.documentElement.lang === 'en';
         var pvPins = pvEn ? {
             1: {
-                title: 'Strike-level options across 6 markets',
+                title: 'Historical options database across 6 markets',
                 plans: ['site', 'bundle'],
                 tag: 'Site · Site + TG',
-                desc: 'Strike ladder, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain and IV/HV for NG, CL, GC, SI, CC and KC.'
+                desc: 'Session-by-session options archive: strike ladder, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain and IV/HV for NG, CL, GC, SI, CC and KC.'
             },
             2: {
                 title: 'Personal MCP key for your AI client',
@@ -688,10 +688,10 @@
             }
         } : {
             1: {
-                title: 'Детальные опционы по 6 рынкам',
+                title: 'Историческая БД опционов по 6 рынкам',
                 plans: ['site', 'bundle'],
                 tag: 'Сайт · Сайт + TG',
-                desc: 'Лестница страйков, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain и IV/HV по NG, CL, GC, SI, CC и KC.'
+                desc: 'Архив опционных сессий в динамике: лестница страйков, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain и IV/HV по NG, CL, GC, SI, CC и KC.'
             },
             2: {
                 title: 'Личный MCP-ключ для ИИ-агента',
