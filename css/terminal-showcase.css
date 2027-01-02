@@ -413,6 +413,18 @@
     position: relative;
 }
 
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 901px) {
+        .tms-plans { row-gap: 0; }
+        .tms-plan {
+            display: grid;
+            grid-row: span 7;
+            grid-template-rows: subgrid;
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
 .tms-plan:target {
     outline: 2px solid var(--signal-accent);
     outline-offset: 3px;
@@ -488,6 +500,20 @@
 .tms-plan .tms-list {
     margin-bottom: 24px;
     flex: 1;
+    align-content: start;
+}
+
+.tms-plan button[aria-controls="topics"] {
+    background: none;
+    border: 0;
+    padding: 3px 0;
+    margin: -3px 0;
+    font: inherit;
+    text-align: left;
+    color: var(--signal-accent);
+    text-decoration: underline dotted;
+    text-underline-offset: 4px;
+    cursor: pointer;
 }
 
 .tms-plan .tms-list li.tms-list-muted {

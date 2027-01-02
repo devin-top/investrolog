@@ -280,13 +280,6 @@
         showAnswer();
     });
 
-    get('explore').onclick = () => get('topics').showModal();
-    get('topics').addEventListener('click', event => {
-        if (event.target !== get('topics')) return;
-        const rect = event.target.getBoundingClientRect();
-        if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
-    });
     brief('NG', loading, '', '');
     renderOptions(null, loading);
     showAnswer();

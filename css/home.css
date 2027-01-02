@@ -450,45 +450,8 @@
 .brief p, .checkout p { font-size: 14px; color: var(--subtle); line-height: 1.6; }
 #watch { margin-top: 11px; border-top: 1px solid var(--border); padding-top: 11px; color: var(--text-primary); }
 
-/* Telegram directory */
-#topics {
-    width: min(840px, 94vw);
-    max-height: 88dvh;
-    margin: auto;
-    padding: 28px;
-    border-radius: 18px;
-    overscroll-behavior: contain;
-    background: linear-gradient(140deg, var(--session-halo), transparent 55%), var(--card-bg);
-    color: var(--text-primary);
-    border: 1px solid var(--border);
-}
-#topics::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(6px); }
-body:has(dialog[open]) { overflow: hidden; }
-#topics form { position: sticky; top: 0; z-index: 3; }
-#topics .module-close { top: -10px; right: -10px; font-size: 22px; }
-#topics h2 { font-size: 26px; letter-spacing: -.8px; }
-#directory { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 30px; margin-top: 24px; }
-#directory h3 {
-    font: 500 12px/1.5 var(--font-mono);
-    color: var(--signal-accent);
-    margin: 0 0 8px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-#directory p {
-    display: grid;
-    grid-template-columns: 38% 1fr;
-    gap: 6px;
-    padding: 8px 0;
-    font: 13px/1.4 var(--font-sans);
-    color: color-mix(in srgb, var(--text-primary) 55%, var(--text-secondary));
-    border-top: 1px solid var(--border);
-}
-#directory b { font-weight: 500; color: var(--text-primary); }
 @media (max-width: 900px) {
     #lenses button { font-size: 11px; }
-    #directory { grid-template-columns: 1fr; }
-    #topics { padding: 22px 18px; }
 }
 @media (max-width: 540px) {
     #lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
@@ -695,5 +658,4 @@ body:has(dialog[open]) { overflow: hidden; }
 .cmx-reader .cmx-detail-kicker { font-size: 11px; }
 #lenses span { overflow-wrap: anywhere; }
 #answer { white-space: pre-line; }
-#topics { scrollbar-width: thin; }
 #question { overflow-wrap: anywhere; }

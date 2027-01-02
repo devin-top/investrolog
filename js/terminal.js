@@ -761,10 +761,10 @@
                 desc: 'See how the market reacted to the report alongside fund positioning (COT), options levels and volatility. One Telegram briefing saves you pulling the data together by hand.'
             },
             4: {
-                title: 'Private traders community & library',
+                title: 'Six markets in one private group',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Site + TG',
-                desc: 'Trade Room, Edge Journal, ToolBox scripts and Academy guides on reading COT, options and volatility.'
+                desc: 'Start with Risk Matrix, then open the board for your market. Check levels in Market Desk, discuss the scenario in Trade Room and review trades in Edge Journal.'
             }
         } : {
             1: {
@@ -786,10 +786,10 @@
                 desc: 'Сопоставьте реакцию цены на отчёт с позициями фондов (COT), опционными уровнями и волатильностью. Всё в одной сводке Telegram — не нужно собирать данные вручную.'
             },
             4: {
-                title: 'Закрытое сообщество и база знаний',
+                title: 'Шесть рынков в одной закрытой группе',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Сайт + TG',
-                desc: 'Trade Room, дневник сделок Edge Journal, скрипты ToolBox и Academy — как читать COT, опционы и волатильность на практике.'
+                desc: 'Оцените общий риск в Risk Matrix и откройте сводку по своему рынку. Сверьте уровни в Market Desk, обсудите сценарий в Trade Room и разберите сделки в Edge Journal.'
             }
         };
         var pvPlan = requestedPlan() || 'bundle';

@@ -80,7 +80,9 @@
 <link href="/css/styles.css?v=44" rel="stylesheet"/>
 <link href="/css/btn-primary.css?v=1" rel="stylesheet"/>
 <link href="/css/matrix.css?v=24" rel="stylesheet"/>
-<link href="/css/home.css?v=17" rel="stylesheet"/>
+<link href="/css/home.css?v=18" rel="stylesheet"/>
+<link href="/css/telegram-topics.css?v=1" rel="stylesheet"/>
+<script defer src="/js/telegram-topics.js?v=1"></script>
 <noscript><style>.section,.skill-card,.project-card{opacity:1;transform:none}.cmx-status,.today[hidden]{display:none}</style></noscript>
 <script defer src="/js/umami-investrolog.js"></script>
 <script defer src="/js/nav.js?v=15"></script>
@@ -289,7 +291,7 @@
       <h3 id="promise"></h3>
       <p id="purpose"></p>
       <ul id="benefits"></ul>
-      <button id="explore" aria-haspopup="dialog">Все 20 разделов Telegram</button>
+      <button id="explore" type="button" aria-haspopup="dialog" aria-controls="topics">Все 20 разделов Telegram</button>
       <div class="cost"><strong id="amount"></strong> / 30 дней</div>
       <button class="btn btn-primary" id="choose"></button>
       <a class="compare" href="/terminal/#plan-preview">Сравнить тарифы</a>
@@ -306,8 +308,8 @@
   <div class="already">Уже есть подписка? <a href="/terminal/#signin">Войти</a></div>
 </section>
 <dialog id="topics" aria-labelledby="topicsTitle">
-  <form method="dialog"><button aria-label="Закрыть" class="module-close" autofocus>×</button></form>
-  <div class="overline">DiTrade ◆ Terminal</div>
+  <form method="dialog"><button aria-label="Закрыть" autofocus>×</button></form>
+  <div class="topics-label">DiTrade ◆ Terminal</div>
   <h2 id="topicsTitle">Что внутри Telegram</h2>
   <div id="directory">
     <section>
@@ -328,10 +330,10 @@
     </section>
     <section>
       <h3>По вашему рынку</h3>
-      <p><b>NG Board</b>Природный газ</p>
-      <p><b>Oil Board</b>Нефть</p>
-      <p><b>Metal Board</b>Металлы</p>
-      <p><b>Soft Board</b>Кофе и какао</p>
+      <p><b>NG Board</b>Природный газ (NG)</p>
+      <p><b>Oil Board</b>Нефть WTI (CL)</p>
+      <p><b>Metal Board</b>Золото (GC) и серебро (SI)</p>
+      <p><b>Soft Board</b>Какао (CC) и кофе (KC)</p>
     </section>
     <section>
       <h3>Обсуждение и обучение</h3>
@@ -550,7 +552,7 @@
 </div><!-- /container -->
 <script defer src="/js/radar-calendar.js?v=1"></script>
 <script defer src="/js/main.js?v=42"></script>
-<script defer src="/js/home-demo.js?v=1"></script>
+<script defer src="/js/home-demo.js?v=2"></script>
 <script defer src="/js/matrix.js?v=19"></script>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4d6c88ae444d5f838b5c51fad0477c"}'></script><!-- End Cloudflare Web Analytics -->

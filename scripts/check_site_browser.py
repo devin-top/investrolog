@@ -742,6 +742,22 @@ def plan_preview(page, lang):
     expect(page.locator("#plan-site h3")).to_be_in_viewport()
     page.locator('[data-period="3"]').click()
     assert "2500" in "".join(price.inner_text().split())
+    for plan in ("bundle", "tg"):
+        opener = page.locator(f'#plan-{plan} [aria-controls="topics"]')
+        opener.click()
+        dialog = page.locator("#topics")
+        expect(dialog).to_be_visible()
+        expect(dialog.locator("#directory p")).to_have_count(20)
+        for symbol in ("NG", "CL", "GC", "SI", "CC", "KC"):
+            expect(dialog).to_contain_text(f"({symbol})")
+        assert dialog.evaluate("e => e.scrollWidth <= e.clientWidth")
+        if plan == "bundle":
+            page.keyboard.press("Escape")
+        else:
+            dialog.locator("button").click()
+        expect(dialog).not_to_be_visible()
+        expect(opener).to_be_focused()
+        expect(page.locator('[data-period="3"]')).to_have_attribute("aria-pressed", "true")
 
 
 def check(browser, origin, output, lang):
