@@ -15,9 +15,14 @@
         align-self: stretch;
     }
 
+    .about-portrait-wrap {
+        justify-items: end;
+    }
+
     .about-portrait-wrap .about-portrait {
         position: absolute;
         top: 60%;
+        right: 10px;
         transform: translateY(-50%);
         max-width: calc(100% - 20px);
     }
@@ -133,6 +138,13 @@
 }
 
 @media (max-width: 768px) {
-    .about-portrait-wrap { flex: none; width: 100%; }
+    .about-hero { display: flex; flex-direction: column; }
+    .about-hero .hero-content { display: contents; }
+    .about-hero .hero-eyebrow { order: 1; }
+    .about-hero h1 { order: 2; }
+    .about-hero .subtitle { order: 3; margin-bottom: 18px; }
+    .about-hero .about-portrait-wrap { order: 4; flex: none; width: 100%; margin: 8px 0 10px; }
+    .about-hero .description { order: 5; }
+    .about-hero .cta-buttons { order: 6; }
     .about-portrait { width: 144px; }
 }
