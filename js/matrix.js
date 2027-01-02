@@ -375,7 +375,7 @@
 
     function shortMetric(cell) {
         const metric = cell.metric || (cell.state === 'flat' ? stateLabel(cell) : '');
-        return metric.replace(/медведи (\d+%)/, '$1 медв.').replace('нейтрально', 'нейтр.');
+        return metric.replace('медведи', 'медв.').replace('нейтрально', 'нейтр.');
     }
 
     /* ── Matrix ── */
