@@ -55,7 +55,7 @@ function triggerCodeAnimation(fromClick) {
     isAnimating = true;
     if (fromClick) initAudio();
 
-    const code = window.matchMedia('(max-width: 1024px)').matches ? 'signals()' : 'signals = parse(report)';
+    const code = window.matchMedia('(max-width: 1024px)').matches ? 'hello(trader)' : 'trade(data, noise=False)';
 
     brandMark.classList.add('hidden');
     codeText.textContent = '';
