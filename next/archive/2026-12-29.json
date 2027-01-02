@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2026-12-29",
-  "captured_at": "2026-12-29T18:16:38Z",
+  "captured_at": "2026-12-29T21:45:36Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -9,7 +9,7 @@
     },
     "options": {
       "votes": true,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-28"
     },
     "sentiment": {
       "votes": true,
@@ -29,14 +29,14 @@
     },
     "vol": {
       "votes": false,
-      "report_date": "2026-12-24"
+      "report_date": "2026-12-28"
     }
   },
   "regime": {
-    "report_date": "2026-12-28",
+    "report_date": "2026-12-29",
     "regime": "calm",
     "curve": "contango",
-    "vix_percentile": 26
+    "vix_percentile": 27
   },
   "markets": {
     "NG": {
@@ -47,13 +47,13 @@
         },
         "options": {
           "signal": 1,
-          "metric": "RR p100"
+          "metric": "RR p98"
         },
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 57%",
-            "en": "bulls 57%"
+            "ru": "медведи 52%",
+            "en": "bears 52%"
           }
         },
         "flow": {
@@ -98,8 +98,8 @@
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 60%",
-            "en": "bears 60%"
+            "ru": "медведи 62%",
+            "en": "bears 62%"
           }
         },
         "flow": {
@@ -139,17 +139,13 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p40"
+          "metric": "RR p38"
         },
         "sentiment": {
-          "signal": 0,
-          "metric": {
-            "ru": "быки 53%",
-            "en": "bulls 53%"
-          }
+          "signal": 0
         },
         "flow": {
-          "signal": 1,
+          "signal": 0,
           "metric": "×10.8"
         },
         "levels": {
@@ -165,15 +161,15 @@
         },
         "vol": {
           "level": 1,
-          "metric": "IV p64"
+          "metric": "IV p72"
         }
       },
       "consensus": {
-        "bull": 1,
+        "bull": 0,
         "bear": 1,
         "lead": 1,
         "total": 5,
-        "dir": "flat",
+        "dir": "bear",
         "aligned": false
       }
     },
@@ -185,13 +181,13 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p54"
+          "metric": "RR p56"
         },
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "медведи 59%",
-            "en": "bears 59%"
+            "ru": "медведи 57%",
+            "en": "bears 57%"
           }
         },
         "flow": {
@@ -199,8 +195,8 @@
           "metric": "×32.6"
         },
         "levels": {
-          "signal": 1,
-          "metric": "> VWAP"
+          "signal": 0,
+          "metric": "< VWAP"
         },
         "moex": {
           "level": 2,
@@ -210,14 +206,14 @@
           }
         },
         "vol": {
-          "level": 0,
-          "metric": "IV p49"
+          "level": 1,
+          "metric": "IV p52"
         }
       },
       "consensus": {
-        "bull": 2,
+        "bull": 1,
         "bear": 0,
-        "lead": 2,
+        "lead": 1,
         "total": 5,
         "dir": "bull",
         "aligned": false
@@ -231,7 +227,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p67"
+          "metric": "RR p42"
         },
         "sentiment": {
           "signal": 0
@@ -241,7 +237,7 @@
           "metric": "×5.2"
         },
         "levels": {
-          "signal": 0,
+          "signal": -1,
           "metric": "< VWAP"
         },
         "moex": {
@@ -253,13 +249,13 @@
         },
         "vol": {
           "level": 0,
-          "metric": "IV p8"
+          "metric": "IV p24"
         }
       },
       "consensus": {
         "bull": 0,
-        "bear": 1,
-        "lead": 1,
+        "bear": 2,
+        "lead": 2,
         "total": 5,
         "dir": "bear",
         "aligned": false
@@ -273,7 +269,7 @@
         },
         "options": {
           "signal": 0,
-          "metric": "RR p60"
+          "metric": "RR p62"
         },
         "sentiment": {
           "signal": 0
@@ -295,7 +291,7 @@
         },
         "vol": {
           "level": 0,
-          "metric": "IV p1"
+          "metric": "IV p8"
         }
       },
       "consensus": {

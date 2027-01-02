@@ -10,6 +10,8 @@
     var KEY = 'ms-terminal-session';
     var root = document.getElementById('terminal');
     if (!root) return;
+    var suspended = false;
+    window.addEventListener('musicviewhide', function () { suspended = true; }, { once: true });
 
     // The sign-in form differs by state (guest, expired, replaced): go to the visible one.
     function focusSignin() {
@@ -49,6 +51,34 @@
             else root.appendChild(checkoutBox);
         }
         if (location.hash === '#signin') focusSignin();
+        if (checkoutConfig && (state === 'ok' || state === 'ended') && requestedPlan()) {
+            // The plan cards are guest-only. Wait for both session and checkout
+            // configuration before deciding which payment route is available.
+            checkoutConfig.then(openMemberPlan);
+        }
+    }
+
+    function requestedPlan() {
+        var match = /^#plan-(site|tg|bundle)$/.exec(location.hash);
+        return match && match[1];
+    }
+
+    function openMemberPlan() {
+        var plan = requestedPlan();
+        if (suspended || !plan || !checkoutSession) return;
+        if (checkoutEnabled && (plan === 'site' || !root.hasAttribute('data-site-account'))) {
+            checkoutBox.scrollIntoView({ block: 'center' });
+            return;
+        }
+        // The selected product can only be bought in the bot for this account.
+        var card = document.getElementById('plan-' + plan);
+        var panel = root.querySelector('.tm-on-' + root.getAttribute('data-state'));
+        var link = panel.querySelector('[data-plan-alt]') || card.querySelector('[data-plan-alt]').cloneNode(true);
+        link.className = 'btn external-link';
+        link.hidden = false;
+        link.textContent = card.querySelector('h3').textContent + ' · @DiTradeApp';
+        panel.prepend(link);
+        link.scrollIntoView({ block: 'center' });
     }
 
     function stored(value) {
@@ -229,6 +259,7 @@
     });
 
     function settle(answer, missing) {
+        if (suspended) return;
         if (answer.result !== 'ok') {
             stored('');
             // Newer sign-ins of the same subscriber closed this one: the page says so.
@@ -347,14 +378,12 @@
             start();
         } else if (event.target.closest('[data-period]')) {
             setPeriod(event.target.closest('[data-period]').getAttribute('data-period'));
-        } else if (event.target.closest('[data-theme-toggle]')) {
-            toggleTheme();
         } else if (event.target.closest('[data-video-toggle]')) {
             toggleVideo();
         }
     });
 
-    /* Guest showcase: tariff period switcher & theme toggle. */
+    /* Guest showcase: tariff period switcher. */
     var PLANS = {
         site:   { 1: ['s1', 1000],  3: ['s3', 2500],  6: ['s6', 4500],   12: ['s12', 7900] },
         bundle: { 1: ['b1', 2500],  3: ['b3', 6200],  6: ['b6', 11200],  12: ['b12', 18900] },
@@ -464,6 +493,10 @@
             option.disabled = option.value !== 's' && siteOnly;
         });
         if (siteOnly) products.value = 's';
+        else if (requestedPlan() && !checkoutForm.dataset.planApplied && root.getAttribute('data-state') !== 'loading') {
+            products.value = { site: 's', tg: 'm', bundle: 'b' }[requestedPlan()];
+            checkoutForm.dataset.planApplied = 'true';
+        }
         checkoutPrice();
     }
 
@@ -502,7 +535,9 @@
     }
 
     function pollCheckout(attempt) {
+        if (suspended) return;
         ask('checkout-status', { order: checkoutOrder }).then(function (answer) {
+            if (suspended) return;
             checkoutMessage(answer.result);
             // A signed-in buyer sees the renewed access and its new date without reloading.
             if (answer.result === 'paid' && stored()) resume();
@@ -523,7 +558,7 @@
             checkoutMessage('pending');
             pollCheckout(0);
         }
-        ask('checkout-config', {}).then(function (answer) {
+        var checkoutConfig = ask('checkout-config', {}).then(function (answer) {
             if (answer.enabled !== true) return;
             checkoutEnabled = true;
             checkoutTelegram = answer.telegram === true;
@@ -574,72 +609,16 @@
             button.disabled = true;
             ask('checkout-start', { session: checkoutSession, email: checkoutSession ? '' : email,
                 tariff: tariff, nonce: checkoutNonce, lang: document.documentElement.lang }).then(function (answer) {
+                if (suspended) return;
                 if (answer.result === 'redirect' && /^https:\/\//.test(answer.url)) {
-                    location.assign(answer.url);
+                    var checkoutWindow = window.frameElement && window.frameElement.musicHost ? window.parent : window;
+                    checkoutWindow.location.assign(answer.url);
                     return;
                 }
                 if (answer.result === 'closed') checkoutSelection = null;
                 checkoutMessage(answer.result);
             }).catch(function () { checkoutMessage('down'); }).then(function () { button.disabled = false; });
         });
-    }
-
-    function runThemeFade(apply) {
-        var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (typeof document.startViewTransition !== 'function' || reduceMotion) {
-            apply();
-            return;
-        }
-        var root = document.documentElement;
-        root.classList.add('is-theme-switching');
-        var transition;
-        try {
-            transition = document.startViewTransition(apply);
-        } catch (error) {
-            root.classList.remove('is-theme-switching');
-            apply();
-            return;
-        }
-        var skip = function () {
-            try {
-                if (typeof transition.skipTransition === 'function') transition.skipTransition();
-            } catch (error) {}
-        };
-        transition.ready.catch(skip);
-        transition.finished
-            .finally(function () { root.classList.remove('is-theme-switching'); })
-            .catch(skip);
-    }
-
-    function toggleTheme() {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        runThemeFade(function () {
-            var meta = document.querySelector('meta[name="theme-color"]');
-            if (dark) {
-                document.documentElement.removeAttribute('data-theme');
-                if (meta) meta.setAttribute('content', '#f2f0eb');
-                try { localStorage.setItem('ms-theme', 'light'); } catch (e) {}
-            } else {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                if (meta) meta.setAttribute('content', '#080808');
-                try { localStorage.setItem('ms-theme', 'dark'); } catch (e) {}
-            }
-            applyAccent();
-        });
-    }
-
-    function applyAccent() {
-        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-        var saved = null;
-        try {
-            saved = localStorage.getItem(dark ? 'ms-accent-dark' : 'ms-accent-light');
-            if (dark && !saved) saved = localStorage.getItem('ms-accent');
-        } catch (e) {}
-        if (saved === 'cyan' || saved === 'amber') {
-            document.documentElement.setAttribute('data-accent', saved);
-        } else {
-            document.documentElement.removeAttribute('data-accent');
-        }
     }
 
     var demoVideo = root.querySelector('.tms-video-frame video');

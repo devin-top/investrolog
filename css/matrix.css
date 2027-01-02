@@ -116,6 +116,35 @@
     color: var(--text-secondary);
 }
 .cmx-col .cmx-short { display: none; }
+.cmx-changes button {
+    cursor: pointer;
+    padding: 7px 10px;
+    font: 500 12px/1.5 var(--font-mono);
+    color: var(--text-primary);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: left;
+}
+.cmx-changes button:hover {
+    border-color: var(--signal-accent);
+    color: var(--signal-accent);
+}
+.cmx-changes:not([hidden]) {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 14px;
+    font: 12px/1.5 var(--font-mono);
+    color: var(--text-secondary);
+}
+.cmx-changes > span:first-child { color: var(--text-primary); }
+.cmx-changes > span + span::before { content: '· '; }
+.cmx-changes:has(button) > span { flex-basis: 100%; }
+.is-visit .cmx-delta, .is-visit .cmx-detail-was, .is-visit .cmx-cell.is-changed::after { display: none; }
+.is-visit .cmx-cell.visit-change { border-color: var(--signal-accent); }
+.is-visit .cmx:has(.visit-change) .cmx-cell:not(.visit-change, .is-active, :focus-visible) { opacity: .48; }
 .cmx-col.is-live { color: var(--text-primary); }
 .cmx-col.is-live::before {
     content: '';
@@ -268,6 +297,47 @@
     color: var(--text-secondary);
 }
 .cmx-status[hidden] { display: none; }
+.cmx-notice:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+.cmx-notice::before {
+    content: '';
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--signal-accent);
+}
+.cmx-notice button {
+    flex: none;
+    min-height: 36px;
+    padding: 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--signal-accent);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.cmx-retry {
+    border: 1px solid var(--signal-accent);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    padding: 9px 14px;
+    font: 14px var(--font-sans);
+    grid-column: 1 / -1;
+    justify-self: start;
+    cursor: pointer;
+}
+.cmx-notice button:disabled, .cmx-retry:disabled { opacity: 0.6; cursor: wait; }
+.cmx-wrap.is-unavailable :is(.cmx-toolbar, .cmx-legend) { display: none; }
 
 .cmx-legend {
     display: flex;
@@ -829,8 +899,11 @@
 
 /* Phone anchor jumps (data-target-s in main.js): matrix frame below the top edge, subscribe form above the bottom edge */
 @media (max-width: 768px) {
-    .cmx-wrap { scroll-margin-top: 32px; }
-    #subscribe { scroll-margin-bottom: 48px; }
+    #matrix-table { scroll-margin-top: calc(var(--bar-h, 56px) + 12px); }
+    /* Direct links must land at the final position, not the section's reveal offset. */
+    #matrix:has(#matrix-table:target) { transform: none; transition: none; }
+    /* Leave room for the mobile nav, the 50px back-to-top button and a 10px gap. */
+    #subscribe { scroll-margin-bottom: 136px; }
 }
 
 /* ── Module window: the project card of a layer, opened by «О модуле» (main.js) ── */

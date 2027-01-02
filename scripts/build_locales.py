@@ -86,8 +86,11 @@ def render_english(source, locale, own):
         ('<a href="/privacy/">', '<a href="/en/privacy/">'),
         ('<a href="/methodology/">', '<a href="/en/methodology/">'),
         ('<a href="/track/">', '<a href="/en/track/">'),
-        ('<a class="btn" href="/terminal/">', '<a class="btn" href="/en/terminal/">'),
-        ('<a class="btn btn-primary" href="/terminal/">', '<a class="btn btn-primary" href="/en/terminal/">'),
+        ('href="/terminal/#plans"', 'href="/en/terminal/#plans"'),
+        ('href="/terminal/#signin"', 'href="/en/terminal/#signin"'),
+        ('href="/about/#projects"', 'href="/en/about/#projects"'),
+        ('href="/about/#contact"', 'href="/en/about/#contact"'),
+        ('id="dev" href="/about/"', 'id="dev" href="/en/about/"'),
     )
     html, bars = SITE_BAR_RE.subn(
         lambda _: render_header(
@@ -97,8 +100,6 @@ def render_english(source, locale, own):
             en_href="/en/",
             current_path="/en/",
             home_intro=True,
-            show_music=True,
-            theme_mode="main",
         ),
         html,
     )
@@ -191,12 +192,33 @@ def validate(source, english):
         raise ValueError("Visible Cyrillic text remains on the English page")
 
 
+def radar_pages():
+    translations = json.loads((ROOT / "locales/radar.en.json").read_text(encoding="utf-8"))
+    for source in sorted((ROOT / "radar").rglob("index.html")):
+        path = "/" + source.parent.relative_to(ROOT).as_posix() + "/"
+        html = source.read_text(encoding="utf-8")
+        html = html.replace('lang="ru" translate', 'lang="en" translate')
+        html = html.replace("ru_RU", "en_US").replace("/og.jpg", "/og-en.jpg")
+        html = html.replace('"item": "https://investrolog.pro/"', '"item": "https://investrolog.pro/en/"')
+        html = re.sub(r'https://investrolog.pro/radar/([^"]*)"(?! hreflang=)',
+                      r'https://investrolog.pro/en/radar/\1"', html)
+        html = re.sub(r'href="/(?=radar/|markets/|methodology/|track/|#demo)', 'href="/en/', html)
+        header = render_header(lang="en", active="radar", ru_href=path, en_href="/en" + path, current_path="/en" + path)
+        html = SITE_BAR_RE.sub(lambda _: header, html)
+        html = FOOTER_RE.sub(lambda _: render_footer("en"), html)
+        for ru in sorted(translations, key=len, reverse=True):
+            html = html.replace(ru, translations[ru])
+        if leftover := CYRILLIC_RE.search(html):
+            raise ValueError(f"Missing translation for {path}: {leftover.group(0)!r}")
+        yield ROOT / "en" / source.relative_to(ROOT), html
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--check",
         action="store_true",
-        help="Fail if en/index.html is not the current generated output.",
+        help="Fail if the English home or Radar pages are out of date.",
     )
     args = parser.parse_args()
 
@@ -206,16 +228,17 @@ def main():
     english = render_english(source, locale, own)
     validate(source, english)
 
+    for path, text in [(OUTPUT_PATH, english), *radar_pages()]:
+        if args.check:
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                print(f"{path.relative_to(ROOT)} is stale; run python3 scripts/build_locales.py", file=sys.stderr)
+                raise SystemExit(1)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            print(f"Generated {path.relative_to(ROOT)}")
     if args.check:
-        if not OUTPUT_PATH.exists() or OUTPUT_PATH.read_text(encoding="utf-8") != english:
-            print("en/index.html is stale; run python3 scripts/build_locales.py", file=sys.stderr)
-            raise SystemExit(1)
         print("Localized pages and SEO markers are current.")
-        return
-
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(english, encoding="utf-8")
-    print(f"Generated {OUTPUT_PATH.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

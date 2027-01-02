@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "layer": "vol",
+  "source": "Options Desk",
+  "report_date": "2026-12-31",
+  "valid_until": "2027-01-05",
+  "cells": {
+    "NG": {
+      "level": 2,
+      "metric": "IV p89",
+      "note": {
+        "ru": "ATM IV 86% — 89-й перцентиль за 135 торг. дн. Историческая за 20 дн. — 55%. Ближний контракт дороже следующего: рынок платит за риск ближайших дней.",
+        "en": "ATM IV 86% is at percentile 89 of 135 sessions. 20-day realised is 55%. The front contract is priced above the next one: the market pays for near-term risk."
+      }
+    },
+    "CL": {
+      "level": 0,
+      "metric": "IV p31",
+      "note": {
+        "ru": "ATM IV 44% — 31-й перцентиль за 138 торг. дн. Историческая за 20 дн. — 44%. Ближний контракт дороже следующего: рынок платит за риск ближайших дней.",
+        "en": "ATM IV 44% is at percentile 31 of 138 sessions. 20-day realised is 44%. The front contract is priced above the next one: the market pays for near-term risk."
+      }
+    },
+    "GC": {
+      "level": 2,
+      "metric": "IV p91",
+      "note": {
+        "ru": "ATM IV 26% — 91-й перцентиль за 135 торг. дн. Историческая за 20 дн. — 22%.",
+        "en": "ATM IV 26% is at percentile 91 of 135 sessions. 20-day realised is 22%."
+      }
+    },
+    "SI": {
+      "level": 2,
+      "metric": "IV p84",
+      "note": {
+        "ru": "ATM IV 47% — 84-й перцентиль за 135 торг. дн. Историческая за 20 дн. — 44%.",
+        "en": "ATM IV 47% is at percentile 84 of 135 sessions. 20-day realised is 44%."
+      }
+    },
+    "CC": {
+      "level": 0,
+      "metric": "IV p9",
+      "note": {
+        "ru": "ATM IV 38% — 9-й перцентиль за 134 торг. дн. Историческая за 20 дн. — 35%.",
+        "en": "ATM IV 38% is at percentile 9 of 134 sessions. 20-day realised is 35%."
+      }
+    },
+    "KC": {
+      "level": 0,
+      "metric": "IV p1",
+      "note": {
+        "ru": "ATM IV 27% — 1-й перцентиль за 120 торг. дн. Историческая за 20 дн. — 29%.",
+        "en": "ATM IV 27% is at percentile 1 of 120 sessions. 20-day realised is 29%."
+      }
+    }
+  }
+}

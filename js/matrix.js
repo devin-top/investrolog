@@ -28,10 +28,15 @@
             noneAligned: 'Сегодня слои нигде не сошлись — это тоже информация.',
             inTerminal: 'В Терминале',
             openTerminal: 'Открыть Терминал',
-            bot: 'Telegram-бот ↗',
+            bot: 'Telegram-бот',
             aboutModule: 'О модуле',
             history: 'История рынка по дням',
-            rowClosed: 'Уровни, стопы и план «если – то» по этому рынку, алерты в момент события.',
+            voters: 'Голосующие слои',
+            context: 'Контекст рынка',
+            demoTitle: 'Демо Терминала · NG',
+            demoLink: 'Открыть демо',
+            collapse: 'Свернуть −',
+            rowClosed: 'Проверьте сценарий по семи слоям в Telegram и изучите опционы и MCP на сайте.',
             cellClosed: 'Полный разбор слоя и алерты в момент события.',
             notCovered: 'Этот слой пока не покрывает рынок.',
             demo: 'демо',
@@ -57,11 +62,21 @@
             subscriptionUnsubscribed: 'Вы отписаны.',
             subscriptionExpired: 'Ссылка устарела. Оставьте адрес ещё раз.',
             subscribeInvalid: 'Проверьте адрес почты.',
-            unavailable: 'Снимок рынка временно недоступен. Свежие данные — в Терминале.',
+            unavailable: 'Данные не загрузились.',
+            partial: 'Данные неполные',
+            missing: labels => `Нет актуальных данных: ${labels}.`,
+            missingBrief: labels => `Нет данных: ${labels}`,
+            retry: 'Повторить',
+            loading: 'Загружаем данные…',
             regimeTitle: 'Режим волатильности',
             deltaTitle: date => `Изменения с ${date}`,
+            visit: 'С моего визита',
+            visitTitle: date => `Последний визит — ${date}. Сравнение с последним просмотром каждого рынка`,
             deltaCells: n => `${n} ${['клетка', 'клетки', 'клеток'][n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2]}`,
-            deltaNone: 'без изменений',
+            deltaNone: 'Сигналы без изменений',
+            deltaPartial: 'Сопоставимые сигналы без изменений',
+            deltaMetrics: ids => `Новые значения: ${ids}`,
+            deltaUnavailable: 'Нет данных для сравнения',
             deltaAligned: (id, dir) => `${id}: слои сошлись ${dir}`,
             deltaLost: id => `${id}: согласия больше нет`,
             was: (date, label) => `Было ${date}: ${label}`,
@@ -89,10 +104,15 @@
             noneAligned: 'No market has its layers aligned today — that is information too.',
             inTerminal: 'In the Terminal',
             openTerminal: 'Open the Terminal',
-            bot: 'Telegram bot ↗',
+            bot: 'Telegram bot',
             aboutModule: 'About the module',
             history: 'Market history by day',
-            rowClosed: 'Levels, stops and an if–then plan for this market, alerts at the moment of the event.',
+            voters: 'Voting layers',
+            context: 'Market context',
+            demoTitle: 'Terminal demo · NG',
+            demoLink: 'Open demo',
+            collapse: 'Collapse −',
+            rowClosed: 'Check seven layers in Telegram and explore options and MCP on the website.',
             cellClosed: 'Full breakdown of the layer and alerts at the moment of the event.',
             notCovered: 'This layer does not cover the market yet.',
             demo: 'demo',
@@ -118,11 +138,21 @@
             subscriptionUnsubscribed: 'You are unsubscribed.',
             subscriptionExpired: 'The link has expired. Enter your address again.',
             subscribeInvalid: 'Check the email address.',
-            unavailable: 'The market snapshot is temporarily unavailable. Fresh data is in the Terminal.',
+            unavailable: 'Market data could not be loaded.',
+            partial: 'Partial data',
+            missing: labels => `Current data unavailable: ${labels}.`,
+            missingBrief: labels => `No data: ${labels}`,
+            retry: 'Retry',
+            loading: 'Loading data…',
             regimeTitle: 'Volatility regime',
             deltaTitle: date => `Changes since ${date}`,
+            visit: 'Since my visit',
+            visitTitle: date => `Last visit — ${date}. Compared with the last view of each market`,
             deltaCells: n => `${n} ${n === 1 ? 'cell' : 'cells'}`,
-            deltaNone: 'no changes',
+            deltaNone: 'Signals unchanged',
+            deltaPartial: 'Comparable signals unchanged',
+            deltaMetrics: ids => `Updated values: ${ids}`,
+            deltaUnavailable: 'No data for comparison',
             deltaAligned: (id, dir) => `${id}: layers aligned ${dir}`,
             deltaLost: id => `${id}: consensus is gone`,
             was: (date, label) => `On ${date}: ${label}`,
@@ -152,6 +182,17 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let snapshot = null;
     let filter = 'all';
+    let selection;
+    const notice = el('div', { class: 'cmx-notice', hidden: true });
+    const message = el('span', { role: 'status' });
+    const retry = el('button', { type: 'button', text: T.retry });
+    notice.append(message, retry);
+    grid.before(notice);
+
+    function showNotice(text) {
+        notice.hidden = !text;
+        message.textContent = text;
+    }
 
     function el(tag, props, ...children) {
         const node = document.createElement(tag);
@@ -292,7 +333,9 @@
         for (const instrument of data.instruments) {
             instrument.cells[layer.id] = normalizeCell(valid ? raw.cells[instrument.id] : null, layer);
         }
-        if (valid) layer.live = { source: text(raw.source, 24), reportDate };
+        if (valid && data.instruments.some(i => i.cells[layer.id].state !== 'na')) {
+            layer.live = { source: text(raw.source, 24), reportDate };
+        }
     }
 
     function liveLabel(layer, compact) {
@@ -328,7 +371,12 @@
         return cell.state === 'ctx' ? (cell.scale || VOL_LABELS)[cell.level] : STATE_LABELS[cell.state];
     }
 
-    function scoreText(c) { return `${c.lead}/${c.total}`; }
+    function scoreText(c) { return c.total ? `${c.lead}/${c.total}` : '—'; }
+
+    function shortMetric(cell) {
+        const metric = cell.metric || (cell.state === 'flat' ? stateLabel(cell) : '');
+        return metric.replace(/медведи (\d+%)/, '$1 медв.').replace('нейтрально', 'нейтр.');
+    }
 
     /* ── Matrix ── */
     function renderMatrix() {
@@ -353,7 +401,7 @@
 
         const rows = instruments.map((instrument, index) => {
             const c = instrument.consensus;
-            const row = el('div', { class: `cmx-row${c.aligned ? ' is-aligned' : ''}`, 'data-r': String(index) });
+            const row = el('div', { class: `cmx-row${c.aligned ? ' is-aligned' : ''}`, 'data-r': String(index), 'data-market': instrument.id });
             row.append(el('button', {
                 class: 'cmx-btn cmx-name', type: 'button', 'data-kind': 'row',
                 'aria-label': `${instrument.name}: ${T.wholeMarket}`
@@ -362,7 +410,7 @@
 
             for (const layer of layers) {
                 const cell = instrument.cells[layer.id];
-                const metric = cell.metric || (cell.state === 'flat' ? stateLabel(cell) : '');
+                const metric = shortMetric(cell);
                 row.append(el('button', {
                     class: 'cmx-btn cmx-cell', type: 'button', 'data-kind': 'cell',
                     'data-layer': layer.id, 'data-s': cell.state,
@@ -382,17 +430,109 @@
         });
 
         grid.replaceChildren(horizonRow, headRow, ...rows);
+        renderVisit();
     }
 
+    const visitKey = 'investrolog.matrix.visit.v1';
+    // A tab refresh must still compare against the visit before this page load.
+    function readVisit() {
+        try { return JSON.parse(localStorage.getItem(visitKey)); } catch (_) { return null; }
+    }
+    const previousVisit = readVisit();
+    const visitButton = el('button', {
+        class: 'cmx-visit', type: 'button', hidden: true,
+        'aria-expanded': 'false', 'aria-controls': 'cmxChanges'
+    });
+    const changes = el('div', { id: 'cmxChanges', class: 'cmx-changes', hidden: true });
+    const toolbar = grid.parentElement.querySelector('.cmx-toolbar');
+    toolbar.querySelector('.cmx-filter').after(visitButton);
+    toolbar.after(changes);
+
+    // Only replace signals for markets actually seen, including after a filter change.
+    const seen = new IntersectionObserver(entries => {
+        if (document.hidden || !snapshot || snapshot.demo || snapshot.missing.length) return;
+        const visible = entries.filter(({ target, intersectionRatio }) =>
+            intersectionRatio >= 0.25 && !target.hidden && grid.contains(target));
+        if (!visible.length) return;
+
+        const states = { ...readVisit()?.states };
+        for (const { target } of visible) {
+            const market = snapshot.instruments[Number(target.dataset.r)];
+            for (const layer of snapshot.voting) {
+                const key = `${market.id}.${layer.id}`;
+                const state = market.cells[layer.id].state;
+                if (state === 'na') delete states[key];
+                else states[key] = state;
+            }
+            seen.unobserve(target);
+        }
+        try { localStorage.setItem(visitKey, JSON.stringify({ at: Date.now(), states })); } catch (_) {}
+    }, { threshold: 0.25 });
+
+    function renderVisit() {
+        if (snapshot.demo) return;
+        const previous = previousVisit;
+        for (const row of dataRows()) seen.observe(row);
+        if (!Number.isSafeInteger(previous?.at) || previous.at <= 0 || previous.at > Date.now() || !previous.states) return;
+        const date = T.eventTime(stampFormat.format(previous.at));
+        changes.replaceChildren(el('span', { text: T.visitTitle(date) }));
+        let count = 0, comparable = 0;
+        for (const button of grid.querySelectorAll('.cmx-cell')) {
+            const market = button.parentElement.dataset.market;
+            const layer = snapshot.voting.find(item => item.id === button.dataset.layer);
+            if (!layer || button.dataset.s === 'na') continue;
+            const was = previous.states[`${market}.${layer.id}`];
+            if (!['bull', 'flat', 'bear'].includes(was)) continue;
+            comparable++;
+            if (was === button.dataset.s) continue;
+            count++;
+            button.classList.add('visit-change');
+            const jump = el('button', {
+                type: 'button', text: `${market} · ${layer.label}: ${STATE_LABELS[was]} → ${STATE_LABELS[button.dataset.s]}`
+            });
+            jump.onclick = () => {
+                button.focus({ preventScroll: true });
+                button.click();
+            };
+            changes.append(jump);
+        }
+        if (!count) changes.append(el('span', {
+            text: !comparable ? T.deltaUnavailable : snapshot.partial ? T.deltaPartial : T.deltaNone
+        }));
+        visitButton.textContent = `${T.visit} · ${count}`;
+        visitButton.hidden = false;
+    }
+
+    function setVisit(enabled) {
+        changes.hidden = !enabled;
+        visitButton.setAttribute('aria-expanded', String(enabled));
+        grid.parentElement.classList.toggle('is-visit', enabled);
+    }
+    visitButton.onclick = () => {
+        if (filter !== 'all') {
+            filter = 'all';
+            applyFilter();
+        }
+        setVisit(changes.hidden);
+    };
+
     /* ── First-screen strip: one tile per market, linking to its page ── */
-    function renderToday() {
+    function renderToday(data) {
         const strip = document.getElementById('today');
         const tiles = document.getElementById('todayGrid');
         const count = document.getElementById('todayCount');
         if (!strip || !tiles || !count) return;
-        const { instruments } = snapshot;
+        strip.hidden = false;
+        if (!data) {
+            count.textContent = T.unavailable;
+            const button = el('button', { type: 'button', class: 'cmx-retry', text: T.retry });
+            button.addEventListener('click', refresh);
+            tiles.replaceChildren(button);
+            return;
+        }
+        const { instruments } = data;
         const aligned = instruments.filter(i => i.consensus.aligned).length;
-        count.textContent = aligned ? T.todayAligned(aligned, instruments.length) : T.todayNone;
+        count.textContent = data.partial ? T.partial : aligned ? T.todayAligned(aligned, instruments.length) : T.todayNone;
         tiles.replaceChildren(...instruments.map(instrument => {
             const c = instrument.consensus;
             const bar = el('span', { class: 'cmx-bar', 'aria-hidden': 'true' });
@@ -408,7 +548,6 @@
             bar,
             el('span', { class: 'today-score', text: score }));
         }));
-        strip.hidden = false;
     }
 
     function dataRows() { return [...grid.querySelectorAll('.cmx-row[data-r]')]; }
@@ -420,7 +559,7 @@
             if (!row.hidden) visible++;
         }
         statusEl.hidden = visible > 0;
-        if (!visible) statusEl.textContent = T.noneAligned;
+        if (!visible) statusEl.textContent = snapshot.partial ? T.partial : T.noneAligned;
         document.querySelectorAll('.cmx-filter-btn').forEach(btn => {
             btn.setAttribute('aria-pressed', String(btn.dataset.filter === filter));
         });
@@ -429,8 +568,10 @@
         const target = active && !active.parentElement.hidden
             ? active
             : firstVisible && firstVisible.querySelector('.cmx-name');
-        if (!target) detailEl.hidden = true;
-        else if (target !== active || detailEl.hidden) select(target);
+        if (!target) {
+            detailEl.hidden = true;
+            grid.querySelector('.cmx-reader')?.remove();
+        } else if (target !== active || detailEl.hidden) select(target);
     }
 
     /* ── Reading panel ── */
@@ -440,7 +581,7 @@
             // main.js opens the module window for a[data-module] when the page has the module's card
             moduleUrl
                 ? el('a', { class: 'btn', href: moduleUrl, target: '_blank', rel: 'noopener noreferrer', 'data-module': moduleLabel, text: T.aboutModule })
-                : el('a', { class: 'btn', href: BOT_URL, target: '_blank', rel: 'noopener noreferrer', text: T.bot }));
+                : el('a', { class: 'btn external-link', href: BOT_URL, target: '_blank', rel: 'noopener noreferrer', text: T.bot }));
         return el('div', { class: 'cmx-closed' },
             el('span', { class: 'cmx-detail-kicker', text: T.inTerminal }),
             el('p', { text: body }), links);
@@ -456,52 +597,62 @@
     function renderRowDetail(instrument) {
         const c = instrument.consensus;
         const lines = el('ul', { class: 'cmx-lines' });
+        const context = el('ul', { class: 'cmx-lines' });
         for (const layer of snapshot.layers) {
             const cell = instrument.cells[layer.id];
             const body = cell.state === 'na'
                 ? STATE_LABELS.na
                 : [cell.metric, cell.note || stateLabel(cell)].filter(Boolean).join(' — ');
-            lines.append(el('li', { class: 'cmx-line' },
+            const list = layer.votes ? lines : context;
+            list.append(el('li', { class: 'cmx-line' },
                 el('span', { class: 'cmx-line-label', text: layer.label }),
                 el('span', { class: 'cmx-line-mark', 'data-s': cell.state }, mark(cell)),
                 el('span', { text: body })));
         }
         const chip = c.aligned
             ? el('span', { class: 'cmx-state is-aligned', 'data-s': c.dir }, glyph(), el('span', { text: T.aligned }))
-            : el('span', { class: 'cmx-state', text: T.notAligned });
+            : el('span', { class: 'cmx-state', text: c.total ? T.notAligned : STATE_LABELS.na });
         const historyLink = /^[A-Z0-9]+$/.test(instrument.id) && el('a', {
             class: 'cmx-history', text: T.history,
             href: `/${LANG === 'en' ? 'en/' : ''}markets/${instrument.id.toLowerCase()}/`
         });
         const ngCalcLink = LANG !== 'en' && instrument.id === 'NG' && el('a', {
-            class: 'cmx-history', text: 'Калькулятор NG ↔ MOEX →',
+            class: 'cmx-history', text: 'Калькулятор NG ↔ MOEX',
             href: '/ng-moex/'
         });
         return [
-            el('div', null,
-                el('span', { class: 'cmx-detail-kicker', text: `${instrument.id} · ${T.wholeMarket}` }),
-                el('h3', { class: 'cmx-detail-title' }, el('span', { text: instrument.name }), chip),
-                el('p', { class: 'cmx-detail-text', text: verdict(c) }),
-                lines,
-                // scripts/build_market_pages.py builds a page for every instrument of the snapshot
+            el('div', { class: 'market-summary' },
+                el('div', null,
+                    el('h3', { class: 'cmx-detail-title' }, el('span', { text: instrument.name }), chip),
+                    el('p', { class: 'cmx-detail-text', text: verdict(c) })),
                 (historyLink || ngCalcLink) && el('div', { class: 'cmx-history-links' }, historyLink, ngCalcLink)),
-            closedBlock(T.rowClosed, null)
+            el('div', null,
+                el('div', { class: 'cmx-detail-kicker', text: `${instrument.id} · ${T.voters}` }), lines),
+            el('div', { class: 'cmx-context' },
+                el('div', { class: 'cmx-detail-kicker', text: T.context }), context,
+                el('div', { class: 'cmx-closed' },
+                    el('span', { class: 'cmx-detail-kicker', text: T.demoTitle }),
+                    el('p', { text: T.rowClosed }),
+                    el('a', { class: 'btn', href: '#demo', text: T.demoLink })))
         ];
     }
 
     function wasLine(cell) {
-        return cell.was && el('p', { class: 'cmx-detail-was', text: T.was(reportFormat.format(snapshot.previous.date), stateLabel(cell.was)) });
+        const before = cell.was || cell.previousMetric;
+        if (!before) return null;
+        const label = [stateLabel(before), before.metric].filter(Boolean).join(' · ');
+        return el('p', { class: 'cmx-detail-was', text: T.was(reportFormat.format(snapshot.previous.date), label) });
     }
 
     function renderCellDetail(instrument, layer) {
         const cell = instrument.cells[layer.id];
         const chip = el('span', { class: 'cmx-state', 'data-s': cell.state }, mark(cell),
             el('span', { text: [stateLabel(cell), cell.metric].filter(Boolean).join(' · ') }));
-        const note = cell.state === 'na' ? T.notCovered : cell.note;
+        const note = cell.state === 'na' ? (layer.source && !layer.live ? T.missing(layer.label) : T.notCovered) : cell.note;
         const origin = layer.live ? liveLabel(layer) : snapshot.demo ? T.demo : '';
         const closed = layer.closed ? layer.closed.charAt(0).toUpperCase() + layer.closed.slice(1) + '.' : '';
         const ngCellLink = LANG !== 'en' && instrument.id === 'NG' && (layer.id === 'options' || layer.id === 'moex') && el('a', {
-            class: 'cmx-history', text: 'Перевести уровни NYMEX ↔ MOEX →',
+            class: 'cmx-history', text: 'Перевести уровни NYMEX ↔ MOEX',
             href: '/ng-moex/'
         });
         return [
@@ -512,7 +663,7 @@
                 wasLine(cell),
                 layer.about && el('p', { class: 'cmx-detail-about', text: layer.about }),
                 ngCellLink),
-            closedBlock(closed || T.cellClosed, layer.url, layer.label)
+            closedBlock(closed || T.cellClosed, layer.id === 'moex' ? BOT_URL : layer.url, layer.label)
         ];
     }
 
@@ -529,16 +680,61 @@
         element.addEventListener('animationend', finish);
     }
 
-    function select(button) {
+    function cellKey(button) {
+        if (!button) return null;
+        return { market: button.parentElement.dataset.market, layer: button.dataset.layer, sum: button.classList.contains('cmx-sum') };
+    }
+
+    function findCell(key) {
+        if (!key) return null;
+        const row = dataRows().find(r => r.dataset.market === key.market);
+        if (!row || row.hidden) return null;
+        if (!key.layer) return row.querySelector(key.sum ? '.cmx-sum' : '.cmx-name');
+        return [...row.querySelectorAll('.cmx-cell')].find(b => b.dataset.layer === key.layer);
+    }
+
+    function renderReader(row, instrument, layer) {
+        grid.querySelector('.cmx-reader')?.remove();
+        const close = el('button', { type: 'button', text: T.collapse });
+        const reader = el('div', { class: 'cmx-reader' },
+            el('strong', { text: `${instrument.id} · ${instrument.name}` }), close);
+        close.onclick = () => {
+            reader.remove();
+            row.querySelector('.is-active')?.focus();
+        };
+        const cells = row.querySelectorAll('.cmx-cell');
+        snapshot.layers.forEach((item, index) => {
+            const cell = instrument.cells[item.id];
+            const option = el('button', {
+                type: 'button', class: 'metric-option', 'aria-pressed': String(item === layer)
+            }, el('span', { text: item.label }), el('b', { text: shortMetric(cell) || '—' }));
+            option.onclick = () => {
+                cells[index].click();
+                grid.querySelector('.metric-option[aria-pressed=true]')?.focus({ preventScroll: true });
+            };
+            reader.append(option);
+        });
+        reader.append(el('a', { href: '#demo', text: LANG === 'en' ? 'NG demo' : 'Демо NG' }));
+        if (layer) {
+            const note = detailEl.querySelector('.cmx-detail-text');
+            if (note) reader.append(note.cloneNode(true));
+            reader.append(detailEl.querySelector('.cmx-closed').cloneNode(true));
+        }
+        row.after(reader);
+    }
+
+    function select(button, animate = true) {
         const row = button.parentElement;
         const instrument = snapshot.instruments[Number(row.dataset.r)];
         if (!instrument) return;
+        selection = cellKey(button);
         grid.querySelectorAll('.cmx-btn.is-active').forEach(b => b.classList.remove('is-active'));
         button.classList.add('is-active');
         const layer = button.dataset.kind === 'cell' && snapshot.layers.find(l => l.id === button.dataset.layer);
         detailEl.replaceChildren(...(layer ? renderCellDetail(instrument, layer) : renderRowDetail(instrument)));
         detailEl.hidden = false;
-        nudgeElement(detailEl);
+        renderReader(row, instrument, layer);
+        if (animate) nudgeElement(detailEl);
     }
 
     /* ── Stamp + events ── */
@@ -601,20 +797,26 @@
     /* What moved since the last finished day of the archive: new and lost consensus first, then the number of cells */
     function renderDelta() {
         const p = snapshot.previous;
-        if (!p) return;
+        if (!p) {
+            grid.before(el('p', { class: 'cmx-delta', text: T.deltaUnavailable }));
+            return;
+        }
         const gained = [], lost = [];
         for (const instrument of snapshot.instruments) {
             const c = instrument.consensus, before = instrument.alignedBefore;
+            if (before === undefined) continue;
             if (c.aligned && before !== c.dir) gained.push(el('b', { text: T.deltaAligned(instrument.id, DIRECTION_WORDS[c.dir]) }));
             else if (!c.aligned && before) lost.push(el('span', { text: T.deltaLost(instrument.id) }));
         }
-        const cells = snapshot.instruments.reduce((n, i) => n + Object.values(i.cells).filter(cell => cell.was).length, 0);
-        const count = cells
-            ? el('span', null, el('i', { class: 'cmx-delta-mark', 'aria-hidden': 'true' }), T.deltaCells(cells))
-            : el('span', { text: T.deltaNone });
+        const cells = snapshot.instruments.flatMap(i => Object.values(i.cells));
+        const signals = cells.filter(cell => cell.was).length;
+        const updated = snapshot.instruments.filter(i => Object.values(i.cells).some(cell => cell.previousMetric));
         const strip = el('p', { class: 'cmx-delta' },
             el('span', { class: 'cmx-delta-title', text: T.deltaTitle(reportFormat.format(p.date)) }));
-        strip.append(count, ...gained, ...lost);
+        if (signals) strip.append(el('span', null, el('i', { class: 'cmx-delta-mark', 'aria-hidden': 'true' }), T.deltaCells(signals)));
+        else if (!gained.length && !lost.length) strip.append(el('span', { text: snapshot.missing.length ? T.deltaPartial : T.deltaNone }));
+        if (updated.length) strip.append(el('span', { text: T.deltaMetrics(updated.map(i => i.id).join(', ')) }));
+        strip.append(...gained, ...lost);
         grid.before(strip);
     }
 
@@ -636,7 +838,8 @@
         const button = event.target.closest('.cmx-btn');
         if (!button || !snapshot) return;
         select(button);
-        detailEl.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+        const target = window.matchMedia('(max-width: 768px)').matches ? grid.querySelector('.cmx-reader') : detailEl;
+        target.scrollIntoView({ block: 'nearest', behavior: reducedMotion.matches ? 'auto' : 'smooth' });
     });
 
     grid.addEventListener('keydown', event => {
@@ -655,6 +858,7 @@
 
     document.querySelectorAll('.cmx-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
+            setVisit(false);
             if (!snapshot || btn.dataset.filter === filter) return;
             filter = btn.dataset.filter;
             applyFilter();
@@ -750,38 +954,54 @@
     /* A cell counts as changed only when both days have data: a layer that went silent is not a market move */
     function applyPrevious(data, previous) {
         if (!previous) return;
-        data.previous = previous;
         for (const instrument of data.instruments) {
             const market = previous.markets[instrument.id];
             if (!market || !market.cells || typeof market.cells !== 'object') continue;
+            let comparable = false;
+            let sameVoters = true;
             for (const layer of data.layers) {
                 const cell = instrument.cells[layer.id];
                 const was = normalizeCell(market.cells[layer.id], layer);
+                if (layer.votes && (cell.state === 'na') !== (was.state === 'na')) sameVoters = false;
                 if (cell.state === 'na' || was.state === 'na') continue;
+                comparable = true;
                 if (cell.state !== was.state || cell.level !== was.level) cell.was = was;
+                else if (cell.metric && was.metric && cell.metric !== was.metric) cell.previousMetric = was;
             }
+            if (!comparable) continue;
+            data.previous = previous;
             const c = market.consensus;
-            instrument.alignedBefore = c && c.aligned === true && (c.dir === 'bull' || c.dir === 'bear') ? c.dir : null;
+            if (sameVoters && c && typeof c.aligned === 'boolean') instrument.alignedBefore = c.aligned ? c.dir : null;
         }
     }
 
-    async function loadSnapshot() {
+    async function loadSnapshot(onConsensus) {
         const data = normalizeSnapshot(await fetchJson(SNAPSHOT_URL));
-        /* Optional strips load alongside the layers, so they add no time to the first paint */
         const optional = (source, name) => source
             ? fetchJson(source).catch(error => {
                 console.warn(`Consensus matrix: ${name}:`, error);
                 return null;
             })
             : null;
-        const [events, regime] = await Promise.all([
+        const loadLayer = async layer => {
+            if (layer.source) applyLayer(data, layer, await optional(layer.source, `layer ${layer.id}`));
+        };
+        const votes = Promise.all(data.voting.map(loadLayer));
+        const context = Promise.all([
             optional(data.eventsSource, 'calendar'),
             optional(data.regimeSource, 'VIX regime'),
-            ...data.layers.filter(layer => layer.source).map(async layer => {
-                applyLayer(data, layer, await optional(layer.source, `layer ${layer.id}`));
-            })
+            ...data.layers.filter(layer => !layer.votes).map(loadLayer)
         ]);
+        await votes;
         for (const instrument of data.instruments) instrument.consensus = consensus(instrument, data.voting);
+        if (!data.instruments.some(i => i.consensus.total)) throw new Error('No voting data available');
+        const empty = data.instruments.filter(i => !i.consensus.total);
+        data.partial = data.voting.some(layer => layer.source && !layer.live) || empty.length > 0;
+        if (onConsensus) onConsensus(data);
+
+        const [events, regime] = await context;
+        const missing = data.layers.filter(layer => layer.source && !layer.live);
+        data.missing = [...missing.map(layer => layer.label), ...empty.map(i => i.id)];
         data.events = normalizeEvents(events);
         /* The day the calendar was last written: only a file of today may say "nothing today" */
         data.eventsDay = data.events.valid && typeof events.report_date === 'string' ? events.report_date : null;
@@ -791,9 +1011,9 @@
 
     /* The archive never holds back the matrix: the marks arrive on top of a page that already works */
     function showPrevious(previous) {
-        if (!previous || !snapshot) return;
         applyPrevious(snapshot, previous);
         renderDelta();
+        if (!snapshot.previous) return;
         for (const button of grid.querySelectorAll('.cmx-cell')) {
             const instrument = snapshot.instruments[Number(button.parentElement.dataset.r)];
             if (!instrument.cells[button.dataset.layer].was) continue;
@@ -817,27 +1037,107 @@
         if (target) target.scrollIntoView({ behavior: 'auto' });
     }
 
-    const previous = loadPrevious().catch(error => {
-        console.warn('Consensus matrix: archive:', error);
-        return null;
-    });
+    const frame = grid.parentElement;
+    let eventsTimer;
+    let suspended = false;
+    window.addEventListener('musicviewhide', () => {
+        suspended = true;
+        clearInterval(eventsTimer);
+    }, { once: true });
+    function resetStrips() {
+        seen.disconnect();
+        setVisit(false);
+        visitButton.hidden = true;
+        clearInterval(eventsTimer);
+        frame.querySelectorAll('.cmx-regime, .cmx-delta').forEach(node => node.remove());
+    }
 
-    loadSnapshot().then(data => {
-        snapshot = data;
-        renderMeta();
-        renderRegime();
-        renderMatrix();
-        renderToday();
-        const aligned = dataRows().find(row => row.classList.contains('is-aligned'));
-        select((aligned || dataRows()[0]).querySelector('.cmx-name'));
-        applyFilter();
-        renderEvents();
-        if (snapshot.events.length || snapshot.eventsDay) setInterval(renderEvents, 60000);
-        keepAnchor();
-        previous.then(showPrevious).then(keepAnchor);
-    }).catch(error => {
-        console.warn('Consensus matrix:', error);
-        statusEl.hidden = false;
-        statusEl.textContent = T.unavailable;
+    // Share the validated snapshot with the demo. Option walls are independent
+    // of the voting layers and must never delay the matrix or its retry button.
+    function updateDemo(data) {
+        const gas = data?.instruments.find(item => item.id === 'NG');
+        const detail = {
+            events: data && !data.demo ? data.events : [],
+            layers: gas && !data.demo ? data.layers : [],
+            gas: data?.demo ? null : gas,
+            verdict: gas ? verdict(gas.consensus) : '',
+            bridge: fetchJson('/next/layers/ng_bridge.json').catch(() => null)
+        };
+        document.dispatchEvent(new CustomEvent('matrixsnapshot', { detail }));
+    }
+
+    async function refresh() {
+        if (suspended || retry.disabled) return;
+        retry.disabled = true;
+        const todayRetry = document.querySelector('#todayGrid .cmx-retry');
+        if (todayRetry) {
+            todayRetry.disabled = true;
+            todayRetry.textContent = T.loading;
+        }
+        if (!notice.hidden) message.textContent = T.loading;
+        const previous = loadPrevious().catch(error => {
+            console.warn('Consensus matrix: archive:', error);
+            return null;
+        });
+        try {
+            // Only the initial paint can run ahead of the matrix. Refresh both together.
+            const firstPaint = !snapshot;
+            const data = await loadSnapshot(firstPaint ? renderToday : null);
+            if (suspended) return;
+            const focused = document.activeElement;
+            const focusedCell = grid.contains(focused) ? cellKey(focused) : null;
+            const comparingVisits = !changes.hidden;
+            resetStrips();
+            snapshot = data;
+            frame.classList.remove('is-unavailable');
+            showNotice(data.missing.length ? T.missingBrief(data.missing.join(', ')) : '');
+            renderMeta();
+            renderRegime();
+            renderMatrix();
+            if (comparingVisits && !visitButton.hidden) setVisit(true);
+            if (!firstPaint) renderToday(data);
+            const preferred = findCell(selection);
+            const aligned = grid.querySelector('.cmx-row.is-aligned .cmx-name');
+            select(preferred || aligned || grid.querySelector('.cmx-name'), false);
+            applyFilter();
+            if (focusedCell) findCell(focusedCell)?.focus({ preventScroll: true });
+            if (focused?.href && !focused.isConnected) {
+                const links = document.querySelectorAll('#cmxDetail a, #todayGrid a');
+                [...links].find(link => link.href === focused.href)?.focus({ preventScroll: true });
+            }
+            renderEvents();
+            updateDemo(data);
+            if (data.events.length || data.eventsDay) eventsTimer = setInterval(renderEvents, 60000);
+            keepAnchor();
+            previous.then(archive => {
+                if (suspended || snapshot !== data) return;
+                showPrevious(archive);
+                keepAnchor();
+            });
+        } catch (error) {
+            if (suspended) return;
+            console.warn('Consensus matrix:', error);
+            snapshot = null;
+            resetStrips();
+            frame.classList.add('is-unavailable');
+            grid.replaceChildren();
+            statusEl.hidden = detailEl.hidden = true;
+            renderToday(null);
+            updateDemo(null);
+            const events = document.getElementById('cmxEvents');
+            if (events) events.hidden = true;
+            showNotice(T.unavailable);
+            keepAnchor();
+        } finally {
+            retry.disabled = false;
+        }
+    }
+    retry.addEventListener('click', refresh);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') refresh();
     });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) refresh();
+    });
+    refresh();
 })();

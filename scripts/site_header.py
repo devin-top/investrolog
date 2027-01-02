@@ -3,20 +3,27 @@
 
 ASSET_VERSIONS = {
     "/css/fonts.css": 1,
-    "/css/home.css": 11,
-    "/css/matrix.css": 16,
+    "/css/about-portrait.css": 3,
+    "/css/btn-primary.css": 1,
+    "/css/home.css": 16,
+    "/js/ascii-portrait.js": 2,
+    "/js/home-demo.js": 1,
+    "/css/matrix.css": 22,
     "/css/ng-moex.css": 20,
-    "/css/styles.css": 34,
+    "/css/styles.css": 40,
+    "/css/radar.css": 10,
     "/css/terminal-options.css": 15,
-    "/css/terminal-showcase.css": 14,
-    "/js/main.js": 30,
-    "/js/matrix.js": 7,
-    "/js/mcp-demo.js": 3,
-    "/js/nav.js": 2,
+    "/css/terminal-showcase.css": 17,
+    "/js/main.js": 40,
+    "/js/matrix.js": 17,
+    "/js/mcp-demo.js": 4,
+    "/js/nav.js": 11,
+    "/js/radar-calendar.js": 1,
+    "/js/radar.js": 9,
     "/js/ng-moex-card.js": 5,
     "/js/ng-moex.js": 26,
     "/js/terminal-options.js": 21,
-    "/js/terminal.js": 27,
+    "/js/terminal.js": 30,
 }
 
 NAV_SCRIPT_TAG = f'<script defer src="/js/nav.js?v={ASSET_VERSIONS["/js/nav.js"]}"></script>'
@@ -72,6 +79,9 @@ LABELS = {
         "nav_label": "Разделы",
         "lang_label": "Язык сайта",
         "markets": "Рынки",
+        "radar": "Радар",
+        "matrix": "Общая матрица",
+        "history": "История по инструментам",
         "journal": "Журнал",
         "methodology": "Методика",
         "about": "О проекте",
@@ -81,9 +91,9 @@ LABELS = {
         "home": "/",
         "base": "",
         "items": (
-            ("NG", "Натуральный газ", "Henry Hub · COT, опционы, уровни", "/markets/ng/"),
+            ("NG", "Натуральный газ", "NYMEX · COT, опционы, уровни", "/markets/ng/"),
             ("CL", "Нефть WTI", "NYMEX · позиционирование и сентимент", "/markets/cl/"),
-            ("GC", "Золото", "COMEX · 5 слоёв согласия", "/markets/gc/"),
+            ("GC", "Золото", "COMEX · слои согласия", "/markets/gc/"),
             ("SI", "Серебро", "COMEX · волатильность и поток", "/markets/si/"),
             ("CC", "Какао", "ICE · история сигналов", "/markets/cc/"),
             ("KC", "Кофе", "ICE · история сигналов", "/markets/kc/"),
@@ -94,6 +104,9 @@ LABELS = {
         "nav_label": "Sections",
         "lang_label": "Site language",
         "markets": "Markets",
+        "radar": "Radar",
+        "matrix": "Consensus matrix",
+        "history": "History by instrument",
         "journal": "Journal",
         "methodology": "Methodology",
         "about": "About",
@@ -103,14 +116,14 @@ LABELS = {
         "home": "/en/",
         "base": "/en",
         "items": (
-            ("NG", "Natural Gas", "Henry Hub · COT, options, levels", "/en/markets/ng/"),
+            ("NG", "Natural Gas", "NYMEX · COT, options, levels", "/en/markets/ng/"),
             ("CL", "WTI Crude Oil", "NYMEX · positioning & sentiment", "/en/markets/cl/"),
-            ("GC", "Gold", "COMEX · 5 consensus layers", "/en/markets/gc/"),
+            ("GC", "Gold", "COMEX · consensus layers", "/en/markets/gc/"),
             ("SI", "Silver", "COMEX · volatility & flow", "/en/markets/si/"),
             ("CC", "Cocoa", "ICE · signal history", "/en/markets/cc/"),
             ("KC", "Coffee", "ICE · signal history", "/en/markets/kc/"),
         ),
-        "moex": ("MOEX", "NG ↔ MOEX Calculator", "CME vs MOEX basis spread", "/ng-moex/"),
+        "moex": ("MOEX", "NG ↔ MOEX Calculator (RU)", "CME vs MOEX basis spread", "/ng-moex/"),
     },
 }
 
@@ -122,15 +135,8 @@ def render_header(
     en_href="/en/",
     current_path="",
     home_intro=False,
-    show_music=False,
-    theme_mode="nav",
 ):
-    """Render the unified fixed top bar HTML.
-
-    theme_mode:
-      - 'main': uses onclick="toggleTheme()" (main.js)
-      - 'nav': uses data-sb-theme (nav.js standalone crossfade)
-    """
+    """Render the unified fixed top bar HTML."""
     t = LABELS[lang]
     base = t["base"]
 
@@ -148,16 +154,21 @@ def render_header(
             '</a>'
         )
 
-    dd_rows = []
+    dd_rows = [
+        f'<a class="sb-dd-item" href="{base}/#matrix-table" role="menuitem">'
+        f'<span class="sb-dd-title">{t["matrix"]}</span></a>',
+        '<div class="sb-dd-sep" role="separator"></div>',
+        f'<div class="sb-history">{t["history"]}</div>',
+        '<div class="sb-symbols" role="group">',
+    ]
     for sym, title, desc, href in t["items"]:
         cur = " is-cur" if current_path and current_path.rstrip("/") == href.rstrip("/") else ""
         dd_rows.append(
-            f'<a class="sb-dd-item{cur}" href="{href}" role="menuitem">'
-            f'<span class="sb-dd-left">'
+            f'<a class="sb-dd-item{cur}" href="{href}" role="menuitem" title="{desc}">'
             f'<span class="sb-dd-title"><span class="sb-dd-sym">{sym}</span> {title}</span>'
-            f'<span class="sb-dd-desc">{desc}</span>'
-            f'</span></a>'
+            f'</a>'
         )
+    dd_rows.append('</div>')
     msym, mtitle, mdesc, mhref = t["moex"]
     mcur = " is-cur" if current_path and current_path.rstrip("/") == mhref.rstrip("/") else ""
     dd_rows.append('<div class="sb-dd-sep" role="separator"></div>')
@@ -170,6 +181,7 @@ def render_header(
     )
 
     m_act = " is-active" if active == "markets" else ""
+    radar_act = " is-active" if active == "radar" else ""
     tr_act = " is-active" if active == "track" else ""
     me_act = " is-active" if active == "methodology" else ""
     ab_act = " is-active" if active == "about" else ""
@@ -177,26 +189,18 @@ def render_header(
 
     if lang == "ru":
         ru_link = f'<a aria-current="page" class="language-link active" data-language-link href="{ru_href}" hreflang="ru" lang="ru">RU</a>'
-        en_link = f'<a class="language-link" data-language-link href="{en_href}" hreflang="en" lang="en">EN</a>'
+        hint = ' aria-label="English home page" title="English home page"' if en_href == "/en/" and ru_href != "/" else ""
+        en_link = f'<a class="language-link" data-language-link href="{en_href}" hreflang="en" lang="en"{hint}>EN</a>'
     else:
         ru_link = f'<a class="language-link" data-language-link href="{ru_href}" hreflang="ru" lang="ru">RU</a>'
         en_link = f'<a aria-current="page" class="language-link active" data-language-link href="{en_href}" hreflang="en" lang="en">EN</a>'
 
-    if theme_mode == "main":
-        theme_btn = f'<button aria-label="{t["theme_label"]}" class="sb-icon-btn theme-toggle" onclick="toggleTheme()" title="{t["theme_label"]}" type="button">{SUN_SVG}{MOON_SVG}</button>'
-    else:
-        theme_btn = f'<button aria-label="{t["theme_label"]}" class="sb-icon-btn" data-sb-theme title="{t["theme_label"]}" type="button">{SUN_SVG}{MOON_SVG}</button>'
-
-    music_btn = ""
-    if show_music:
-        music_btn = (
-            f'\n<button aria-label="{t["music_label"]}" aria-pressed="false" '
-            f'class="sb-icon-btn sb-music-btn music-toggle" onclick="toggleMusic()" '
-            f'title="{t["music_label"]}" type="button">{MUSIC_PLAY_SVG}{MUSIC_PAUSE_SVG}</button>'
-            '\n<audio id="backgroundMusic" loop="" preload="none">'
-            '\n<source src="/song.mp3" type="audio/mpeg"/>'
-            '\n</audio>'
-        )
+    theme_btn = f'<button aria-label="{t["theme_label"]}" class="sb-icon-btn theme-toggle" data-sb-theme title="{t["theme_label"]}" type="button">{SUN_SVG}{MOON_SVG}</button>'
+    music_btn = (
+        f'<button aria-label="{t["music_label"]}" aria-pressed="false" '
+        f'class="sb-icon-btn sb-music-btn music-toggle" '
+        f'title="{t["music_label"]}" type="button">{MUSIC_PLAY_SVG}{MUSIC_PAUSE_SVG}</button>'
+    )
 
     return "\n".join((
         f'<header class="site-bar" data-active="{active}">',
@@ -209,6 +213,7 @@ def render_header(
         *dd_rows,
         '</div>',
         '</div>',
+        f'<a class="sb-tab{radar_act}" href="{base}/radar/">{t["radar"]}</a>',
         f'<a class="sb-tab{tr_act}" href="{base}/track/">{t["journal"]}</a>',
         f'<a class="sb-tab{me_act}" href="{base}/methodology/">{t["methodology"]}</a>',
         f'<a class="sb-tab{ab_act}" href="{base}/about/">{t["about"]}</a>',
@@ -219,7 +224,9 @@ def render_header(
         ru_link,
         en_link,
         '</nav>',
-        theme_btn + music_btn,
+        theme_btn,
+        music_btn,
+        '<audio id="backgroundMusic" loop preload="none" data-src="/song.mp3"></audio>',
         "</div>",
         "</div>",
         "</header>",
@@ -233,14 +240,12 @@ FOOTER_LABELS = {
             ("Матрица", "/"),
             ("Журнал", "/track/"),
             ("Методика", "/methodology/"),
-            ("NG ↔ MOEX", "/ng-moex/"),
             ("Терминал", "/terminal/"),
-            ("О проекте", "/about/"),
         ),
         "legal": (
-            ("Telegram", "https://t.me/investrolog", True),
-            ("Оферта", "/offer/", False),
-            ("Приватность", "/privacy/", False),
+            ("О проекте", "/about/"),
+            ("Оферта", "/offer/"),
+            ("Приватность", "/privacy/"),
         ),
         "tagline": "Трейдинг, словно симфония чисел.",
     },
@@ -250,14 +255,12 @@ FOOTER_LABELS = {
             ("Matrix", "/en/"),
             ("Journal", "/en/track/"),
             ("Methodology", "/en/methodology/"),
-            ("NG ↔ MOEX", "/ng-moex/"),
             ("Terminal", "/en/terminal/"),
-            ("About", "/en/about/"),
         ),
         "legal": (
-            ("Telegram", "https://t.me/investrolog", True),
-            ("Terms", "/en/offer/", False),
-            ("Privacy", "/en/privacy/", False),
+            ("About", "/en/about/"),
+            ("Terms", "/en/offer/"),
+            ("Privacy", "/en/privacy/"),
         ),
         "tagline": "Trading, like a symphony of numbers.",
     },
@@ -267,18 +270,15 @@ FOOTER_LABELS = {
 def render_footer(lang="ru"):
     """Render the unified site footer HTML."""
     f = FOOTER_LABELS[lang]
-    nav_links = "".join(f'<a href="{href}">{label}</a>' for label, href in f["links"])
-    legal_links = "".join(
-        f'<a href="{href}" rel="noopener" target="_blank">{label} ↗</a>'
-        if ext
-        else f'<a href="{href}">{label}</a>'
-        for label, href, ext in f["legal"]
-    )
+
+    def links(group):
+        return "".join(f'<a href="{href}">{label}</a>' for label, href in f[group])
+
     return "\n".join((
         "<footer>",
         f'<nav aria-label="{f["nav_label"]}" class="ft-top">',
-        f'<div class="ft-links">{nav_links}</div>',
-        f'<div class="ft-legal">{legal_links}</div>',
+        f'<div class="ft-links">{links("links")}</div>',
+        f'<div class="ft-legal">{links("legal")}</div>',
         "</nav>",
         '<div class="ft-meta">',
         "<span>© 2026 InvestroLog × DataMatrix</span>",

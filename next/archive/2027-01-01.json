@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "date": "2027-01-01",
-  "captured_at": "2027-01-01T17:41:31Z",
+  "captured_at": "2027-01-01T21:45:38Z",
   "layers": {
     "cot": {
       "votes": true,
@@ -9,7 +9,7 @@
     },
     "options": {
       "votes": true,
-      "report_date": null
+      "report_date": "2026-12-31"
     },
     "sentiment": {
       "votes": true,
@@ -29,11 +29,11 @@
     },
     "vol": {
       "votes": false,
-      "report_date": null
+      "report_date": "2026-12-31"
     }
   },
   "regime": {
-    "report_date": "2026-12-31",
+    "report_date": "2027-01-01",
     "regime": "neutral",
     "curve": "contango",
     "vix_percentile": 49
@@ -45,12 +45,15 @@
           "signal": 1,
           "metric": "p2"
         },
-        "options": null,
+        "options": {
+          "signal": 1,
+          "metric": "RR p99"
+        },
         "sentiment": {
           "signal": 0,
           "metric": {
-            "ru": "быки 60%",
-            "en": "bulls 60%"
+            "ru": "медведи 80%",
+            "en": "bears 80%"
           }
         },
         "flow": {
@@ -68,14 +71,17 @@
             "en": "INST p12"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 2,
+          "metric": "IV p89"
+        }
       },
       "consensus": {
-        "bull": 1,
+        "bull": 2,
         "bear": 1,
-        "lead": 1,
-        "total": 4,
-        "dir": "flat",
+        "lead": 2,
+        "total": 5,
+        "dir": "bull",
         "aligned": false
       }
     },
@@ -85,17 +91,20 @@
           "signal": 1,
           "metric": "p4"
         },
-        "options": null,
+        "options": {
+          "signal": 0,
+          "metric": "RR p61"
+        },
         "sentiment": {
-          "signal": 1,
+          "signal": 0,
           "metric": {
-            "ru": "быки 69%",
-            "en": "bulls 69%"
+            "ru": "медведи 89%",
+            "en": "bears 89%"
           }
         },
         "flow": {
-          "signal": 1,
-          "metric": "×7.0"
+          "signal": 0,
+          "metric": "×3.6"
         },
         "levels": {
           "signal": 1,
@@ -108,15 +117,18 @@
             "en": "INST p67"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 0,
+          "metric": "IV p31"
+        }
       },
       "consensus": {
-        "bull": 4,
+        "bull": 2,
         "bear": 0,
-        "lead": 4,
-        "total": 4,
+        "lead": 2,
+        "total": 5,
         "dir": "bull",
-        "aligned": true
+        "aligned": false
       }
     },
     "GC": {
@@ -125,17 +137,16 @@
           "signal": 0,
           "metric": "p48"
         },
-        "options": null,
-        "sentiment": {
+        "options": {
           "signal": 0,
-          "metric": {
-            "ru": "медведи 67%",
-            "en": "bears 67%"
-          }
+          "metric": "RR p54"
+        },
+        "sentiment": {
+          "signal": 0
         },
         "flow": {
-          "signal": 1,
-          "metric": "×11.3"
+          "signal": 0,
+          "metric": "×7.1"
         },
         "levels": {
           "signal": 0,
@@ -151,14 +162,17 @@
             "en": "INST p80"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 2,
+          "metric": "IV p91"
+        }
       },
       "consensus": {
-        "bull": 1,
+        "bull": 0,
         "bear": 0,
-        "lead": 1,
-        "total": 4,
-        "dir": "bull",
+        "lead": 0,
+        "total": 5,
+        "dir": "flat",
         "aligned": false
       }
     },
@@ -168,7 +182,10 @@
           "signal": 1,
           "metric": "p10"
         },
-        "options": null,
+        "options": {
+          "signal": 0,
+          "metric": "RR p68"
+        },
         "sentiment": {
           "signal": 0
         },
@@ -187,13 +204,16 @@
             "en": "INST p3"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 2,
+          "metric": "IV p84"
+        }
       },
       "consensus": {
         "bull": 2,
         "bear": 0,
         "lead": 2,
-        "total": 4,
+        "total": 5,
         "dir": "bull",
         "aligned": false
       }
@@ -204,7 +224,10 @@
           "signal": 0,
           "metric": "p24"
         },
-        "options": null,
+        "options": {
+          "signal": 0,
+          "metric": "RR p35"
+        },
         "sentiment": {
           "signal": 0
         },
@@ -223,13 +246,16 @@
             "en": "INST p68"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 0,
+          "metric": "IV p9"
+        }
       },
       "consensus": {
         "bull": 0,
         "bear": 1,
         "lead": 1,
-        "total": 4,
+        "total": 5,
         "dir": "bear",
         "aligned": false
       }
@@ -240,7 +266,10 @@
           "signal": 1,
           "metric": "p15"
         },
-        "options": null,
+        "options": {
+          "signal": -1,
+          "metric": "RR p17"
+        },
         "sentiment": {
           "signal": 0
         },
@@ -262,14 +291,17 @@
             "en": "INST p63"
           }
         },
-        "vol": null
+        "vol": {
+          "level": 0,
+          "metric": "IV p1"
+        }
       },
       "consensus": {
         "bull": 1,
-        "bear": 1,
-        "lead": 1,
-        "total": 4,
-        "dir": "flat",
+        "bear": 2,
+        "lead": 2,
+        "total": 5,
+        "dir": "bear",
         "aligned": false
       }
     }

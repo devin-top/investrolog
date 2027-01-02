@@ -55,7 +55,7 @@ function triggerCodeAnimation(fromClick) {
     isAnimating = true;
     if (fromClick) initAudio();
 
-    const code = 'signals = parse(report)';
+    const code = window.matchMedia('(max-width: 1024px)').matches ? 'signals()' : 'signals = parse(report)';
 
     brandMark.classList.add('hidden');
     codeText.textContent = '';
@@ -92,7 +92,7 @@ function triggerCodeAnimation(fromClick) {
 ════════════════════════════════════════ */
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const mobileAnimationQuery = window.matchMedia('(max-width: 768px), (pointer: coarse)');
-function motionAllowed() { return !document.hidden; }
+function motionAllowed() { return !document.hidden && !document.documentElement.classList.contains('music-host'); }
 function getMotionScale() { return reducedMotionQuery.matches ? 0.45 : 1; }
 function usesMobileAnimations() { return mobileAnimationQuery.matches; }
 function onMediaQueryChange(query, callback) {
@@ -806,7 +806,6 @@ function animateNG(canvas) {
 /* ════════════════════════════════════════
    THEME
 ════════════════════════════════════════ */
-const THEME_KEY = 'ms-theme';
 const PAGE_LANGUAGE = document.documentElement.lang === 'en' ? 'en' : 'ru';
 const ORDER_TEXT = {
     ru: {
@@ -825,53 +824,6 @@ const ORDER_TEXT = {
     }
 };
 
-function setTheme(isDark) {
-  const html = document.documentElement;
-  const sunIcon = document.querySelector('.sun-icon');
-  const moonIcon = document.querySelector('.moon-icon');
-  const themeColor = document.querySelector('meta[name="theme-color"]');
-  if (isDark) {
-    html.setAttribute('data-theme', 'dark');
-    if (themeColor) themeColor.setAttribute('content', '#080808');
-    if (sunIcon) sunIcon.style.display = 'block';
-    if (moonIcon) moonIcon.style.display = 'none';
-  } else {
-    html.removeAttribute('data-theme');
-    if (themeColor) themeColor.setAttribute('content', '#f2f0eb');
-    if (sunIcon) sunIcon.style.display = 'none';
-    if (moonIcon) moonIcon.style.display = 'block';
-  }
-  signalAccentRgb = null;
-  applyAccent();
-}
-
-function runThemeFade(apply) {
-  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (typeof document.startViewTransition !== 'function' || reduceMotion) {
-    apply();
-    return;
-  }
-  const root = document.documentElement;
-  root.classList.add('is-theme-switching');
-  let transition;
-  try {
-    transition = document.startViewTransition(apply);
-  } catch (error) {
-    root.classList.remove('is-theme-switching');
-    apply();
-    return;
-  }
-  const skip = () => {
-    try {
-      if (typeof transition.skipTransition === 'function') transition.skipTransition();
-    } catch (error) {}
-  };
-  transition.ready.catch(skip);
-  transition.finished
-    .finally(() => root.classList.remove('is-theme-switching'))
-    .catch(skip);
-}
-
 function nudgeElement(element) {
   if (!element || reducedMotionQuery.matches) return;
   element.classList.remove('is-nudge');
@@ -885,56 +837,57 @@ function nudgeElement(element) {
   element.addEventListener('animationend', finish);
 }
 
-function applyTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
-  if (saved === 'dark' || saved === 'light') {
-    setTheme(saved === 'dark');
-    return;
-  }
-  setTheme(true);
-}
-
-function toggleTheme() {
-  const willBeDark = document.documentElement.getAttribute('data-theme') !== 'dark';
-  runThemeFade(() => {
-    setTheme(willBeDark);
-    try { localStorage.setItem(THEME_KEY, willBeDark ? 'dark' : 'light'); } catch (e) {}
-  });
-}
-
 const dialEl = document.querySelector('.ms-dial');
+let clockEvents = [];
+if (dialEl) {
+    const feeds = {};
+    let latestSnapshot;
+    document.addEventListener('matrixsnapshot', ({ detail }) => {
+        latestSnapshot = detail;
+        const calendar = detail.events || [];
+        if (!window.RadarCalendar) {
+            clockEvents = calendar;
+            return;
+        }
+        function updateCalendar() {
+            clockEvents = window.RadarCalendar.upcoming(calendar, feeds.gas, feeds.macro, feeds.fed)
+                .map(event => ({ title: event.title, at: new Date(event.at) }));
+        }
+        updateCalendar();
+        for (const name of ['gas', 'macro', 'fed']) {
+            fetch('/next/radar/' + name + '.json', { cache: 'no-cache' })
+                .then(response => response.ok ? response.json() : null)
+                .then(feed => {
+                    if (!feed || latestSnapshot !== detail) return;
+                    feeds[name] = feed;
+                    updateCalendar();
+                })
+                .catch(() => {}); // Keep the last known releases if a feed fails.
+        }
+    });
+}
 let dialTrigger = null;
 function accentTheme() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
   return {
     key: isDark ? 'ms-accent-dark' : 'ms-accent-light',
-    defaultAccent: isDark ? 'amber' : 'cyan',
-    isDark
+    defaultAccent: isDark ? 'amber' : 'cyan'
   };
 }
-function setAccent(accent) {
+function syncDialAccent() {
   const theme = accentTheme();
-  document.documentElement.setAttribute('data-accent', accent);
+  const accent = document.documentElement.getAttribute('data-accent') || theme.defaultAccent;
   signalAccentRgb = null;
   if (dialTrigger) {
     dialTrigger.setAttribute('aria-pressed', String(accent !== theme.defaultAccent));
   }
 }
-function applyAccent() {
-  let saved = null;
-  const theme = accentTheme();
-  try {
-    saved = localStorage.getItem(theme.key);
-    if (theme.isDark && !saved) saved = localStorage.getItem('ms-accent');
-  } catch (e) {}
-  setAccent(saved === 'cyan' || saved === 'amber' ? saved : theme.defaultAccent);
-}
 function toggleAccent() {
   const theme = accentTheme();
   const current = document.documentElement.getAttribute('data-accent') || theme.defaultAccent;
   const next = current === 'cyan' ? 'amber' : 'cyan';
-  setAccent(next);
+  document.documentElement.setAttribute('data-accent', next);
+  syncDialAccent();
   try { localStorage.setItem(theme.key, next); } catch (e) {}
   if (dialTrigger) {
     dialTrigger.classList.remove('is-pulsing');
@@ -951,36 +904,13 @@ if (dialEl) {
   dialTrigger.addEventListener('animationend', () => dialTrigger.classList.remove('is-pulsing'));
   dialEl.appendChild(dialTrigger);
 }
-applyAccent();
-
-/* ════════════════════════════════════════
-   MUSIC
-════════════════════════════════════════ */
-function toggleMusic() {
-    const music = document.getElementById('backgroundMusic');
-    const playIcon = document.querySelector('.play-icon');
-    const pauseIcon = document.querySelector('.pause-icon');
-    const btn = document.querySelector('.music-toggle');
-    const setPlayingUI = (playing) => {
-        playIcon.style.display = playing ? 'none' : 'block';
-        pauseIcon.style.display = playing ? 'block' : 'none';
-        if (btn) btn.setAttribute('aria-pressed', String(playing));
-    };
-    music.volume = 0.3;
-    if (music.paused) {
-        music.play().then(() => setPlayingUI(true)).catch(() => setPlayingUI(false));
-    } else {
-        music.pause();
-        setPlayingUI(false);
-    }
-}
+document.addEventListener('themechange', syncDialAccent);
+syncDialAccent();
 
 /* ════════════════════════════════════════
    INIT
 ════════════════════════════════════════ */
 window.addEventListener('DOMContentLoaded', () => {
-    applyTheme();
-
     document.querySelectorAll('[data-language-link]').forEach(link => {
         link.addEventListener('click', () => {
             if (window.location.hash) link.hash = window.location.hash;
@@ -1013,6 +943,11 @@ window.addEventListener('DOMContentLoaded', () => {
                 const top = a.dataset.blockS === 'end'
                     ? rect.bottom - window.innerHeight + parseFloat(cs.scrollMarginBottom)
                     : rect.top - parseFloat(cs.scrollMarginTop);
+                // Language links carry the current fragment to the translated homepage.
+                if (part.id === 'matrix-table' && location.hash !== '#matrix-table') {
+                    history.replaceState(history.state, '', '#matrix-table');
+                    window.dispatchEvent(new Event('addresschange'));
+                }
                 window.scrollTo({ top: window.scrollY + top - shift, behavior });
             } else {
                 t.scrollIntoView({ behavior, block: 'start' });
@@ -1403,6 +1338,66 @@ function initSessionsClock() {
         };
     }
 
+    const pins = document.createElement('div');
+    const release = document.createElement('div');
+    release.className = 'ms-release';
+    release.hidden = true;
+    release.setAttribute('role', 'status');
+    dialEl.append(pins);
+    dialEl.after(release);
+    let pinsKey = '';
+    let selectedEvent = '';
+
+    function showRelease(pin) {
+        selectedEvent = pin?.dataset.event || '';
+        for (const item of pins.children) item.setAttribute('aria-expanded', String(item === pin));
+        release.hidden = !pin;
+        release.textContent = pin?.getAttribute('aria-label') || '';
+    }
+
+    widget.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && selectedEvent) showRelease(null);
+    });
+    document.addEventListener('pointerdown', event => {
+        if (selectedEvent && !widget.contains(event.target)) showRelease(null);
+    });
+
+    function updatePins(now, zone) {
+        const events = clockEvents.filter(e => e.at > now && e.at - now <= 86400000);
+        const key = JSON.stringify([zone.id, events]);
+        if (key === pinsKey) return;
+        pinsKey = key;
+        const groups = [];
+        for (const event of events) {
+            const { hour, minute } = getZonedParts(zone.iana, event.at);
+            const [x, y] = pt(BEZEL_RIM, ang24(hour + minute / 60));
+            // Nearby releases share a single touch target, including across midnight.
+            let group = groups.find(g => Math.hypot(g.x - x, g.y - y) < 60);
+            if (!group) {
+                group = { x, y, labels: [], id: event.at.toISOString() };
+                groups.push(group);
+            }
+            const time = event.at.toLocaleString(PAGE_LANGUAGE, {
+                day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit',
+                hourCycle: 'h23', timeZone: zone.iana
+            });
+            const label = `${event.title} · ${time} ${zone.short}`;
+            if (!group.labels.includes(label)) group.labels.push(label);
+        }
+        pins.replaceChildren(...groups.map(({ x, y, labels, id }) => {
+            const pin = document.createElement('button');
+            pin.type = 'button';
+            pin.className = 'ms-pin';
+            pin.dataset.event = id;
+            pin.style.left = `${x / 4}%`;
+            pin.style.top = `${y / 4}%`;
+            pin.setAttribute('aria-label', labels.join('\n'));
+            pin.addEventListener('click', () => showRelease(selectedEvent === id ? null : pin));
+            return pin;
+        }));
+        showRelease([...pins.children].find(pin => pin.dataset.event === selectedEvent));
+    }
+
     function updateHands(zoneFrac, zoneM, zoneS) {
         // "NOW" marker on the outer rim (selected-zone local time, inward-pointing triangle)
         const nowA = ang24(zoneFrac);
@@ -1482,6 +1477,7 @@ function initSessionsClock() {
             buildSessions(tok, isDark, ranges);
         }
         updateHands(zoneFrac, zoneM, zoneS);
+        updatePins(now, zone);
 
         // ── Update HTML header / footer
         document.getElementById('msTimeDigits').textContent = `${fmtH(zoneH)}:${String(zoneM).padStart(2, '0')}`;
@@ -1567,7 +1563,8 @@ function initSessionsClock() {
 
     // Initial render + 1Hz tick (no 60Hz rAF polling)
     render();
-    setInterval(render, 1000);
+    const clockTimer = setInterval(render, 1000);
+    window.addEventListener('musicviewhide', () => clearInterval(clockTimer), { once: true });
 }
 
 /* Alerts / Clouds — volume tape with rare flare-ups and alert chips */
@@ -1764,8 +1761,8 @@ function closeOrderModal() {
    has the project card of that post, the card is shown in a window instead.
 ════════════════════════════════════════ */
 const MODULE_TEXT = {
-    ru: { kicker: layer => `Модуль Терминала · слой ${layer}`, terminal: 'Открыть Терминал', post: 'Публикация в Telegram ↗', close: 'Закрыть' },
-    en: { kicker: layer => `Terminal module · ${layer} layer`, terminal: 'Open the Terminal', post: 'Telegram post ↗', close: 'Close' }
+    ru: { kicker: layer => `Модуль Терминала · слой ${layer}`, terminal: 'Открыть Терминал', post: 'Публикация в Telegram', close: 'Закрыть' },
+    en: { kicker: layer => `Terminal module · ${layer} layer`, terminal: 'Open the Terminal', post: 'Telegram post', close: 'Close' }
 };
 const MODULE_TERMINAL_URL = PAGE_LANGUAGE === 'en' ? '/en/terminal/' : '/terminal/';
 let moduleLastFocus = null;
@@ -1820,7 +1817,7 @@ function openModuleModal(card, layerLabel, trigger) {
     title.id = 'moduleTitle';
     const links = document.createElement('div');
     links.className = 'module-links';
-    [[MODULE_TERMINAL_URL, copy.terminal, 'btn btn-primary'], [card.href, copy.post, 'btn']].forEach(([href, label, cls]) => {
+    [[MODULE_TERMINAL_URL, copy.terminal, 'btn btn-primary'], [card.href, card.dataset.action || copy.post, 'btn external-link']].forEach(([href, label, cls]) => {
         const a = document.createElement('a');
         a.className = cls;
         a.href = href;
@@ -1854,7 +1851,8 @@ function initModuleModal() {
         if (!link) return;
         // A click that asks for a new tab or window keeps opening the post
         if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-        const card = [...document.querySelectorAll('a.project-card')].find(c => c.href === link.href);
+        const cards = document.getElementById('moduleCards')?.content || document;
+        const card = [...cards.querySelectorAll('a.project-card')].find(c => c.href === link.href);
         if (!card) return; // no card on this page: the link opens the post as before
         e.preventDefault();
         openModuleModal(card, link.dataset.module, link);
@@ -1952,44 +1950,6 @@ function initMagneticCta() {
     });
 }
 
-/* ════════════════════════════════════════
-   SCROLL TO TOP
-════════════════════════════════════════ */
-function initToTop() {
-    const btn = document.getElementById('toTop');
-    const from = document.getElementById('access');
-    const to = document.getElementById('projects');
-    let ticking = false;
-    const update = () => {
-        ticking = false;
-        let p;
-        if (from && to) {
-            // Opacity ramps from 0 when #access enters the viewport to 1 when #projects reaches its top
-            const start = from.getBoundingClientRect().top - window.innerHeight;
-            const end = to.getBoundingClientRect().top;
-            p = end > start ? Math.min(1, Math.max(0, -start / (end - start))) : 0;
-        } else {
-            // Pages without these sections: from 0 at 50% scroll to 1 at 90%
-            const max = document.documentElement.scrollHeight - window.innerHeight;
-            p = max > 0 ? Math.min(1, Math.max(0, (window.scrollY / max - 0.5) / 0.4)) : 0;
-        }
-        btn.style.opacity = p;
-        btn.style.transform = `translateY(${(1 - p) * 8}px)`;
-        btn.classList.toggle('visible', p > 0);
-    };
-    const requestUpdate = () => {
-        if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    };
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    // Content above the sections can change height without a scroll (matrix filter, loaded data)
-    if ('ResizeObserver' in window) new ResizeObserver(requestUpdate).observe(document.body);
-    btn.addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? 'auto' : 'smooth' });
-    });
-    update();
-}
-
 /* COT strip: percentile text from data-p, extremes (≤10 / ≥90) highlighted */
 function initCotStrip() {
     document.querySelectorAll('.ms-cot-val[data-p]').forEach(el => {
@@ -2002,8 +1962,7 @@ function initCotStrip() {
 
 window.addEventListener('DOMContentLoaded', () => {
     initCotStrip();
-    initToTop();
-    initOrderModal();
+    if (document.getElementById('orderOverlay')) initOrderModal();
     initMagneticCta();
     initModuleModal();
     new ParticlesSystem();
