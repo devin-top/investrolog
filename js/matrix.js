@@ -71,6 +71,7 @@
             regimeTitle: 'Режим волатильности',
             deltaTitle: date => `Изменения с ${date}`,
             visit: 'С моего визита',
+            visitTitle: date => `Последний визит — ${date}. Сравнение с последним просмотром каждого рынка`,
             deltaCells: n => `${n} ${['клетка', 'клетки', 'клеток'][n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2]}`,
             deltaNone: 'Сигналы без изменений',
             deltaPartial: 'Сопоставимые сигналы без изменений',
@@ -146,6 +147,7 @@
             regimeTitle: 'Volatility regime',
             deltaTitle: date => `Changes since ${date}`,
             visit: 'Since my visit',
+            visitTitle: date => `Last visit — ${date}. Compared with the last view of each market`,
             deltaCells: n => `${n} ${n === 1 ? 'cell' : 'cells'}`,
             deltaNone: 'Signals unchanged',
             deltaPartial: 'Comparable signals unchanged',
@@ -473,7 +475,7 @@
         for (const row of dataRows()) seen.observe(row);
         if (!Number.isSafeInteger(previous?.at) || previous.at <= 0 || previous.at > Date.now() || !previous.states) return;
         const date = T.eventTime(stampFormat.format(previous.at));
-        changes.replaceChildren(el('span', { text: T.deltaTitle(date) }));
+        changes.replaceChildren(el('span', { text: T.visitTitle(date) }));
         let count = 0, comparable = 0;
         for (const button of grid.querySelectorAll('.cmx-cell')) {
             const market = button.parentElement.dataset.market;
