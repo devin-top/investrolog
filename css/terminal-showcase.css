@@ -949,18 +949,24 @@
 .tms-pv-canvas {
     display: grid;
     grid-template-columns: 1.18fr 0.82fr;
-    gap: 16px;
+    gap: 14px 16px;
     padding: 22px 22px 18px;
     background: radial-gradient(560px 240px at 14% 0%, color-mix(in srgb, var(--signal-accent) 10%, transparent), transparent 65%);
 }
-.tms-pv-col {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    min-width: 0;
+@media (min-width: 769px) {
+    .tms-pv-canvas {
+        grid-template-rows: auto auto;
+        grid-auto-flow: column;
+    }
+}
+@media (min-width: 769px) and (max-width: 960px) {
+    .tms-pv-canvas { grid-template-columns: 1fr 1fr; }
 }
 .tms-pv-pane {
     position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--card-bg);
@@ -1108,6 +1114,10 @@ html:not([data-theme="dark"]) .tms-pv-oi .is-down { color: #ac3125; }
     .tms-pv-kv { padding-inline: 5px; }
 }
 .tms-pv-mcp {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
     font-family: var(--font-mono);
     font-size: 11px;
     line-height: 1.55;
@@ -1120,13 +1130,14 @@ html:not([data-theme="dark"]) .tms-pv-oi .is-down { color: #ac3125; }
 }
 .tms-pv-tg {
     display: grid;
+    flex: 1;
     gap: 6px;
 }
 .tms-pv-tg-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    column-gap: 8px;
     padding: 7px 9px;
     border-radius: 7px;
     background: var(--bg-primary);
@@ -1145,13 +1156,22 @@ html:not([data-theme="dark"]) .tms-pv-oi .is-down { color: #ac3125; }
     font-size: 11px;
     color: var(--text-secondary);
 }
+.tms-pv-scenario {
+    background: color-mix(in srgb, var(--signal-accent) 6%, var(--bg-primary));
+    border-color: color-mix(in srgb, var(--signal-accent) 30%, var(--border));
+}
+.tms-pv-scenario b { color: var(--signal-accent); }
+.tms-pv-tg-row b + span { grid-column: 1 / -1; }
+.tms-pv-scenario b + span { color: var(--text-primary); }
 .tms-pv-time {
+    grid-area: 1 / 2;
     font-family: var(--font-mono);
     font-size: 10px;
     color: var(--text-secondary);
     white-space: nowrap;
 }
 .tms-pv-comm {
+    flex: 1;
     padding: 8px 10px;
     border-radius: 7px;
     background: var(--bg-primary);

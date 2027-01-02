@@ -17,7 +17,7 @@
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=44" rel="stylesheet"/>
 <link href="/css/matrix.css?v=24" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=20" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=21" rel="stylesheet"/>
 <script defer src="/js/nav.js?v=15"></script>
 </head>
 <body>
@@ -250,7 +250,6 @@
 </div>
 
 <div class="tms-pv-canvas">
-<div class="tms-pv-col">
 <article class="tms-pv-pane is-active" data-pv-pin="1" data-pv-plans="site,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Pin 1: Historical options database">1</button>
 <div class="tms-pv-head">
@@ -282,12 +281,10 @@
 </div>
 <div class="tms-pv-mcp">
 <div><span class="is-acc">→</span> get_market_brief(symbol="NG", layers=["cot","options","eia"])</div>
-<div><span class="is-up">✓</span> COT 82 pctl · Call wall 3.60 · EIA scenario −120 Bcf</div>
+<div><span class="is-up">✓</span> COT 2 pctl · Call wall 3.50 · EIA scenario −120 Bcf</div>
 </div>
 </article>
-</div>
 
-<div class="tms-pv-col">
 <article class="tms-pv-pane" data-pv-pin="3" data-pv-plans="tg,bundle">
 <button class="tms-pv-pin" type="button" aria-label="Pin 3: DiTrade Terminal">3</button>
 <div class="tms-pv-head">
@@ -295,9 +292,10 @@
 <span class="tms-pv-status" data-pv-status>Included</span>
 </div>
 <div class="tms-pv-tg">
-<div class="tms-pv-tg-row"><div><b>Options Desk</b><span>NG: fresh γ-level map and OI skew</span></div><span class="tms-pv-time">09:15</span></div>
-<div class="tms-pv-tg-row"><div><b>AI Lyra · NG Weather</b><span>14-day US HDD forecast + EIA estimate</span></div><span class="tms-pv-time">10:02</span></div>
-<div class="tms-pv-tg-row"><div><b>Event Radar</b><span>EIA storage in 1h 12m · guide −118 Bcf</span></div><span class="tms-pv-time">16:18</span></div>
+<div class="tms-pv-tg-row"><b>Options Desk · NG</b><span>Put open interest peaks at the 2.50 strike</span><span class="tms-pv-time">09:15</span></div>
+<div class="tms-pv-tg-row"><b>AI Lyra · NG Weather</b><span>14-day forecast for US heating demand</span><span class="tms-pv-time">10:02</span></div>
+<div class="tms-pv-tg-row"><b>Event Radar · EIA</b><span>Gas draw: 79 Bcf vs. 120 Bcf in the scenario</span><span class="tms-pv-time">18:30</span></div>
+<div class="tms-pv-tg-row tms-pv-scenario"><b>NG Market Board</b><span>Gas rose 0.87% in the 30 minutes after the report. The bearish scenario didn’t play out.</span><span class="tms-pv-time">19:00</span></div>
 </div>
 </article>
 
@@ -312,7 +310,6 @@
 <span>Pre/post-release scenario reviews, working scripts and templates in ToolBox</span>
 </div>
 </article>
-</div>
 </div>
 
 <div class="tms-pv-inspector" aria-live="polite">
@@ -540,7 +537,7 @@
 </div>
 </footer>
 </div>
-<script src="/js/terminal.js?v=33"></script>
+<script src="/js/terminal.js?v=34"></script>
 <script defer src="/js/mcp-demo.js?v=4"></script>
 </body>
 </html>

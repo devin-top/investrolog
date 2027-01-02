@@ -755,10 +755,10 @@
                 desc: 'Connect Claude, Cursor, ChatGPT and 13 more AI clients directly to DataMatrix layers without manual copy-paste.'
             },
             3: {
-                title: 'DiTrade ◆ Terminal live workspace',
+                title: 'When to rethink your NG scenario',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Site + TG',
-                desc: 'Session briefings, AI Lyra US weather for NG, Options Desk, Market Desk and real-time Event Radar alerts.'
+                desc: 'See how the market reacted to the report alongside fund positioning (COT), options levels and volatility. One Telegram briefing saves you pulling the data together by hand.'
             },
             4: {
                 title: 'Private traders community & library',
@@ -780,10 +780,10 @@
                 desc: 'Подключайте Claude, Cursor, ChatGPT и ещё 13 клиентов напрямую к слоям DataMatrix — без ручного копирования отчётов.'
             },
             3: {
-                title: 'Оперативная среда DiTrade ◆ Terminal',
+                title: 'Когда пересмотреть сценарий по NG',
                 plans: ['tg', 'bundle'],
                 tag: 'Telegram · Сайт + TG',
-                desc: 'Разборы по сессиям, погодная аналитика AI Lyra для газа, Options Desk, Market Desk и алерты Event Radar по факту выхода.'
+                desc: 'Сопоставьте реакцию цены на отчёт с позициями фондов (COT), опционными уровнями и волатильностью. Всё в одной сводке Telegram — не нужно собирать данные вручную.'
             },
             4: {
                 title: 'Закрытое сообщество и база знаний',
