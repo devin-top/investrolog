@@ -725,6 +725,25 @@ def portrait(browser, origin, output):
     page.close()
 
 
+def plan_preview(page, lang):
+    preview = page.locator("#plan-preview")
+    expect(preview.locator(".tms-pv-sample")).to_have_text("Пример" if lang == "ru" else "Sample")
+    assert preview.locator(".tms-pv-shell").evaluate("e => e.scrollWidth <= e.clientWidth")
+    row = preview.locator(".tms-pv-oi tbody tr").nth(1)
+    for mode, value in (("first", "20626"), ("second", "24437"), ("compare", "+3811")):
+        preview.locator(f'[data-session="{mode}"]').click()
+        assert "".join(row.locator("td").last.inner_text().split()).replace(",", "") == value
+    price = preview.locator(".tms-pv-price")
+    for plan, amount in (("tg", "2000"), ("bundle", "2500"), ("site", "1000")):
+        preview.locator(f'[data-pv-plan="{plan}"]').click()
+        expect(price).to_have_attribute("href", "#plan-" + plan)
+        assert amount in "".join(price.inner_text().split())
+    price.click()
+    expect(page.locator("#plan-site h3")).to_be_in_viewport()
+    page.locator('[data-period="3"]').click()
+    assert "2500" in "".join(price.inner_text().split())
+
+
 def check(browser, origin, output, lang):
     prefix = "/en/" if lang == "en" else "/"
     home = origin + prefix
@@ -768,6 +787,7 @@ def check(browser, origin, output, lang):
         page.goto(home + "terminal/")
         assert header_geometry(page) == geometry, (width, lang, "terminal")
         page.locator(".site-bar").screenshot(path=output / f"{lang}-{width}-terminal.png")
+        plan_preview(page, lang)
     assert not music_requests, music_requests
     music_controls(page)
     assert music_requests

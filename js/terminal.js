@@ -398,6 +398,16 @@
         return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
     }
 
+    function syncPreviewPrice() {
+        if (!pvRoot) return;
+        var link = pvRoot.querySelector('.tms-pv-price');
+        var plan = root.querySelector('#plan-' + pvPlan);
+        var period = root.querySelector('[data-period][aria-pressed="true"]').dataset.period;
+        link.setAttribute('href', '#' + plan.id);
+        link.textContent = plan.querySelector('h3').textContent + ' · ' +
+            fmtRub(PLANS[pvPlan][period][1]) + ' ' + PERIOD_LABELS[pvEn ? 'en' : 'ru'][period] + ' ↓';
+    }
+
     function setPeriod(months) {
         var m = Number(months) || 1;
         var en = document.documentElement.lang === 'en';
@@ -443,6 +453,7 @@
                 }
             }
         });
+        syncPreviewPrice();
         // One period for the page: the payment form follows the switcher.
         if (checkoutForm) {
             checkoutForm.elements.period.value = String(m);
@@ -658,15 +669,84 @@
         syncVideoButton();
     }
 
+    function initOptionsSample(preview, en) {
+        // Common strikes in the two public NGG27 ng_bridge snapshots, Dec 30–31, 2026.
+        var strikes = [
+            { side: 'Call', price: 4, first: 28088, second: 26686 },
+            { side: 'Call', price: 3.5, first: 20626, second: 24437 },
+            { side: 'Put', price: 2.5, first: 50846, second: 50138 }
+        ];
+        var maximum = Math.max(...strikes.map(row => Math.max(row.first, row.second)));
+        var count = new Intl.NumberFormat(en ? 'en-US' : 'ru-RU');
+        var buttons = preview.querySelectorAll('[data-session]');
+        var table = preview.querySelector('.tms-pv-oi');
+        var dates = [buttons[0].textContent, buttons[1].textContent];
+
+        function price(value, digits) {
+            var text = value.toFixed(digits);
+            return en ? text : text.replace('.', ',');
+        }
+
+        function showSession(mode) {
+            var compare = mode === 'compare';
+            var day = mode === 'first' ? 0 : 1;
+            buttons.forEach(function (button) {
+                button.setAttribute('aria-pressed', String(button.dataset.session === mode));
+            });
+            var columns = compare ? dates.concat('Δ OI') : [dates[day]];
+            var head = document.createElement('tr');
+            [en ? 'Strike' : 'Страйк'].concat(columns).forEach(function (label) {
+                var th = document.createElement('th');
+                th.scope = 'col';
+                th.textContent = label;
+                head.append(th);
+            });
+            table.tHead.replaceChildren(head);
+            var body = table.tBodies[0];
+            body.replaceChildren();
+            strikes.forEach(function (strike) {
+                var row = body.insertRow();
+                var label = document.createElement('th');
+                label.scope = 'row';
+                label.textContent = strike.side + ' ' + price(strike.price, 2);
+                row.append(label);
+                var values = compare ? [strike.first, strike.second] : [strike[mode]];
+                values.forEach(function (oi) {
+                    var cell = row.insertCell();
+                    cell.className = 'tms-pv-volume';
+                    cell.textContent = count.format(oi);
+                    cell.style.setProperty('--oi', (100 * oi / maximum) + '%');
+                });
+                if (compare) {
+                    var delta = strike.second - strike.first;
+                    var change = row.insertCell();
+                    change.className = delta > 0 ? 'is-up' : 'is-down';
+                    change.textContent = (delta > 0 ? '+' : '−') + count.format(Math.abs(delta));
+                }
+            });
+            function level(first, second, digits) {
+                var levels = [price(first, digits), price(second, digits)];
+                return compare ? levels.join(' → ') : levels[day];
+            }
+            preview.querySelector('[data-max-pain]').textContent = level(3.20, 3.15, 2);
+            preview.querySelector('[data-gamma-flip]').textContent = level(3.156, 3.091, 3);
+        }
+        buttons.forEach(function (button) {
+            button.addEventListener('click', function () { showSession(button.dataset.session); });
+        });
+        showSession('compare');
+    }
+
     var pvRoot = root.querySelector('#plan-preview');
     if (pvRoot) {
         var pvEn = document.documentElement.lang === 'en';
+        initOptionsSample(pvRoot, pvEn);
         var pvPins = pvEn ? {
             1: {
                 title: 'Historical options database across 6 markets',
                 plans: ['site', 'bundle'],
                 tag: 'Site · Site + TG',
-                desc: 'Session-by-session options archive: strike ladder, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain and IV/HV for NG, CL, GC, SI, CC and KC.'
+                desc: 'Compare open interest at the same strikes across two NG sessions. The full archive also includes Net GEX, 25Δ Risk Reversal and IV/HV across all six markets.'
             },
             2: {
                 title: 'Personal MCP key for your AI client',
@@ -691,7 +771,7 @@
                 title: 'Историческая БД опционов по 6 рынкам',
                 plans: ['site', 'bundle'],
                 tag: 'Сайт · Сайт + TG',
-                desc: 'Архив опционных сессий в динамике: лестница страйков, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain и IV/HV по NG, CL, GC, SI, CC и KC.'
+                desc: 'Сравните открытый интерес на одних и тех же страйках за две сессии NG. В полном архиве также доступны Net GEX, 25Δ Risk Reversal и IV/HV по всем шести рынкам.'
             },
             2: {
                 title: 'Личный MCP-ключ для ИИ-агента',
@@ -712,7 +792,7 @@
                 desc: 'Trade Room, дневник сделок Edge Journal, скрипты ToolBox и Academy — как читать COT, опционы и волатильность на практике.'
             }
         };
-        var pvPlan = 'bundle';
+        var pvPlan = requestedPlan() || 'bundle';
         var pvPin = 1;
         var pvBtns = Array.from(pvRoot.querySelectorAll('[data-pv-plan]'));
         var pvPanes = Array.from(pvRoot.querySelectorAll('[data-pv-pin]'));
@@ -743,6 +823,7 @@
             root.querySelectorAll('#plans [data-plan]').forEach(function (card) {
                 card.classList.toggle('is-preview-focus', card.getAttribute('data-plan') === pvPlan);
             });
+            syncPreviewPrice();
         }
 
         pvBtns.forEach(function (b) {
