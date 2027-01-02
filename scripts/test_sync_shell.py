@@ -39,10 +39,16 @@ class SyncShellTests(unittest.TestCase):
 
     def test_footer_link_groups(self):
         for lang, prefix in (("ru", "/"), ("en", "/en/")):
-            footer = ElementTree.fromstring(site_header.render_footer(lang))
-            for group, paths in (("ft-links", ("", "track/", "methodology/", "terminal/")),
-                                 ("ft-legal", ("about/", "offer/", "privacy/"))):
-                links = footer.findall(f'nav/div[@class="{group}"]/a')
+            rendered = site_header.render_footer(lang)
+            self.assertIn("© 2027 InvestroLog × DataMatrix", rendered)
+            self.assertIn("CME · ICE · CBOE · MOEX", rendered)
+            footer = ElementTree.fromstring(rendered)
+            for group, paths in (
+                ("ft-links", ("", "radar/", "track/", "methodology/", "terminal/")),
+                ("ft-markets", ("markets/ng/", "markets/cl/", "markets/gc/", "markets/si/", "markets/cc/", "markets/kc/")),
+                ("ft-legal", ("about/", "about/#contact", "offer/", "privacy/")),
+            ):
+                links = footer.findall(f'.//div[@class="{group}"]/a')
                 self.assertEqual([link.get("href") for link in links], [prefix + path for path in paths])
 
     def test_music_is_shared_and_lazy(self):

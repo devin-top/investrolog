@@ -10,7 +10,7 @@ ASSET_VERSIONS = {
     "/js/home-demo.js": 1,
     "/css/matrix.css": 23,
     "/css/ng-moex.css": 20,
-    "/css/styles.css": 43,
+    "/css/styles.css": 44,
     "/css/radar.css": 12,
     "/css/terminal-options.css": 15,
     "/css/terminal-showcase.css": 19,
@@ -235,30 +235,60 @@ def render_header(
 
 FOOTER_LABELS = {
     "ru": {
+        "home": "/",
         "nav_label": "Навигация в подвале",
+        "desc": "Матрица согласия, опционные уровни и макро-календарь по шести сырьевым рынкам.",
+        "sections_title": "Разделы",
+        "markets_title": "Рынки",
+        "project_title": "Проект",
         "links": (
             ("Матрица", "/"),
+            ("Радар", "/radar/"),
             ("Журнал", "/track/"),
             ("Методика", "/methodology/"),
             ("Терминал", "/terminal/"),
         ),
+        "markets": (
+            ("NG", "Газ", "/markets/ng/"),
+            ("CL", "Нефть", "/markets/cl/"),
+            ("GC", "Золото", "/markets/gc/"),
+            ("SI", "Серебро", "/markets/si/"),
+            ("CC", "Какао", "/markets/cc/"),
+            ("KC", "Кофе", "/markets/kc/"),
+        ),
         "legal": (
             ("О проекте", "/about/"),
+            ("Контакты", "/about/#contact"),
             ("Оферта", "/offer/"),
             ("Приватность", "/privacy/"),
         ),
         "tagline": "Трейдинг, словно симфония чисел.",
     },
     "en": {
+        "home": "/en/",
         "nav_label": "Footer navigation",
+        "desc": "Consensus matrix, options structure, and macro calendar across six commodity markets.",
+        "sections_title": "Sections",
+        "markets_title": "Markets",
+        "project_title": "Project",
         "links": (
             ("Matrix", "/en/"),
+            ("Radar", "/en/radar/"),
             ("Journal", "/en/track/"),
             ("Methodology", "/en/methodology/"),
             ("Terminal", "/en/terminal/"),
         ),
+        "markets": (
+            ("NG", "Gas", "/en/markets/ng/"),
+            ("CL", "Oil", "/en/markets/cl/"),
+            ("GC", "Gold", "/en/markets/gc/"),
+            ("SI", "Silver", "/en/markets/si/"),
+            ("CC", "Cocoa", "/en/markets/cc/"),
+            ("KC", "Coffee", "/en/markets/kc/"),
+        ),
         "legal": (
             ("About", "/en/about/"),
+            ("Contacts", "/en/about/#contact"),
             ("Terms", "/en/offer/"),
             ("Privacy", "/en/privacy/"),
         ),
@@ -274,14 +304,36 @@ def render_footer(lang="ru"):
     def links(group):
         return "".join(f'<a href="{href}">{label}</a>' for label, href in f[group])
 
+    markets = "".join(
+        f'<a href="{href}"><span class="ft-sym">{sym}</span><span class="ft-mkt-name">{name}</span></a>'
+        for sym, name, href in f["markets"]
+    )
+
     return "\n".join((
         "<footer>",
-        f'<nav aria-label="{f["nav_label"]}" class="ft-top">',
+        '<div class="ft-grid">',
+        '<div class="ft-brand-col">',
+        f'<a class="ft-brand" href="{f["home"]}">{LOGO_SVG}<span>InvestroLog</span></a>',
+        f'<p class="ft-desc">{f["desc"]}</p>',
+        '<span class="ft-exchanges">CME · ICE · CBOE · MOEX</span>',
+        "</div>",
+        f'<nav aria-label="{f["nav_label"]}" class="ft-nav">',
+        '<div class="ft-col ft-col-sections">',
+        f'<div class="ft-heading">{f["sections_title"]}</div>',
         f'<div class="ft-links">{links("links")}</div>',
+        "</div>",
+        '<div class="ft-col ft-col-markets">',
+        f'<div class="ft-heading">{f["markets_title"]}</div>',
+        f'<div class="ft-markets">{markets}</div>',
+        "</div>",
+        '<div class="ft-col ft-col-legal">',
+        f'<div class="ft-heading">{f["project_title"]}</div>',
         f'<div class="ft-legal">{links("legal")}</div>',
+        "</div>",
         "</nav>",
+        "</div>",
         '<div class="ft-meta">',
-        "<span>© 2026 InvestroLog × DataMatrix</span>",
+        "<span>© 2027 InvestroLog × DataMatrix</span>",
         f'<span class="footer-tagline">{f["tagline"]}</span>',
         "</div>",
         "</footer>",
