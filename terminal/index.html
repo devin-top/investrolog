@@ -17,7 +17,7 @@
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <link href="/css/styles.css?v=42" rel="stylesheet"/>
 <link href="/css/matrix.css?v=23" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=18" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=19" rel="stylesheet"/>
 <script defer src="/js/nav.js?v=15"></script>
 </head>
 <body>
@@ -32,7 +32,7 @@
 <div class="sb-dd-sep" role="separator"></div>
 <div class="sb-history">История по инструментам</div>
 <div class="sb-symbols" role="group">
-<a class="sb-dd-item" href="/markets/ng/" role="menuitem" title="NYMEX · COT, опционы, уровни"><span class="sb-dd-title"><span class="sb-dd-sym">NG</span> Натуральный газ</span></a>
+<a class="sb-dd-item" href="/markets/ng/" role="menuitem" title="NYMEX · COT, опционы, уровни"><span class="sb-dd-title"><span class="sb-dd-sym">NG</span> Нат газ</span></a>
 <a class="sb-dd-item" href="/markets/cl/" role="menuitem" title="NYMEX · позиционирование и сентимент"><span class="sb-dd-title"><span class="sb-dd-sym">CL</span> Нефть WTI</span></a>
 <a class="sb-dd-item" href="/markets/gc/" role="menuitem" title="COMEX · слои согласия"><span class="sb-dd-title"><span class="sb-dd-sym">GC</span> Золото</span></a>
 <a class="sb-dd-item" href="/markets/si/" role="menuitem" title="COMEX · волатильность и поток"><span class="sb-dd-title"><span class="sb-dd-sym">SI</span> Серебро</span></a>
@@ -123,7 +123,7 @@
 <p class="tm-email-has">Привязан адрес <span data-email-hint></span>. Чтобы сменить его, укажите новый.</p>
 <form data-email-set novalidate>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Ваш e-mail" type="email"/>
 <button class="btn" type="submit">Привязать</button>
 </div>
 </form>
@@ -144,14 +144,14 @@
 <li>Личный MCP-ключ для ИИ-программ · до 200 запросов в сутки</li>
 </ul>
 <div class="tms-actions">
-<a class="btn tms-btn-primary" href="#plans">Выбрать доступ</a>
+<a class="btn tms-btn-primary" href="#plan-preview">Выбрать доступ</a>
 <a class="btn" href="https://t.me/DiTradeApp" rel="noopener noreferrer" target="_blank">Уже есть подписка · Войти</a>
 </div>
 <p class="tms-login-hint">Вход на сайт по одноразовой ссылке из бота @DiTradeApp: «Мой доступ» → «Открыть сайт», либо по ссылке из письма.</p>
 <form aria-label="Вход по e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">Нет доступа к Telegram? Войдите по e-mail, который привязали в кабинете.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Ваш e-mail" type="email"/>
 <button class="btn" type="submit">Получить ссылку</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -438,7 +438,7 @@
 <form aria-label="Вход по e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">Нет доступа к Telegram? Войдите по e-mail, который привязали в кабинете.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Ваш e-mail" type="email"/>
 <button class="btn" type="submit">Получить ссылку</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -451,7 +451,7 @@
 <form aria-label="Вход по e-mail" class="tm-mail" data-signin novalidate>
 <p class="tm-mail-lead">Нет доступа к Telegram? Войдите по e-mail, который привязали в кабинете.</p>
 <div class="subscribe-row">
-<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="you@example.com" type="email"/>
+<input aria-label="E-mail" autocomplete="email" class="order-input subscribe-input" inputmode="email" maxlength="254" placeholder="Ваш e-mail" type="email"/>
 <button class="btn" type="submit">Получить ссылку</button>
 </div>
 <p class="subscribe-status" data-mail-status role="status"></p>
@@ -475,8 +475,8 @@
 <p class="tm-notice" data-checkout-status role="status"></p>
 <a class="btn tms-btn-primary tm-pay-open" data-checkout-link hidden rel="noopener noreferrer" target="_blank">Открыть в Telegram</a>
 <form class="tm-pay-form" data-checkout-form hidden>
-<label class="tm-pay-field" data-checkout-mail><span>Ваш e-mail</span>
-<input class="order-input" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" required/>
+<label class="tm-pay-field" data-checkout-mail>
+<input aria-label="Ваш e-mail" class="order-input" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="Ваш e-mail" required/>
 </label>
 <p class="tm-pay-hint" data-checkout-guest>Уже есть аккаунт? Сначала <a href="#signin">войдите</a>: оплата продлит его, а не создаст новый.</p>
 <p class="tm-pay-hint" data-checkout-member hidden>Оплата на аккаунт <b data-checkout-account></b></p>

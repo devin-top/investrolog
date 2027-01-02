@@ -254,6 +254,10 @@
     border-bottom: 1px solid var(--border);
 }
 
+.tms-preview {
+    scroll-margin-top: var(--bar-h);
+}
+
 .tms-section:last-child {
     border-bottom: none;
     padding-bottom: 16px;
@@ -379,6 +383,10 @@
 .tms-period-btn[aria-pressed="true"] {
     background: var(--text-primary);
     color: var(--bg-primary);
+}
+
+.has-seg-pill .tms-period-btn[aria-pressed="true"] {
+    color: var(--text-primary);
 }
 
 .tms-period-save {

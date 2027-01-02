@@ -13,7 +13,7 @@ ASSET_VERSIONS = {
     "/css/styles.css": 42,
     "/css/radar.css": 12,
     "/css/terminal-options.css": 15,
-    "/css/terminal-showcase.css": 18,
+    "/css/terminal-showcase.css": 19,
     "/js/main.js": 42,
     "/js/matrix.js": 18,
     "/js/mcp-demo.js": 4,
@@ -91,7 +91,7 @@ LABELS = {
         "home": "/",
         "base": "",
         "items": (
-            ("NG", "Натуральный газ", "NYMEX · COT, опционы, уровни", "/markets/ng/"),
+            ("NG", "Нат газ", "NYMEX · COT, опционы, уровни", "/markets/ng/"),
             ("CL", "Нефть WTI", "NYMEX · позиционирование и сентимент", "/markets/cl/"),
             ("GC", "Золото", "COMEX · слои согласия", "/markets/gc/"),
             ("SI", "Серебро", "COMEX · волатильность и поток", "/markets/si/"),
