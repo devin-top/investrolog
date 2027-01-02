@@ -438,6 +438,9 @@ def trader_tools(browser, origin, output, width):
     expect(page.locator("#scenarioResult")).to_be_hidden()
     page.unroute(gas_url)
     page.locator('[data-language-link][hreflang="en"]').click()
+    expect(page.locator("#dates button").nth(1)).to_contain_text("EIA actual")
+    expect(page.locator("#expected")).to_be_hidden()
+    page.locator("#scenarioResult summary").click()
     expect(page.locator("#expected")).to_have_text("−120")
     expect(page.locator("#scenarioResult")).to_be_visible()
     assert int(page.locator("#difference").inner_text().replace("−", "-")) == gas["weeks"][-1][3] + 120
@@ -501,14 +504,10 @@ def trader_tools(browser, origin, output, width):
     page.locator(".cmx-changes button").click()
     expect(page.locator('[data-market="NG"] .cmx-cell[data-layer="flow"]')).to_have_class(re.compile("is-active"))
     page.locator(".cmx-visit").click()
-    column = page.locator('button.cmx-col[data-layer="options"]')
-    column.click()
-    expect(page.locator(".cmx-cell.in-focus")).to_have_count(6)
-    column.press("Escape")
-    expect(column).to_have_attribute("aria-pressed", "false")
-    page.locator('[data-market="NG"] .cmx-cell[data-layer="options"]').hover()
-    expect(page.locator(".cmx-cell.in-focus")).to_have_count(12)
-    page.screenshot(path=output / f"focus-{width}.png")
+    expect(page.locator(".cmx-visit")).to_have_attribute("aria-expanded", "false")
+    expect(page.locator(".cmx-changes")).to_be_hidden()
+    expect(page.locator("button.cmx-col")).to_have_count(0)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not errors, errors
     page.close()
 

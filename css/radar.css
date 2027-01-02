@@ -1370,6 +1370,19 @@ dialog {
   margin-top: 14px;
 }
 #saveScenario { margin: 14px 0 8px; }
+#scenarioResult summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 0;
+  color: var(--text-primary);
+}
+#scenarioResult summary::-webkit-details-marker { display: none; }
+#scenarioResult summary::before { content: "+"; color: var(--signal-accent); }
+#scenarioResult[open] summary::before { content: "−"; }
+#scenarioResult[open] summary { margin-bottom: 14px; }
+#scenarioDelta { margin-left: auto; color: var(--text-secondary); }
 #scenarioResult b { font-size: 20px; }
 #scenarioResult .hint { font-size: 12px; }
 .scenario-scale {

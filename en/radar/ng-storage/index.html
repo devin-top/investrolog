@@ -31,14 +31,14 @@
 <link href="/css/fonts.css?v=1" rel="stylesheet"/>
 <link href="/css/styles.css?v=40" rel="stylesheet"/>
 <link href="/css/btn-primary.css?v=1" rel="stylesheet"/>
-<link href="/css/radar.css?v=10" rel="stylesheet"/>
+<link href="/css/radar.css?v=11" rel="stylesheet"/>
 <link href="/favicon.ico" rel="icon" sizes="48x48"/>
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
 <script defer src="/js/umami-investrolog.js"></script>
 <script defer src="/js/nav.js?v=11"></script>
-<script defer src="/js/radar.js?v=8"></script>
+<script defer src="/js/radar.js?v=9"></script>
 </head>
 <body>
 <header class="site-bar" data-active="radar">
@@ -132,11 +132,12 @@
 </section>
 <section class="panel glow" id="released" hidden>
 <div class="kicker" id="releaseTime"></div><h2 id="eventFact"></h2><p id="eventStory"></p>
-<div id="scenarioResult" class="result" hidden>
+<details id="scenarioResult" class="result" hidden>
+<summary>My scenario <span id="scenarioDelta"></span></summary>
 <div class="line"><div><div class="hint">My scenario</div><b class="radar-accent" id="expected"></b></div><div><div class="hint">EIA actual</div><b id="actual"></b></div><div><div class="hint">Difference</div><b id="difference"></b></div></div>
 <div class="scenario-scale" aria-hidden="true"></div>
 <p id="comparisonText"></p>
-</div>
+</details>
 <div class="result"><div class="line"><div><div class="hint">Average, Bcf</div><b id="norm"></b></div><div><div class="hint">vs average, Bcf</div><b class="radar-accent" id="excess"></b></div></div><p id="relative"></p></div>
 <div id="gasReaction">
 <h3 id="contract"></h3>
