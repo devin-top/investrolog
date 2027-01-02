@@ -320,6 +320,11 @@ dialog {
   color: var(--text-primary);
   font-weight: 500;
 }
+.kicker .eia-countdown {
+  color: var(--signal-accent);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
 .control {
   margin: 21px 0 14px;
 }
@@ -332,10 +337,37 @@ dialog {
 }
 input[type="range"] {
   width: 100%;
-  height: 28px;
+  height: 26px;
   accent-color: var(--signal-accent);
-  margin: 4px 0 0;
+  margin: 6px 0 0;
   display: block;
+}
+.eia-ruler {
+  position: relative;
+  height: 13px;
+  margin: 2px 6px 6px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--text-secondary) 55%, transparent) 0 1px,
+      transparent 1px 25%
+    ) left top / calc(100% + 1px) 12px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--border) 100%, transparent) 0 1px,
+      transparent 1px 5%
+    ) left top / calc(100% + 1px) 6px no-repeat;
+}
+.control.has-norm .eia-ruler::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  bottom: 0;
+  left: var(--eia-norm, 50%);
+  width: 2px;
+  transform: translateX(-50%);
+  border-radius: 2px;
+  background: var(--signal-accent);
 }
 .control .hint {
   font: 400 11px var(--font-mono);

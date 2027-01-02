@@ -160,15 +160,22 @@
     return null;
   }
 
+  function setOdo(id, value) {
+    const el = $(id);
+    if (!el) return;
+    if (window.msOdo) window.msOdo(el, value);
+    else el.textContent = value;
+  }
+
   function compareScenario(week, release, actual) {
     const expected = savedChange(week, release);
     const panel = $("scenarioResult");
     panel.hidden = expected === null || !Number.isFinite(actual) || Date.now() < Date.parse(release);
     if (panel.hidden) return;
     const delta = actual - expected;
-    set("expected", signed(expected));
-    set("actual", signed(actual));
-    set("difference", signed(delta));
+    setOdo("expected", signed(expected));
+    setOdo("actual", signed(actual));
+    setOdo("difference", signed(delta));
     const min = Math.min(-350, actual), max = Math.max(200, actual);
     const position = value => ((value - min) * 100 / (max - min)) + "%";
     panel.style.setProperty("--expected", position(expected));
@@ -216,6 +223,30 @@
     set("nextRelease", stamp(feed.next));
     showSaved();
     if (!(Date.now() < deadline)) return closeScenario();
+    const nextEl = $("nextRelease");
+    if (nextEl) {
+      const cd = document.createElement("span");
+      cd.className = "eia-countdown";
+      cd.setAttribute("aria-live", "off");
+      nextEl.append(document.createTextNode(" · "), cd);
+      const tickCd = () => {
+        const left = Math.max(0, Math.floor((deadline - Date.now()) / 1000));
+        if (left <= 0) {
+          cd.textContent = t("выход отчёта", "release now");
+          return;
+        }
+        const d = Math.floor(left / 86400);
+        const h = Math.floor((left % 86400) / 3600);
+        const m = Math.floor((left % 3600) / 60);
+        const s = left % 60;
+        const pad = n => String(n).padStart(2, "0");
+        const txt = (d ? `${d}${t("д ", "d ")}` : "") + `${pad(h)}:${pad(m)}:${pad(s)}`;
+        if (window.msOdo) window.msOdo(cd, txt);
+        else cd.textContent = txt;
+      };
+      tickCd();
+      setInterval(tickCd, 1000);
+    }
     if (hasAverage) {
       set(
         "scenarioIntro",
@@ -232,6 +263,18 @@
         "The five-year average is pending. You can still save a withdrawal (−) or injection (+) forecast."));
     }
     const initial = hasAverage ? (threshold < 0 ? -150 : 75) : 0;
+    const ctrl = slider.closest(".control");
+    if (ctrl && !ctrl.querySelector(".eia-ruler")) {
+      const ruler = document.createElement("div");
+      ruler.className = "eia-ruler";
+      ruler.setAttribute("aria-hidden", "true");
+      slider.after(ruler);
+    }
+    if (ctrl && hasAverage) {
+      const pct = Math.max(2, Math.min(98, ((threshold - (-350)) / 550) * 100));
+      ctrl.style.setProperty("--eia-norm", pct.toFixed(1) + "%");
+      ctrl.classList.add("has-norm");
+    }
     slider.value = savedChange(week, feed.next) ?? initial;
     save.onclick = () => {
       const at = Date.now();
@@ -242,6 +285,7 @@
       try {
         localStorage.setItem(scenarioKey, JSON.stringify(current));
         showSaved();
+        if (window.msMorphDone) window.msMorphDone(save);
       } catch (_) {
         set("savedScenario", t("Не удалось сохранить сценарий в браузере.", "Could not save the scenario in this browser."));
       }
@@ -251,11 +295,11 @@
       showSaved();
       const change = Number(slider.value);
       const balance = volume + change;
-      set("amount", signed(change) + " Bcf");
-      set("balance", number(balance));
+      setOdo("amount", signed(change) + " Bcf");
+      setOdo("balance", number(balance));
       if (!hasAverage) return;
       const delta = change - threshold;
-      set("over", signed(balance - feed.nextAverage));
+      setOdo("over", signed(balance - feed.nextAverage));
       set(
         "impact",
         delta === 0
@@ -332,9 +376,9 @@
       [...$("dates").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       const [date, volume, average, change] = historyData[index];
       set("asof", t("Неделя по ", "Week ending ") + fullDate(date) + t(" · Отчёт от ", " · Released ") + dateLabel(reports[i || 1].time));
-      set("total", number(volume));
-      set("change", signed(change));
-      set("surplus", (volume > average ? "+" : "") + percent((volume / average - 1) * 100));
+      setOdo("total", number(volume));
+      setOdo("change", signed(change));
+      setOdo("surplus", (volume > average ? "+" : "") + percent((volume / average - 1) * 100));
       $("scenario").hidden = i !== 0;
       $("released").hidden = i === 0;
       if (i) {
@@ -1339,7 +1383,10 @@
     if (Date.parse(event.at) - Date.now() <= 30 * 60000) minutes = 15;
     save.onclick = () => {
       update();
-      if (!save.disabled) saveEvent(event, minutes);
+      if (!save.disabled) {
+        saveEvent(event, minutes);
+        if (window.msMorphDone) window.msMorphDone(save, t("Файл .ics готов", ".ics saved"));
+      }
     };
     dialog.append(head, element("p", stamp(event.at), "muted"), controls, note, save);
     document.body.append(dialog);

@@ -15,10 +15,10 @@
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="/apple-touch-icon.png" rel="apple-touch-icon"/>
 <script>try{var l=localStorage.getItem('ms-theme')==='light';if(l){document.documentElement.removeAttribute('data-theme');document.querySelector('meta[name="theme-color"]').setAttribute('content','#f2f0eb')}var a=l?localStorage.getItem('ms-accent-light'):(localStorage.getItem('ms-accent-dark')||localStorage.getItem('ms-accent'));if(a==='cyan'||a==='amber')document.documentElement.setAttribute('data-accent',a)}catch(e){}</script>
-<link href="/css/styles.css?v=40" rel="stylesheet"/>
-<link href="/css/matrix.css?v=22" rel="stylesheet"/>
-<link href="/css/terminal-showcase.css?v=17" rel="stylesheet"/>
-<script defer src="/js/nav.js?v=11"></script>
+<link href="/css/styles.css?v=42" rel="stylesheet"/>
+<link href="/css/matrix.css?v=23" rel="stylesheet"/>
+<link href="/css/terminal-showcase.css?v=18" rel="stylesheet"/>
+<script defer src="/js/nav.js?v=14"></script>
 </head>
 <body>
 <header class="site-bar" data-active="terminal">
@@ -225,6 +225,104 @@
 </div>
 </section>
 
+<section class="tms-section tms-preview" id="plan-preview" aria-labelledby="plan-preview-title">
+<div class="tms-section-head">
+<div>
+<h2 id="plan-preview-title">What each plan unlocks</h2>
+<p class="tms-section-sub">Switch plans and click pins 1–4 to inspect what is included before subscribing.</p>
+</div>
+<div class="tms-pv-seg" role="group" aria-label="Preview plan" data-pv-seg>
+<button class="tms-pv-btn" type="button" data-pv-plan="site" aria-pressed="false">Site</button>
+<button class="tms-pv-btn" type="button" data-pv-plan="bundle" aria-pressed="true">Site + TG<span class="tms-pv-best">Best value</span></button>
+<button class="tms-pv-btn" type="button" data-pv-plan="tg" aria-pressed="false">Telegram</button>
+</div>
+</div>
+
+<div class="tms-pv-shell">
+<div class="tms-pv-chrome">
+<div class="tms-pv-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="tms-pv-url"><b>investrolog.pro/en/terminal/</b> · NG · Natural gas · sample</div>
+<div class="tms-pv-hint">Click pin <b>1–4</b></div>
+</div>
+
+<div class="tms-pv-canvas">
+<div class="tms-pv-col">
+<article class="tms-pv-pane is-active" data-pv-pin="1" data-pv-plans="site,bundle">
+<button class="tms-pv-pin" type="button" aria-label="Pin 1: Historical options database">1</button>
+<div class="tms-pv-head">
+<span class="tms-pv-title">Historical options DB · NG</span>
+<span class="tms-pv-status" data-pv-status>Included</span>
+</div>
+<div class="tms-pv-kvs">
+<div class="tms-pv-kv"><span>Max Pain</span><b>3.45</b></div>
+<div class="tms-pv-kv"><span>Net GEX</span><b class="is-up">+18.4 M</b></div>
+<div class="tms-pv-kv"><span>25Δ RR</span><b class="is-acc">Calls +2.1%</b></div>
+<div class="tms-pv-kv"><span>IV / HV</span><b>1.14×</b></div>
+</div>
+<div class="tms-pv-ladder" aria-hidden="true">
+<div class="tms-pv-lrow"><span class="tms-pv-k">3.60</span><span class="tms-pv-bar-l"><i style="width:22%"></i></span><span class="tms-pv-lbl">Call wall</span><span class="tms-pv-bar-r"><i style="width:88%"></i></span></div>
+<div class="tms-pv-lrow"><span class="tms-pv-k">3.50</span><span class="tms-pv-bar-l"><i style="width:38%"></i></span><span class="tms-pv-lbl">+ΔOI</span><span class="tms-pv-bar-r"><i style="width:64%"></i></span></div>
+<div class="tms-pv-lrow is-spot"><span class="tms-pv-k">3.42</span><span class="tms-pv-bar-l"><i style="width:45%"></i></span><span class="tms-pv-lbl">SPOT</span><span class="tms-pv-bar-r"><i style="width:52%"></i></span></div>
+<div class="tms-pv-lrow"><span class="tms-pv-k">3.30</span><span class="tms-pv-bar-l"><i style="width:82%"></i></span><span class="tms-pv-lbl">Put wall</span><span class="tms-pv-bar-r"><i style="width:20%"></i></span></div>
+</div>
+</article>
+
+<article class="tms-pv-pane" data-pv-pin="2" data-pv-plans="site,bundle">
+<button class="tms-pv-pin" type="button" aria-label="Pin 2: DataMatrix MCP">2</button>
+<div class="tms-pv-head">
+<span class="tms-pv-title">DataMatrix MCP · 16 AI clients</span>
+<span class="tms-pv-status" data-pv-status>Included</span>
+</div>
+<div class="tms-pv-mcp">
+<div><span class="is-acc">→</span> get_market_brief(symbol="NG", layers=["cot","options","eia"])</div>
+<div><span class="is-up">✓</span> COT 82 pctl · Call wall 3.60 · EIA scenario −120 Bcf</div>
+</div>
+</article>
+</div>
+
+<div class="tms-pv-col">
+<article class="tms-pv-pane" data-pv-pin="3" data-pv-plans="tg,bundle">
+<button class="tms-pv-pin" type="button" aria-label="Pin 3: DiTrade Terminal">3</button>
+<div class="tms-pv-head">
+<span class="tms-pv-title">DiTrade <span class="tms-diamond" aria-hidden="true">◆</span> Terminal · Telegram</span>
+<span class="tms-pv-status" data-pv-status>Included</span>
+</div>
+<div class="tms-pv-tg">
+<div class="tms-pv-tg-row"><div><b>Options Desk</b><span>NG: fresh γ-level map and OI skew</span></div><span class="tms-pv-time">09:15</span></div>
+<div class="tms-pv-tg-row"><div><b>AI Lyra · NG Weather</b><span>14-day US HDD forecast + EIA estimate</span></div><span class="tms-pv-time">10:02</span></div>
+<div class="tms-pv-tg-row"><div><b>Event Radar</b><span>EIA storage in 1h 12m · guide −118 Bcf</span></div><span class="tms-pv-time">16:18</span></div>
+</div>
+</article>
+
+<article class="tms-pv-pane" data-pv-pin="4" data-pv-plans="tg,bundle">
+<button class="tms-pv-pin" type="button" aria-label="Pin 4: Traders community">4</button>
+<div class="tms-pv-head">
+<span class="tms-pv-title">Community · 20 channels</span>
+<span class="tms-pv-status" data-pv-status>Included</span>
+</div>
+<div class="tms-pv-comm">
+<b>Trade Room · Edge Journal · Academy</b>
+<span>Pre/post-release scenario reviews, working scripts and templates in ToolBox</span>
+</div>
+</article>
+</div>
+</div>
+
+<div class="tms-pv-inspector" aria-live="polite">
+<span class="tms-pv-badge" data-pv-num>1</span>
+<div class="tms-pv-info">
+<div class="tms-pv-info-head"><strong data-pv-title>Strike-level options across 6 markets</strong><span class="tms-pv-tag" data-pv-tag>Site · Site + TG</span></div>
+<p data-pv-desc>Strike ladder, Call/Put walls, Net GEX, 25Δ Risk Reversal, Max Pain and IV/HV for NG, CL, GC, SI, CC and KC.</p>
+</div>
+<div class="tms-pv-nav">
+<button class="tms-pv-unlock" type="button" data-pv-unlock hidden>Unlock with Site + TG</button>
+<button class="tms-pv-arrow" type="button" data-pv-prev aria-label="Previous pin">←</button>
+<button class="tms-pv-arrow" type="button" data-pv-next aria-label="Next pin">→</button>
+</div>
+</div>
+</div>
+</section>
+
 <section class="tms-section" id="plans">
 <div class="tms-section-head">
 <div>
@@ -418,7 +516,7 @@
 </div>
 </footer>
 </div>
-<script src="/js/terminal.js?v=30"></script>
+<script src="/js/terminal.js?v=32"></script>
 <script defer src="/js/mcp-demo.js?v=4"></script>
 </body>
 </html>

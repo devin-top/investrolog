@@ -176,30 +176,28 @@
     font-size: 16px;
 }
 .cmx-visit[aria-expanded="true"]::before, .sources[open] summary:before { content: '−'; }
-.cmx-toolbar { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 4px; }
-.cmx-toolbar:has(.cmx-visit:not([hidden])) { grid-template-columns: auto 1fr auto; }
+.cmx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
 .cmx-visit {
-    justify-self: start;
-    margin-left: 16px;
+    flex: 0 0 auto;
     padding: 9px 0;
     border: 0;
     background: transparent;
     color: var(--muted);
     font: 13px var(--font-mono);
+    white-space: nowrap;
     cursor: pointer;
 }
 .cmx-visit:hover, .cmx-visit[aria-expanded="true"] { color: var(--text-primary); }
-@media (max-width: 680px) {
-    .cmx-toolbar:has(.cmx-visit:not([hidden])) { grid-template-columns: 1fr auto; }
-    .cmx-toolbar:has(.cmx-visit:not([hidden])) .cmx-filter { grid-column: 1 / -1; }
-    .cmx-visit { margin-left: 0; font-size: 11px; }
-    .cmx-visit::before { margin-right: 4px; }
-    .cmx-visit:not([hidden]) + .sources summary { justify-self: end; font-size: 11px; }
-}
 .sources { display: contents; }
-.sources summary { justify-self: end; }
-.sources .cmx-meta { grid-column: 1/-1; text-align: left; padding: 12px 2px 4px; }
-.cmx-toolbar .cmx-filter { justify-self: start; }
+.sources summary { margin-left: auto; white-space: nowrap; }
+.sources .cmx-meta { flex: 1 0 100%; min-width: 0; text-align: left; padding: 12px 2px 4px; }
+.cmx-toolbar .cmx-filter { flex: 0 0 auto; }
+@media (max-width: 680px) {
+    .cmx-toolbar:has(.cmx-visit:not([hidden])) .cmx-filter { flex: 1 0 100%; width: fit-content; }
+    .cmx-visit { font-size: 11px; }
+    .cmx-visit::before { margin-right: 4px; }
+    .cmx-visit:not([hidden]) + .sources summary { font-size: 11px; }
+}
 .cmx-meta { font-size: 12px; text-align: left; letter-spacing: 0; text-transform: none; line-height: 1.6; }
 .cmx-metric, .cmx-score { font-size: 12px; letter-spacing: .15px; }
 .cmx-col, .cmx-horizon, .cmx-legend, .cmx-regime-title, .cmx-delta-title, .cmx-line-label {
