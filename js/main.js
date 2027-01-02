@@ -839,9 +839,33 @@ function nudgeElement(element) {
 
 const dialEl = document.querySelector('.ms-dial');
 let clockEvents = [];
-if (dialEl) document.addEventListener('matrixsnapshot', ({ detail }) => {
-    clockEvents = detail.events || [];
-});
+if (dialEl) {
+    const feeds = {};
+    let latestSnapshot;
+    document.addEventListener('matrixsnapshot', ({ detail }) => {
+        latestSnapshot = detail;
+        const calendar = detail.events || [];
+        if (!window.RadarCalendar) {
+            clockEvents = calendar;
+            return;
+        }
+        function updateCalendar() {
+            clockEvents = window.RadarCalendar.upcoming(calendar, feeds.gas, feeds.macro, feeds.fed)
+                .map(event => ({ title: event.title, at: new Date(event.at) }));
+        }
+        updateCalendar();
+        for (const name of ['gas', 'macro', 'fed']) {
+            fetch('/next/radar/' + name + '.json', { cache: 'no-cache' })
+                .then(response => response.ok ? response.json() : null)
+                .then(feed => {
+                    if (!feed || latestSnapshot !== detail) return;
+                    feeds[name] = feed;
+                    updateCalendar();
+                })
+                .catch(() => {}); // Keep the last known releases if a feed fails.
+        }
+    });
+}
 let dialTrigger = null;
 function accentTheme() {
   const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
