@@ -119,10 +119,6 @@
       notice(t("Матрица устарела. Последний снимок за ", "Matrix data is stale. Last snapshot: ") + fullDate(snap.captured_at) + ".");
   }
 
-  function gasEvent(at) {
-    return { at, title: t("Запасы газа EIA · NG", "EIA gas storage · NG"), code: "ng", url: radarPath + "ng-storage/" };
-  }
-
   function gasSummary(feed, context) {
     const [week, volume, avg, change] = feed.weeks.at(-1);
     const pending = Date.now() >= Date.parse(feed.next);
@@ -195,7 +191,8 @@
 
   function simulator(feed) {
     const [, volume, avg] = feed.weeks.at(-1);
-    const threshold = feed.nextAverage - avg;
+    const hasAverage = Number.isFinite(feed.nextAverage) && feed.nextAverage > 0;
+    const threshold = hasAverage ? feed.nextAverage - avg : null;
     const slider = $("draw");
     const week = new Date(Date.parse(feed.date) + 7 * dayMs).toISOString().slice(0, 10);
     const deadline = Date.parse(feed.next);
@@ -210,25 +207,32 @@
     }
     function closeScenario() {
       $("simulator").hidden = true;
+      $("gasReminder").hidden = true;
+      const label = $("dates").querySelector(".release small");
+      if (label) label.textContent = t("Ждём данные", "Awaiting data");
       set("scenarioIntro", t("Ждём данные EIA. Обновите страницу после выхода отчёта.", "Waiting for EIA data. Refresh after publication."));
       if (savedChange(week, feed.next) === null) set("savedScenario", "");
     }
     set("nextRelease", stamp(feed.next));
     showSaved();
     if (!(Date.now() < deadline)) return closeScenario();
-    if (!feed.nextAverage) {
-      $("simulator").hidden = true;
-      set("scenarioIntro", t("Ожидаем новую пятилетнюю норму EIA.", "Waiting for the new EIA five-year average."));
-      return;
+    if (hasAverage) {
+      set(
+        "scenarioIntro",
+        t("При изменении на ", "A change of ") +
+          signed(threshold) +
+          t(" Bcf разница с нормой сохранится. Проверьте свой сценарий отбора (−) или закачки (+).", " Bcf would leave the gap to the average unchanged. Model a withdrawal (−) or injection (+)."),
+      );
+      set("threshold", t("Порог ", "Threshold ") + signed(threshold));
+    } else {
+      $("threshold").hidden = true;
+      $("over").parentElement.hidden = true;
+      $("impact").hidden = true;
+      set("scenarioIntro", t("Пятилетняя норма пока недоступна. Можно сохранить прогноз отбора (−) или закачки (+).",
+        "The five-year average is pending. You can still save a withdrawal (−) or injection (+) forecast."));
     }
-    set(
-      "scenarioIntro",
-      t("При изменении на ", "A change of ") +
-        signed(threshold) +
-        t(" Bcf разница с нормой сохранится. Проверьте свой сценарий отбора (−) или закачки (+).", " Bcf would leave the gap to the average unchanged. Model a withdrawal (−) or injection (+)."),
-    );
-    set("threshold", t("Порог ", "Threshold ") + signed(threshold));
-    slider.value = savedChange(week, feed.next) ?? (threshold < 0 ? -150 : 75);
+    const initial = hasAverage ? (threshold < 0 ? -150 : 75) : 0;
+    slider.value = savedChange(week, feed.next) ?? initial;
     save.onclick = () => {
       const at = Date.now();
       if (at >= deadline) return closeScenario();
@@ -247,9 +251,10 @@
       showSaved();
       const change = Number(slider.value);
       const balance = volume + change;
-      const delta = change - threshold;
       set("amount", signed(change) + " Bcf");
       set("balance", number(balance));
+      if (!hasAverage) return;
+      const delta = change - threshold;
       set("over", signed(balance - feed.nextAverage));
       set(
         "impact",
@@ -302,7 +307,7 @@
         element("small", i ? t("Отчёт EIA", "EIA report") : Date.now() < Date.parse(time) ? t("Ближайший", "Next") : t("Ждём данные", "Awaiting data")),
       );
       if (i && savedChange(historyData[index][0], time) !== null) {
-        label.lastChild.textContent = t("Мой сценарий", "My scenario");
+        label.lastChild.textContent = t("Факт EIA", "EIA actual");
       }
       button.append(
         label,
@@ -651,60 +656,35 @@
       html + '<circle cx="' + right + '" cy="' + y(values.at(-1)) + '" r="4" fill="currentColor"/>';
   }
 
+  const { macroTitles, metalFragment, metalLink, gasEvent, macroEvents, fedEvents } = window.RadarCalendar;
   const reports = {
     cpi: {
-      title: t("CPI · Инфляция", "CPI · Inflation"), short: t("Баз. CPI", "Core CPI"), group: "macro", source: "BLS",
+      title: macroTitles.cpi, short: t("Баз. CPI", "Core CPI"), group: "macro", source: "BLS",
       labels: [t("Базовый CPI · м/м", "Core CPI · MoM"), t("CPI · м/м", "CPI · MoM"), t("Базовый CPI · г/г", "Core CPI · YoY"), t("CPI · г/г", "CPI · YoY")],
       tip: t("Сравните базовый рост цен за месяц с общим. При ускорении инфляции проверьте реакцию доходности 2Y и ожидания по ставке ФРС.", "Compare core and headline monthly inflation. If inflation accelerates, check the 2Y yield and expectations for the Fed funds rate."),
     },
     nfp: {
-      title: t("NFP · Занятость", "NFP · Employment"), short: "NFP", group: "macro", source: "BLS",
+      title: macroTitles.nfp, short: "NFP", group: "macro", source: "BLS",
       labels: [t("Новые места · тыс.", "Payrolls · thousands"), t("Безработица", "Unemployment"), t("Зарплата · м/м", "Earnings · MoM")],
       tip: t("Сверьте изменение числа рабочих мест с безработицей и ростом почасовой оплаты. Учитывайте пересмотры прошлых месяцев.", "Compare payroll changes with unemployment and hourly earnings growth. Check revisions to previous months."),
     },
     pce: {
-      title: t("PCE · Индекс цен", "PCE · Price index"), short: t("Баз. PCE", "Core PCE"), group: "macro", source: "BEA",
+      title: macroTitles.pce, short: t("Баз. PCE", "Core PCE"), group: "macro", source: "BEA",
       labels: [t("Базовый PCE · м/м", "Core PCE · MoM"), t("PCE · м/м", "PCE · MoM"), t("Базовый PCE · г/г", "Core PCE · YoY"), t("PCE · г/г", "PCE · YoY")],
       tip: t("Сравните базовый PCE за месяц с предыдущим значением. Цель ФРС в 2% относится к общему PCE за год.", "Compare monthly core PCE with its previous reading. The Fed’s 2% target refers to annual headline PCE inflation."),
     },
     ip: {
-      title: t("Промпроизводство США", "US industrial production"), short: t("Выпуск в США", "US output"), group: "industry", source: t("ФРС · G.17", "Fed · G.17"),
+      title: macroTitles.ip, short: t("Выпуск в США", "US output"), group: "industry", source: t("ФРС · G.17", "Fed · G.17"),
       labels: [t("Выпуск · м/м", "Output · MoM"), t("Обработка · м/м", "Manufacturing · MoM"), t("Загрузка мощностей", "Capacity utilization")],
       tip: t("Для серебра особенно важны обрабатывающие отрасли. Сравните их выпуск с общим и проверьте, как изменилась загрузка мощностей.", "Manufacturing is particularly relevant for silver. Compare manufacturing with total output and check changes in capacity utilization."),
     },
     pmi: {
-      title: t("PMI Китая", "China PMI"), short: t("PMI Китая", "China PMI"), group: "industry", source: "NBS",
+      title: macroTitles.pmi, short: t("PMI Китая", "China PMI"), group: "industry", source: "NBS",
       labels: [t("PMI · пункты", "PMI · points"), t("Новые заказы", "New orders"), t("Производство", "Production")],
       tip: t("Сравните производственный PMI с границей 50. Рост новых заказов при слабом выпуске может указывать на оживление спроса.", "Compare manufacturing PMI with the 50 threshold. Rising new orders alongside weak output may signal a recovery in demand."),
     },
   };
-  const metalLink = (code) => radarPath + "metals/#" + code;
   const monthName = (date) => format(date, { month: "short" }).replace(/\.$/, "");
-
-  function macroEvents(feed) {
-    const events = [];
-    for (const [code, report] of Object.entries(reports)) {
-      const schedule = feed?.calendar?.[code];
-      if (!schedule || Date.now() - Date.parse(schedule.checked) > 7 * dayMs) continue;
-      const at = schedule.values.find((value) => Date.parse(value) > Date.now());
-      if (at) events.push({ code, title: report.title, at, url: metalLink(code) });
-    }
-    return events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
-  }
-
-  function fedEvents(feed) {
-    const events = [];
-    for (const { at, projections } of feed?.decisions || []) {
-      const url = metalLink("fed");
-      const title = projections ? t("ФРС · Решение и прогнозы", "Fed decision and projections") : t("Решение ФРС", "Fed decision");
-      events.push({ code: "fed", title, at, url });
-      events.push({
-        code: "press", title: t("Пресс-конференция ФРС", "Fed press conference"), url,
-        at: new Date(Date.parse(at) + 30 * 60000).toISOString(),
-      });
-    }
-    return events.filter((event) => Date.parse(event.at) > Date.now()).slice(0, 4);
-  }
 
   function macroValue(code, index, value) {
     if (!Number.isFinite(value)) return "—";
@@ -1097,13 +1077,17 @@
         button.setAttribute("aria-pressed", (button.dataset.mode === "before") === before);
     }
     function select(code) {
-      languageTarget(before ? code + "-before" : code);
+      languageTarget(metalFragment(code, before));
       groups[reports[code].group] = code;
       if (reports[current].group !== reports[code].group || !$("reports").children.length)
         macroCards(feed, archive, code, before);
       current = code;
       for (const card of $("reports").children) card.setAttribute("aria-pressed", card.dataset.event === code);
       macroReport(feed, code, archive[code] || {}, before);
+    }
+    function updateAddress() {
+      history.replaceState(history.state, "", metalLink(current, before));
+      window.dispatchEvent(new Event("addresschange"));
     }
     function fromAddress() {
       const code = location.hash.slice(1).replace(/-before$/, "");
@@ -1122,6 +1106,7 @@
       for (const button of $("mode").children) button.setAttribute("aria-pressed", button.dataset.mode === mode);
       macroCards(feed, archive, current, before);
       select(current);
+      updateAddress();
     };
     fromAddress();
     window.addEventListener("hashchange", fromAddress);
@@ -1129,8 +1114,7 @@
       const button = e.target.closest("[data-topic], [data-event]");
       if (!button) return;
       select(button.dataset.event || groups[button.dataset.topic]);
-      history.replaceState(history.state, "", metalLink(current));
-      window.dispatchEvent(new Event("addresschange"));
+      updateAddress();
       track("macro", { event: current });
     };
   }
@@ -1425,22 +1409,12 @@
       load("radar/macro").catch(() => null),
       load("radar/fed").catch(() => null),
     ]);
-    const events = [...macroEvents(macro), ...fedEvents(policy)];
     const now = Date.now();
-    let release = Date.parse(gas?.next) > now ? gas.next : null;
-    if (calendar && calendar.valid_until >= new Date().toLocaleDateString("sv-SE", { timeZone: moscow })) {
-      for (const event of calendar.events) {
-        if (Date.parse(event.at) <= now) continue;
-        const title = typeof event.title === "string" ? event.title : event.title?.[lang];
-        if (!title) continue;
-        if (/EIA.*(газ|gas)/i.test(title)) {
-          release = release || event.at;
-        } else events.push({ at: event.at, title, code: "calendar", url: radarPath });
-      }
-    }
-    if (release) events.push(gasEvent(release));
+    const today = new Date(now).toLocaleDateString("sv-SE", { timeZone: moscow });
+    const valid = calendar?.valid_until >= today && Array.isArray(calendar.events);
+    const events = window.RadarCalendar.upcoming(valid ? calendar.events : [], gas, macro, policy);
     $("slots").replaceChildren();
-    for (const event of events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) {
+    for (const event of events) {
       const slot = element("div", "", "slot");
       const info = element(event.code === "calendar" ? "div" : "a", event.title);
       if (info.tagName === "A") {
