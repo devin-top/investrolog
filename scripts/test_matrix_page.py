@@ -15,7 +15,7 @@ class MatrixAvailabilityTest(unittest.TestCase):
     def test_failed_layers_and_comparable_signals(self):
         functions = ("text", "scale", "layerPath", "httpsUrl", "normalizeCell", "normalizeSnapshot",
                      "normalizeEvents", "normalizeRegime", "expired", "applyLayer", "consensus",
-                     "scoreText", "applyPrevious", "loadSnapshot")
+                     "scoreText", "shortMetric", "applyPrevious", "loadSnapshot")
         source = "\n".join(re.search(
             rf"    (?:async )?function {name}\([^\n]*\) \{{(?:[^\n]+|.*?\n    \}})", MATRIX_JS, re.S
         ).group(0) for name in functions)
@@ -32,6 +32,8 @@ class MatrixAvailabilityTest(unittest.TestCase):
             }
         """ + source + r"""
             (async () => {
+                assert.equal(shortMetric({ metric: 'быки 83%' }), 'быки 83%');
+                assert.equal(shortMetric({ metric: 'медведи 56%' }), 'медв. 56%');
                 await assert.rejects(loadSnapshot(), /No voting data/);
                 const layer = { schema: 1, layer: 'a', report_date: '2026-01-01',
                     cells: { NG: { signal: 0, metric: 'bears 58%' } } };
