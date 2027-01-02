@@ -2,8 +2,8 @@
   "schema": 1,
   "layer": "flow",
   "source": "Cloud Detected",
-  "report_date": "2027-01-01",
-  "valid_until": "2027-01-04",
+  "report_date": "2027-01-02",
+  "valid_until": "2027-01-05",
   "cells": {
     "NG": {
       "signal": 0,
@@ -51,10 +51,13 @@
     },
     "CC": {
       "signal": 0,
-      "metric": "×5.7",
+      "metric": {
+        "ru": "тихо",
+        "en": "quiet"
+      },
       "note": {
-        "ru": "Всплесков объёма за сутки: 3, перевеса одной стороны нет; крупнейший — ×5.7 к среднему объёму.",
-        "en": "Volume spikes over the last day: 3, neither side dominates; the largest was ×5.7 the average volume."
+        "ru": "За сутки всплесков объёма не было.",
+        "en": "No volume spikes over the last day."
       }
     },
     "KC": {
